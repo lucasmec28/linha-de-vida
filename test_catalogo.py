@@ -1,5 +1,9 @@
 import json
 import unittest
+from pathlib import Path
+import runpy
+import sys
+from unittest.mock import MagicMock, patch
 
 import catalogo
 
@@ -10,6 +14,21 @@ class TestCatalogo(unittest.TestCase):
         self.assertIn("LVHF Loop", tela)
         self.assertTrue(all(m not in tela for m in ["{{CSS}}", "{{JS}}", "{{SELECAO}}"]))
         self.assertNotIn("<script>", catalogo.serializar({"id":"</script><script>"}))
+
+    def test_publicacao_com_importacao_anterior(self):
+        # Simular a atualização de uma sessão que importou o montador da V4.
+        antigo = MagicMock()
+        antigo.montar.return_value = "<html>Versão anterior</html>"
+        st = MagicMock()
+        with patch.dict(sys.modules, {"catalogo": antigo, "streamlit": st}):
+            runpy.run_path(str(Path(__file__).with_name("app.py")))
+        antigo.montar.assert_not_called()
+        st.error.assert_not_called()
+        tela = st.iframe.call_args.args[0]
+        self.assertEqual(tela, catalogo.montar())
+        self.assertIn(catalogo.texto("multivao.js"), tela)
+        self.assertIn(catalogo.texto("painel.js"), tela)
+        self.assertEqual(st.download_button.call_args.kwargs["data"], tela.encode("utf-8"))
 
     def test_referencias(self):
         fichas = json.loads(catalogo.texto("catalogo-br.json")) + json.loads(catalogo.texto("montagens.json"))
