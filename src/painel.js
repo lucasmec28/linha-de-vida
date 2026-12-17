@@ -69,6 +69,7 @@ function analyzeLine(v){
  const fail=(error,keepZones=false)=>{
   v.study=null;v.pick=null
   if(!keepZones){
+   v.zoneReport=null
    resetMultiView()
   }
   el('multiNotice').textContent=error.message
@@ -125,8 +126,8 @@ function peakButton(peak,sign=1){
  if(!peak)return '—'
  return '<button type="button" class="caseLink" data-case="'+peak.id+'" title="Abrir '+caseNo(peak.id)+'">'+decimal(peak.value*sign)+' <span>'+caseNo(peak.id)+'</span></button>'
 }
-function peakTable(head,rows){
- return '<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+function peakTable(head,rows,labels=false){
+ return '<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((cell,j)=>'<td'+(labels?' data-label="'+esc(head[j])+'"':'')+'>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
 }
 function summaryMulti(st){
  const {c,plan,peaks,cases}=st
@@ -182,6 +183,7 @@ function jumpCase(id){
  el('loads').innerHTML=table([...data.cols,'R (kN)'],bases.map((b,i)=>[...data.rows[i].slice(0,3),decimal(b.Fx),0,decimal(b.Fz),0,decimal(b.My),0,decimal(b.R)]))
  el('spansTable').innerHTML=table(['Vão','H (kN)','T esq. (kN)','T dir. (kN)','f inicial (m)','f total (m)','x local (m)','ΔS₀ (mm)'],spans.map((s,i)=>[Multi.code(i),...[s.H,s.left,s.right,s.f0,s.f,s.xmax,s.deltaS*1000].map(x=>decimal(x))]))
  el('legend').textContent='■ Terminal   ○ Intermediária   ·   Origem estrutural em Y = Z = 0 nas bases. Laranja indica o perfil calculado, com flechas ampliadas sem escala. Os pontos marcam as cargas de '+decimal(st.c.P)+' kN.'
+ if(data.zoneReport)el('legend').textContent+=' H mín. é a maior altura livre requerida abaixo do piso de cada vão nos cenários analisados. O perfil laranja é do caso selecionado. Os valores destacados indicam a maior exigência da linha.'
  el('modeLabel').textContent=caseNo(id)+' · '+kindName[rec.kind]+' · sem escala'
 }
 function stepCase(offset){
@@ -200,12 +202,12 @@ function exportMulti(critical){
   }
  }else ids.add(data.pick.rec.id)
  const {c,plan}=st
- const lines=[['Uso','Caso','Família','Posições desde a esquerda','Conectados','Em queda','Força por pessoa (kN)','Cabo','EA (kN)','Peso (N/m)','T inicial (kN)','Base','Função','X (m)','Y (m)','Z (m)','h (m)','Fx (kN)','Fy (kN)','Fz (kN)','Mx (kN.m)','My (kN.m)','Mz (kN.m)','R (kN)','T do ramo à esquerda (kN)','T do ramo à direita (kN)','Vão à direita','L (m)','f inicial (m)','f total (m)','x local da flecha (m)','Origem','EPI','Posições examinadas','Piso ao olhal (m)','Condições do projeto']]
+ const lines=[['Uso','Caso','Família','Posições desde a esquerda','Conectados','Em queda','Força por pessoa (kN)','Cabo','EA (kN)','Peso (N/m)','T inicial (kN)','Base','Função','X (m)','Y (m)','Z (m)','h (m)','Fx (kN)','Fy (kN)','Fz (kN)','Mx (kN.m)','My (kN.m)','Mz (kN.m)','R (kN)','T do ramo à esquerda (kN)','T do ramo à direita (kN)','Vão à direita','L (m)','f inicial (m)','f total (m)','x local da flecha (m)','Origem','EPI','Posições examinadas','Piso ao olhal (m)','Condições do projeto','Altura livre mínima do vão à direita (m) · envoltória independente','Origem da altura mínima']]
  for(const id of Array.from(ids).sort((a,b)=>a-b)){
   const rec=st.cases[id],r=Multi.solve(c,rec.pts)
   r.bases.forEach((b,i)=>{
-   const l=r.spans[i-1],s=r.spans[i]
-   lines.push(['Preliminar sem majoração. Apoios rígidos sem ABS na linha. Não executar',caseNo(id),kindName[rec.kind],Multi.name(rec.pts),c.n,rec.pts.length,decimal(c.P),guideName(c.guide),decimal(c.EA),decimal(c.w*1000),decimal(c.T0,9),...data.rows[i].slice(0,3),0,0,decimal(c.h),decimal(b.Fx,6),0,decimal(b.Fz,6),0,decimal(b.My,6),0,decimal(b.R,6),l?decimal(l.right,6):'',s?decimal(s.left,6):'',...(s?[Multi.code(i),decimal(s.L),decimal(s.f0,6),decimal(s.f,6),decimal(s.xmax,6)]:Array(5).fill('')),c.origin,c.ppe,plan.label,decimal(data.height),projectContext(data)])
+   const l=r.spans[i-1],s=r.spans[i],zone=data.zoneReport?.zones[i]
+   lines.push(['Preliminar sem majoração. Apoios rígidos sem ABS na linha. Não executar',caseNo(id),kindName[rec.kind],Multi.name(rec.pts),c.n,rec.pts.length,decimal(c.P),guideName(c.guide),decimal(c.EA),decimal(c.w*1000),decimal(c.T0,9),...data.rows[i].slice(0,3),0,0,decimal(c.h),decimal(b.Fx,6),0,decimal(b.Fz,6),0,decimal(b.My,6),0,decimal(b.R,6),l?decimal(l.right,6):'',s?decimal(s.left,6):'',...(s?[Multi.code(i),decimal(s.L),decimal(s.f0,6),decimal(s.f,6),decimal(s.xmax,6)]:Array(5).fill('')),c.origin,c.ppe,plan.label,decimal(data.height),projectContext(data),zone?.need==null?'':decimal(ceilMM(zone.need)),zone?.need==null?'':zone.id===null?fallOption('zlqMode'):'Estimativa · '+caseNo(zone.id)])
   })
  }
  // Os campos negativos das ações são numéricos. Proteger texto livre contra fórmulas.

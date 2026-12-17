@@ -130,6 +130,34 @@ for (const [dispositivo, inicio, fim] of [
   }
 }
 
+// Sensibilidade ao curso total, com uma única força central imposta.
+// Liberar 127 mm de comprimento natural independentemente da tração é
+// uma hipótese geométrica. A montagem e a sua flecha inicial continuam iguais.
+// Referências conferidas por integração independente (mpmath, 30 dígitos)
+// de 2 ∫₀⁵ (T/H)/(1 + T/EA) dx = S₀ + u, T² = H² + [(P+10w)/2 − wx]².
+function cursoImposto(P) {
+  const S0 = cabo.S0 + yu.stroke
+  return Multi.solve({ ...cabo, P, S0, initial: [{ ...cabo.initial[0], S: S0 }] }, um)
+}
+const semAbertura = estado(6, null)
+const aberto = cursoImposto(6)
+const travado = estado(6)
+perto(semAbertura.f, 0.596645092164, 'Flecha sem abertura a 6 kN')
+perto(semAbertura.T, 25.458009459928, 'Tração sem abertura a 6 kN')
+perto(aberto.spans[0].S - cabo.S0, 0.127, 'Comprimento liberado a 100%')
+perto(aberto.f - semAbertura.f, 0.346471243853, 'Acréscimo vertical sob 6 kN')
+perto(aberto.T, 16.275870331616, 'Tração a 6 kN com curso imposto')
+perto(travado.travel, yu.stroke, 'Curso esgotado pela lei de Yu a 6 kN')
+perto(travado.T, aberto.T, 'Compatibilidade após esgotar o curso')
+assert.ok(travado.T > yu.end && travado.T < semAbertura.T)
+
+const parcialYu = estado(2.6)
+const abertoForcado = cursoImposto(2.6)
+perto(parcialYu.travel, 0.080091580722, 'Curso parcial pela lei de Yu a 2,60 kN')
+perto(parcialYu.T, yu.start, 'Patamar durante a abertura parcial')
+perto(abertoForcado.T, 7.562963324883, 'Tração com curso total imposto a 2,60 kN')
+assert.ok(abertoForcado.T < parcialYu.T && abertoForcado.f > parcialYu.f)
+
 // Sem lei após o fim do curso, a parada ou apenas a reserva pode ficar fora dos dados.
 const semTrava = { ...yu, lock: false }
 assert.throws(() => queda({ line: semTrava }, dois), /fim do trecho|fim de curso/i)

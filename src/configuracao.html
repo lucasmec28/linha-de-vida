@@ -43,10 +43,13 @@
 </div>
 <div id="obstacleFields">
 <hr>
-<small>04 &nbsp; Espaço livre</small>
-<label>Dos pés ao primeiro obstáculo (m)<input id="clear" placeholder="Opcional · a medir"></label>
-<p class="hint">Informe uma medida para toda a linha ou uma por vão, separadas por ponto e vírgula. Use “?” onde faltar a medida.</p>
-<label id="clearMethod">Dados para a ZLQ<select id="zlqMode">
+<small>04 &nbsp; Altura livre</small>
+<p class="hint">O cálculo informa a altura mínima abaixo do piso para cada vão. A medida da obra é opcional.</p>
+<details id="clearCheck"><summary>Verificar altura disponível na obra<span id="measurementCount"></span></summary>
+<label>Do piso ao topo do obstáculo (m)<input id="clear" placeholder="Ex. 4,5 ou 4,5; ?; 3" aria-describedby="howClear"></label>
+<p class="hint" id="howClear">Meça para baixo, até o obstáculo mais próximo. Informe uma altura comum ou uma por vão. Separe com ponto e vírgula e use ? onde faltar a medida.</p>
+<button type="button" id="clearMeasures">Limpar medidas</button></details>
+<label id="clearMethod">Como obter a ZLQ<select id="zlqMode">
 <option value="estimate">Estimar com a flecha calculada</option><option value="move">Descida máxima documentada</option><option value="total">ZLQ total documentada</option>
 </select></label>
 <div id="docFields" hidden>

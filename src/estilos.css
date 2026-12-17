@@ -182,34 +182,102 @@ label{font-size:14px;font-weight:600;display:block;margin-top:15px}select,input{
 #form label,#form input,#form select{min-width:0}
 #form small+label{margin-top:8px}
 #clearance,#terminalInfo,#lineDocHint{overflow-wrap:anywhere}
-#clearance .zoneTop{margin-top:14px;display:grid;grid-template-columns:minmax(210px,38%) 1fr;gap:20px;align-items:center}
-#clearance .zoneFigure{background:#f2f8f7;border-radius:9px;border:1px solid #d7e8e6;line-height:0}
-#clearance svg{width:100%;min-width:0}
+#clearance svg{display:block;width:100%;height:auto;min-width:0;max-height:none}
 #clearance .tiles div{min-width:130px}
 #clearance .tiles strong{font-size:clamp(17px,1.5vw,21px)}
 #clearance .distance{background:#eff5f7;border-color:#48718b;color:var(--ink)}
-#clearance .zoneTitle{margin-top:17px}
 #clearance td,#clearance th{padding:9px 7px;font-size:13px}
 #clearance .shortage{color:#a72e19}
 #clearance .loss{border-color:#b33228}
 #clearance .caseLink{white-space:nowrap;font-size:13px}
 #projectSelection{margin:9px 0}
 #saved .tools{margin-top:10px}
-#saved button{padding:8px 10px}
+#saved button,#clearMeasures{padding:8px 10px}
+#clearMeasures{margin-top:8px;font-size:13px}
+#measurementCount{color:var(--mid);font-size:12px}
 #height{border-color:#669e98}
-#form :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-@media(max-width:600px){
- #clearance .zoneTop{grid-template-columns:1fr;gap:10px}
- #clearance .zoneFigure svg{max-height:145px}
+#form :focus-visible,.zonePick:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.zoneHero{display:flex;align-items:center;gap:24px;padding:18px 20px;background:#e8f6f2;border-radius:10px;margin:15px 0 8px;border:1px solid #c1e1db}
+.zoneHero div:first-child{flex:none;padding-right:22px;border-right:1px solid #b5dad1}
+.zoneHero span{font-size:12px;letter-spacing:.4px;font-weight:700;color:var(--teal);text-transform:uppercase}
+#minimumHeight{display:block;color:#00564f;font-size:clamp(32px,3.1vw,43px);line-height:1.2;letter-spacing:-1px}
+.zoneHero p,.zoneCaution{font-size:13px;color:#3c5963}
+.zoneCaution{color:#87430f}
+.zoneHeading,.cutTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.zoneHeading span,#cutBalance{font-size:13px;color:var(--mid)}
+#clearanceTable .zonePick{border:1px solid #b0d5cd;background:white;color:var(--teal);border-radius:5px;font-size:13px;padding:5px 10px}
+#clearanceTable .zonePick[aria-pressed=true],#clearanceTable .zonePick:hover{color:#fff;background:var(--teal);border-color:var(--teal)}
+#clearanceTable .zoneMax{color:#00635a;border-bottom:2px solid #49ac9f}
+#clearanceTable td{font-size:14px}
+#clearanceTable tr:has([aria-pressed=true]) td{background:#f1f8f7}
+#cutSheet{scroll-margin-top:14px}
+#zoneSelect{width:auto;max-width:100%;min-width:0;font-size:14px;margin:0;padding:8px;font-weight:600}
+#cutSvg{margin-left:auto}
+#zoneDraw{margin:12px 0 0;border:1px solid #cfdee0;border-radius:10px 10px 0 0;overflow:hidden}
+.smallCut{display:none}
+#cutEquation{display:grid;grid-template-columns:repeat(3,1fr);background:#f2f6f7;border:1px solid #cfdee0;border-top:0;border-radius:0 0 10px 10px}
+#cutEquation div{font-size:13px;padding:12px 14px;color:var(--mid)}
+#cutEquation div+div{border-left:1px solid #cfdee0}
+#cutEquation span,#cutEquation strong{display:block;color:var(--ink)}
+#cutEquation strong{font-size:19px}
+#cutEquation div:last-child{background:#e8f6f2}
+#zoneDetails{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+@media screen and (max-width:1090px) and (min-width:851px), screen and (max-width:695px){
+ .wideCut{display:none}
+ .smallCut{display:block}
+ .zoneHero{align-items:flex-start;flex-direction:column;gap:9px;padding:14px}
+ .zoneHero div:first-child{padding:0;border:0}
+ .cutTools{gap:10px}
+ #zoneSelect{flex:auto}
+ #cutEquation{grid-template-columns:1fr}
+ #cutEquation div{padding:10px 12px}
+ #cutEquation div+div{border:0;border-top:1px solid #cfdee0}
+ #cutEquation strong{font-size:16px}
  #clearance .tiles div{padding:9px}
 }
+@media screen and (max-width:600px){
+ #clearanceTable thead{display:none}
+ #clearanceTable table,#clearanceTable tbody{display:block}
+ #clearanceTable tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px;padding:10px 8px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+ #clearanceTable tr:has([aria-pressed=true]){background:#f1f8f7;border-color:#89bcb2}
+ #clearanceTable tr td{border:0;text-align:left;font-size:14px;padding:0;background:transparent!important;align-content:center}
+ #clearanceTable tr td:nth-child(even){text-align:right}
+ #clearanceTable tr td:nth-child(n+3):before{content:attr(data-label);display:block;color:var(--mid);font-size:12px}
+ #clearanceTable .zoneMax{font-size:16px}
+}
 @media print{
- #clearance .zoneTop{grid-template-columns:205px 1fr;margin-top:6px;gap:14px}
- #clearance .zoneTop,#clearance .tiles,#clearance .note{break-inside:avoid}
- #clearance .zoneTitle{margin-top:5px;break-after:avoid}
+ .zoneHero,#zoneDraw,#cutEquation,#clearanceTable,#drawing{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .zoneHero{padding:8px 12px;margin:8px 0}
+ #minimumHeight{font-size:25px}
+ #clearance .zoneHero p,.zoneCaution,#cutEquation div,#clearance .zoneHero span{font-size:11px}
+ #clearance .tiles,#clearance .note,.zoneHero,#cutEquation,#zoneDraw{break-inside:avoid}
+ .zoneHeading{margin-top:5px;break-after:avoid}
  #clearance table{width:100%}
- #clearance td,#clearance th,#clearance .caseLink{font-size:10px!important;padding:3px}
- #clearance .tiles strong{font-size:15px}
+ #clearance td,#clearance th,#clearance .caseLink,#clearance .zonePick{font-size:11px!important;padding:3px}
+ #clearanceTable .zonePick{display:inline!important;border:0!important;padding:0!important;color:var(--ink)!important;background:none!important}
+ #clearance .tiles strong{font-size:14px}
  #clearance .scroll{break-before:avoid}
  #geometry #multiSummary,#geometry #pickCase{break-inside:avoid}
+ #zoneSelect,#cutSvg,.cutTools{display:none!important}
+ #zoneDraw{margin:0 auto;width:73%}
+ #clearance #zoneDraw svg{max-height:510px}
+ #cutSheet{break-before:page;break-inside:avoid}
+ #cutEquation div{padding:6px 9px}
+ #cutEquation strong{font-size:14px}
+ #zoneDetails{margin:10px 0 0;padding:8px 0 0}
+ #geometry .printedCut{break-before:page;break-inside:avoid}
+ #geometry .printedCut svg{max-height:610px}
+ #geometry .printedCut p{margin-top:10px;font-size:12px;text-align:center}
+ #printChoice{display:none}
+ #geometry #zoneDraw{width:100%;border:0}
+ #geometry #zoneDraw svg{max-height:560px}
+ #geometry #multiSummary{break-before:page}
+}
+.printChoice{display:flex;align-items:center;gap:9px;color:var(--mid);font-weight:400;font-size:13px;margin:10px 0 0;cursor:pointer}
+.printChoice input{width:16px;height:16px;accent-color:var(--teal);margin:0;flex:none}
+@media screen{
+ #zoneOutput{display:flex;flex-direction:column}
+ #zoneOutput>*{min-width:0}
+ #zoneDetails{order:1}
+ #otherCuts{display:none}
 }

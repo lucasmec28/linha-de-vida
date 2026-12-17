@@ -87,7 +87,8 @@ const Projeto=(()=>{
    if(z.need!==null&&(!criticalNeed||z.need>criticalNeed.need))criticalNeed=z
    if(z.balance!==null&&(!criticalBalance||z.balance<criticalBalance.balance))criticalBalance=z
   }
-  return {zones,critical:criticalBalance??criticalNeed,criticalNeed,criticalBalance}
+  const governing=zones.filter(z=>z.need!==null&&Math.abs(z.need-criticalNeed.need)<epsilon).map(z=>z.i)
+  return {zones,critical:criticalBalance??criticalNeed,criticalNeed,criticalBalance,governing}
  }
  return {setup,observe,finish}
 })()

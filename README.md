@@ -1,6 +1,6 @@
 # Linha de vida horizontal
 
-Aplicativo em português para estudar esforços numa linha horizontal flexível de cabo de aço, consultar 31 fichas com fontes e comparar terminações comerciais. A V7 roda no Streamlit e permite baixar uma cópia HTML para uso offline.
+Aplicativo em português para estudar esforços numa linha horizontal flexível de cabo de aço, consultar 31 fichas com fontes e comparar terminações comerciais. A V8 roda no Streamlit e permite baixar uma cópia HTML para uso offline.
 
 **Uso preliminar.** A indicação “Candidata” significa que a peça atende à comparação de força para as hipóteses confirmadas. A validação do sistema e a liberação para uso exigem documentação do fabricante, verificação do projeto e responsabilidade de profissional legalmente habilitado. Consulte a [nota de cálculo](METODOLOGIA.md) e o [levantamento de catálogos](CATALOGOS.md).
 
@@ -11,9 +11,11 @@ Abra [Linha de Vida Horizontal](https://linha-de-vida.streamlit.app/). O exemplo
 1. **Geometria.** Informe os comprimentos em metros, por exemplo `8; 12; 6`, e a altura vertical do piso onde a pessoa pisa até o centro do olhal do cabo. Não desconte a flecha. O app calcula a cota da conexão em repouso em cada posição. Piso e olhais precisam estar nivelados. Se a base do poste estiver em outra cota, informe também o braço em **Engate, base e cabo**.
 2. **Ocupação.** Informe o total de usuários e a massa individual com ferramentas e EPI. Para limitar a ocupação por vão, use por exemplo `1; 2; 1`. Preencha apenas se esses limites forem garantidos na operação.
 3. **Equipamentos.** Confira o modelo do talabarte com absorvedor e a existência de absorvedor no cabo. O modo inicial adota 6 kN como referência vertical individual de estudo. A massa verifica a faixa da ficha. O pico de uma queda real depende do conjunto. Em **Engate, base e cabo** é possível fornecer dados mecânicos documentados.
-4. **Espaço livre.** Meça a distância vertical dos pés até o primeiro obstáculo inferior. Informe uma medida comum ou uma por vão, por exemplo `4; ?; 3,5`. Deixe em branco para obter somente o espaço necessário. Com absorvedor no cabo, informe a descida máxima ou a ZLQ total do sistema desde a conexão em repouso, com a fonte aplicável. Nesse caso, solicite também as forças ao fabricante.
+4. **Altura livre.** O app mostra a maior altura necessária entre o piso de trabalho e o topo do obstáculo inferior, além da altura mínima de cada vão. Na análise com absorvedor no cabo, a ZLQ depende da descida máxima ou da ZLQ total documentada do sistema. Confira os esforços com o fabricante. A seção [Energia avançada](#energia-avançada) explora a resposta de um dispositivo com dados de ativação e curso.
 
-Em **Reutilizar configuração**, salve ou abra as entradas em JSON. O arquivo inclui as referências digitadas, inclusive nos campos avançados. Revise os dados de obra antes de usar novamente. Esse arquivo é separado das fichas de terminais.
+**Verificação opcional da obra.** Abra **Verificar altura disponível na obra** para comparar uma medida comum ou uma por vão, por exemplo `4; ?; 3,5`. O sinal de interrogação deixa apenas aquele vão sem comparação. Em caso de erro nas medidas, o app preserva as alturas necessárias e suspende a comparação. Use **Limpar medidas** para voltar ao estudo sem obstáculos informados.
+
+Em **Reutilizar configuração**, salve ou abra as entradas em JSON. O arquivo inclui as referências digitadas, inclusive nos campos avançados. Revise os dados de obra antes de usar novamente. Esse arquivo é separado das fichas de terminais. As configurações de Projeto salvas na V7 continuam compatíveis.
 
 ### Conferência de um vão
 
@@ -21,12 +23,13 @@ No exemplo inicial, a conexão no meio do vão está a 1,80 m do piso após o de
 
 ### Como conferir os resultados
 
-- **ZLQ por vão.** Cada linha mostra a maior queda livre geométrica, a posição de maior necessidade de espaço na busca e o saldo no vão. As duas posições podem ser diferentes. O CSV registra as respectivas cotas e as fontes. Uma margem positiva não libera uma instalação.
+- **Altura mínima por vão.** A ZLQ parte da conexão inicial do talabarte. A altura livre parte do piso. O painel destaca a maior necessidade e identifica separadamente o menor saldo entre os locais medidos. O CSV inclui as posições, as cotas e a origem dos dados. Uma margem positiva não libera uma instalação.
+- **Corte cotado.** Selecione o código do vão na tabela ou na lista acima do desenho. A vista longitudinal localiza o ponto a partir da base esquerda. O corte mostra o piso, a conexão em repouso, a ZLQ e a altura livre mínima. Se houver uma medição, o desenho inclui o obstáculo informado. Clique em **Salvar corte SVG** para baixar a vista atual. Em linhas com vários vãos analisados, marque a opção para incluir todos os cortes antes de imprimir ou salvar o PDF.
 - **Vãos consecutivos.** Confira se o cabo corre nas guias ou fica travado. Para três vãos e dois usuários sem restrição de lotação por vão, a busca inicial avalia 136 casos com cargas coincidentes e distribuídas. Confira também as posições reais e os pontos próximos às guias. O modelo não simula quedas sucessivas.
 - **Plano e quadro de cargas.** Clique em um máximo para abrir o caso completo e baixar o desenho SVG ou a tabela CSV. Há também exportações da busca inteira e das ações simultâneas de cada caso crítico. Os esforços são sem majoração. O projeto dos postes, das placas e das fixações é externo.
 - **Comparação de terminações.** A aba de seleção recebe a maior tração local de cada extremidade. Escolha uma ponta específica ou o maior valor entre as duas. Revise a origem da capacidade e o fator de segurança antes de comparar.
 
-A [nota de cálculo](METODOLOGIA.md) registra o modelo, o domínio das fichas, as referências e as verificações que dependem do responsável técnico. Para restrição de movimentação, a V7 gera apenas o plano geométrico. Para retráteis, a força precisa ser documentada e a ZLQ depende do modelo.
+A [nota de cálculo](METODOLOGIA.md) registra o modelo, o domínio das fichas, as referências e as verificações que dependem do responsável técnico. Para restrição de movimentação, a V8 gera apenas o plano geométrico. Para retráteis, a força precisa ser documentada e a ZLQ depende do modelo.
 
 ## Energia avançada
 
@@ -79,7 +82,7 @@ O servidor Python valida os arquivos do repositório e monta a página. Os cálc
 
 ## Manutenção e testes
 
-O arquivo `src/montagens.json` contém 14 referências de montagens e sistemas. As demais 17 estão em `src/catalogo-br.json`. Os critérios de força e as restrições comerciais estão em `src/criterios.js` e `src/triagem.js`. Os módulos `src/mecanica.js` e `src/tracado.js` implementam o estudo IRSST e o traçado. O modelo multivão está em `src/multivao.js` e o painel interativo em `src/painel.js`. O cálculo de ZLQ por vão fica em `src/projeto.js`, com interface em `src/projeto-ui.js`. O cálculo por energia fica em `src/retencao.js`, com interface em `src/retencao.html` e `src/retencao-ui.js`.
+O arquivo `src/montagens.json` contém 14 referências de montagens e sistemas. As demais 17 estão em `src/catalogo-br.json`. Os critérios de força e as restrições comerciais estão em `src/criterios.js` e `src/triagem.js`. Os módulos `src/mecanica.js` e `src/tracado.js` implementam o estudo IRSST e o traçado. O modelo multivão está em `src/multivao.js` e o painel interativo em `src/painel.js`. O cálculo de ZLQ por vão fica em `src/projeto.js`, com interface em `src/projeto-ui.js` e desenho vetorial em `src/corte.js`. O cálculo por energia fica em `src/retencao.js`, com interface em `src/retencao.html` e `src/retencao-ui.js`.
 
 ```sh
 python -m unittest

@@ -1,4 +1,4 @@
-// Entrada da V7. A estimativa de espaço e a análise de forças têm escopos próprios.
+// Entrada da V8. A estimativa de espaço e a análise de forças têm escopos próprios.
 const restraint=()=>el('use').value==='restraint'
 const lineAbs=()=>el('multiAbs').value!=='none'
 const projectPpeName=()=>el('ppe').value==='r'?fallOption('ppe'):fallOption('projectPpe')
@@ -6,6 +6,7 @@ const ceilMM=n=>Math.ceil(n*1000-1e-9)/1000
 const floorMM=n=>Math.floor(n*1000+1e-9)/1000
 const lineName=()=>fallOption('multiAbs')+(lineAbs()?' · '+fallOption('absSide'):'')
 function projectFields(){
+ el('clear').removeAttribute('aria-invalid')
  const mode=restraint(),reel=el('ppe').value==='r',doc=lineAbs(),key=el('projectPpe').value
  const gear=item(key),absorber=item(el('multiAbs').value)
  for(const id of ['gear','massField','massNote','cableProps'])el(id).hidden=mode
@@ -17,9 +18,11 @@ function projectFields(){
   key==='custom'?'Informe os limites documentados para o conjunto com absorvedor integrado.':
   'Estudo didático · 1,20 m fechado, ZLQ pessoal de referência 5,10 m e 4 kN por pessoa.'
  el('absPosition').hidden=el('lineDocHint').hidden=!doc
- el('lineDocHint').innerHTML=doc?'Informe a descida ou ZLQ do conjunto. O quadro de forças depende do relatório do fabricante. '+
+ el('lineDocHint').innerHTML=doc?'O curso do absorvedor se dá ao longo do cabo. Mesmo com abertura total, a descida vertical depende da geometria. Use a descida ou a ZLQ documentada do sistema. Solicite as reações dos apoios ao fabricante. '+
   (absorber?esc(absorber.limite)+' '+source(absorber):''):''
  el('pointField').hidden=doc
+ el('measurementCount').textContent=fallText('clear')?' · com dados':''
+ el('clearMeasures').disabled=!fallText('clear')
  el('pointLoad').placeholder=reel?'Pico documentado':key==='e4'?'Referência · 4 kN':'Referência · 6 kN'
  const menu=el('zlqMode')
  menu.options[0].disabled=doc
@@ -68,7 +71,14 @@ function prepareZones(v,c){
    const {lead,unfold,body,harness,margin}=reference
    ppe={length:lead,zlq:lead+unfold+body+harness+margin,minKg:.001,maxKg:115,maxFactor:1.5}
   }
-  const spaces=spacesBySpan(v.L)
+  let spaces
+  try{
+   spaces=spacesBySpan(v.L)
+   check(spaces.every(x=>x===null||Number.isFinite(x)&&x>=0&&x<=1000),'Confira as alturas disponíveis em metros. Use valores de 0 a 1.000, com até três casas decimais.')
+  }catch(err){
+   v.measureError=err.message
+   spaces=v.L.map(()=>null)
+  }
   const ctx=Projeto.setup(c,{height:v.height,mass,dorsal,ppe,spaces,mode,source:doc,move:value,total:value})
   v.equipment={key,gear,ref,ppe,mass,dorsal,mode,doc,spaces}
   return ctx
@@ -79,72 +89,143 @@ function prepareZones(v,c){
   return null
  }
 }
-// Croqui cotado da posição de maior queda geométrica. As cotas prevalecem sobre a ilustração.
-function levelSketch(v,z){
- const {dorsal}=v.equipment,h=v.height,a=z.level
- const lo=Math.min(0,a),hi=Math.max(dorsal,h,.01),y=t=>Math.round(125-90*(t-lo)/(hi-lo))
- const ya=y(a),yh=y(h),yd=y(dorsal),floor=y(0)
- const f=n=>decimal(n)+' m'
- const path='M68 '+yh+' Q154 '+(2*ya-yh)+' 240 '+yh
- return '<svg viewBox="0 0 318 154" role="img" aria-label="Corte esquemático do vão com o piso e a linha em repouso">'+
-  '<path d="M42 '+floor+' H282" stroke="#869ca3" stroke-width="2"/>'+
-  '<path d="M68 '+yh+' H240 M68 '+yh+' V'+floor+' M240 '+yh+' V'+floor+'" fill="none" stroke="#91a6aa" stroke-dasharray="4 3"/>'+
-  '<path d="'+path+'" stroke="#006962" stroke-width="3" fill="none"/>'+
-  '<g fill="#006962"><circle cx="68" cy="'+yh+'" r="4"/><circle cx="240" cy="'+yh+'" r="4"/><circle cx="154" cy="'+ya+'" r="4"/></g>'+
-  '<path d="M154 '+ya+' V'+yd+' H207" fill="none" stroke="#b35418" stroke-width="1.6" stroke-dasharray="3 2"/>'+
-  '<circle cx="207" cy="'+yd+'" r="4" fill="#b35418"/>'+
-  '<g text-anchor="middle" font-size="12" font-weight="600"><text x="154" y="17" fill="#006962">Olhais · '+f(h)+'</text>'+
-  '<text x="234" y="'+Math.max(30,yd+16)+'" fill="#95420f">Engate · '+f(dorsal)+'</text>'+
-  '<text x="154" y="144" fill="#496071">Piso de trabalho · 0,00 m</text></g></svg>'
+// A necessidade de altura é determinada mesmo sem medição da obra.
+let allCuts=false
+function siteStatus(z){
+ if(z.need===null)return 'Sem carga analisada'
+ if(z.space===null)return 'Sem medição'
+ if(z.balance < -1e-12)return 'Faltam '+meters(ceilMM(-z.balance))
+ if(z.balance < .001-1e-12)return 'Sem folga ao milímetro'
+ return 'Saldo de '+meters(floorMM(z.balance))
+}
+function zoneTable(v){
+ const {zones,governing}=v.zoneReport
+ const measured=zones.some(z=>z.space!==null)
+ const th=['Vão','Extensão','Altura mínima','ZLQ','Posição','Caso']
+ if(measured)th.push('Disponível','Saldo')
+ const rows=zones.map(z=>{
+  const ok=z.need!==null,code=Multi.code(z.i),critical=governing.includes(z.i)
+  const jump=ok?`<button type="button" class="zonePick" data-zone="${z.i}" title="Ver corte de ${code}" aria-label="Ver corte de ${code}">${code}</button>`:code
+  const values=[jump,meters(v.L[z.i]),ok?`<strong class="${critical?'zoneMax':''}">${meters(ceilMM(z.need))}</strong>`:'Sem carga',
+   ok?meters(ceilMM(z.zlq)):'—',ok?compactValue(z.pct)+'%':'—',
+   z.id!==null?`<button type="button" class="caseLink" data-case="${z.id}" title="Abrir esforços de ${caseNo(z.id)}">${caseNo(z.id)}</button>`:ok?'Doc.':'—']
+  if(measured)values.push(z.space===null?'—':meters(z.space),z.balance===null?'—':`<b class="${z.balance < -1e-12?'shortage':''}">${meters(floorMM(z.balance))}</b>`)
+  return values
+ })
+ return peakTable(th,rows,true)
+}
+function updateCut(v,i){
+ const z=v.zoneReport.zones[i]
+ if(!z||z.need===null)return
+ const {mode,ppe,dorsal}=v.equipment
+ const {pointLevel:A,pointF0,move,zlq,need}=z
+ const pointFree=Math.max(0,ppe.length+dorsal-A)
+ const absA=meters(Math.abs(A))
+ const actual=mode==='total'?'ZLQ total do relatório, com o movimento da linha já incluído.':
+  'ZLQ pessoal '+meters(ppe.zlq)+' + descida adicional '+meters(move)+'.'
+ const row=el('zoneDraw')
+ v.zoneIndex=i
+ el('zoneSelect').value=String(i)
+ for(const b of el('zoneOutput').querySelectorAll('[data-zone]'))b.setAttribute('aria-pressed',b.dataset.zone===String(i)?'true':'false')
+ // As duas versões também funcionam no HTML offline e no PDF impresso.
+ row.innerHTML='<div class="wideCut">'+Corte.draw(v,z)+'</div><div class="smallCut">'+Corte.draw(v,z,true)+'</div>'
+ el('cutEquation').innerHTML=`<div><span>Conexão inicial</span><strong>${meters(A)}</strong>Piso ao olhal ${meters(v.height)} − flecha local ${meters(pointF0)}.</div>
+  <div><span>ZLQ desde a conexão</span><strong>${meters(ceilMM(zlq))}</strong>${actual}</div>
+  <div><span>Altura mínima abaixo do piso</span><strong>${meters(ceilMM(need))}</strong>${need>0?'ZLQ '+meters(ceilMM(zlq))+(A<0?' + ':' − ')+absA+(A<0?' (conexão abaixo do piso).':'.'):'Confira a ficha. O limite calculado está no piso ou acima dele.'}</div>`
+ const bottom=el('cutNote')
+ const shot=z.id===null?'Cota mínima em repouso, com o valor documentado para todo o percurso.':
+  caseNo(z.id)+' · '+Multi.name(v.study.cases[z.id].pts)+'.'
+ bottom.textContent=shot+' Queda livre local de '+meters(ceilMM(pointFree))+' e fator '+decimal(pointFree/ppe.length)+'. '+
+  (z.space!==null?'Obra · '+siteStatus(z)+'. ':'')+'Cálculo antes dos arredondamentos. O corte segue a posição de maior exigência deste vão.'
+ el('cutBalance').textContent=z.space===null?'':siteStatus(z)
+ el('cutBalance').className=z.balance!==null&&z.balance<-1e-12?'shortage':''
 }
 function renderZones(v,p){
- const report=Projeto.finish(p),{zones,criticalNeed:high,criticalBalance:low}=report
+ const report=Projeto.finish(p),{zones,criticalNeed:high,criticalBalance:low,governing}=report
  const {gear,key,ref,ppe,dorsal,mode,doc}=v.equipment
  const geo=zones.reduce((a,b)=>b.free>a.free?b:a)
  const origin=mode==='estimate'?'Estimativa estática':mode==='move'?'Descida documentada':'ZLQ total documentada'
  const partial=zones.some(z=>z.space===null||z.need===null)
- const deficit=low&&low.balance<-1e-9
- const n=x=>x===null?'—':decimal(x)
- const demand=x=>x===null?'—':decimal(ceilMM(x))
- const status=low?(deficit?'Faltam '+meters(ceilMM(-low.balance)):'Saldo de '+meters(floorMM(low.balance)))+' em '+Multi.code(low.i)+
-  (partial?' entre os vãos com dados.':'.'):'Informe o espaço até o obstáculo para comparar.'
  const risk=gear&&geo.factor>=1-1e-9?' Fator 1. Prefira ancoragem mais alta e confirme as instruções do fabricante.':''
- const sampling=v.study?.plan.manual?'Somente no caso dirigido · '+Multi.name(v.study.plan.manual)+'. ':v.study?.plan.grid?.length===1?'Somente nos centros dos vãos. ':'Nas posições examinadas. '
- const scope=mode==='estimate'?sampling+'Confirme a descida máxima real da linha e dos apoios. A estimativa estática pode subestimá-la.':
-  'Confirme a validade do relatório para esta montagem, usuários e geometria.'
- const offset=geo.level-dorsal
- const position=Math.abs(offset)<1e-9?'No nível do engate':meters(Math.abs(offset))+(offset>0?' acima do engate':' abaixo do engate')
- const info=mode==='estimate'?'No ponto carregado, a descida adicional é a diferença entre flecha sob carga e flecha local em repouso, sem crédito por subida.':
-  mode==='move'?'A descida documentada substitui a estimativa estática e inclui todo o movimento da conexão.':
-  'A ZLQ total do relatório já contém as parcelas pessoais e o movimento da linha.'
+ const sampling=v.study?.plan.manual?'Somente no caso dirigido · '+Multi.name(v.study.plan.manual)+'. ':v.study?.plan.grid?.length===1?'Somente nos centros dos vãos. ':'Estimativa para as posições examinadas. '
+ const scope=mode==='estimate'?sampling+'A flecha estática pode subestimar a descida real. Confirme os deslocamentos da linha e dos apoios.':
+  'Confirme que o relatório cobre esta montagem, os usuários e todos os vãos.'
+ const review=zones.some(z=>z.need===0)?' Há cota calculada no piso ou acima dele. Confira a ficha e a trajetória antes de interpretar o valor zero.':''
+ const caption=governing.length===1?(zones.length===1?'Vão ':'Vão crítico ')+Multi.code(high.i):
+  governing.length===zones.length?'Todos os vãos empatados':governing.length<=4?'Vãos críticos '+governing.map(Multi.code).join(', '):governing.length+' vãos com a mesma exigência máxima'
+ const localized=zones.some(z=>z.need===null)
+ const choice=zones.filter(z=>z.need!==null)
+ const initial=choice.find(z=>z.i===v.preferredZone)||high
+ const selection=choice.map(z=>'<option value="'+z.i+'">'+Multi.code(z.i)+' · '+tag(z.i)+' a '+tag(z.i+1)+' · '+compactValue(v.L[z.i])+' m</option>').join('')
  v.zoneReport=report
  el('clearance').hidden=false
  el('zoneCsv').disabled=false
  el('zoneStatus').hidden=true
- const loading=v.study?forceText(v.c.P):'Ver relatório'
- el('zoneOutput').innerHTML='<div class="zoneTop"><div class="zoneFigure">'+levelSketch(v,geo)+'</div><div>'+
-  '<small>'+Multi.code(geo.i)+' &nbsp; / &nbsp; Centro do vão</small><h3>Conexão em repouso a '+meters(geo.level)+' do piso</h3>'+
-  '<p class="hint">Altura do olhal '+meters(v.height)+' − flecha inicial '+meters(geo.f0)+'. '+position+'.</p>'+
-  '<p class="hint">Queda livre vertical = '+meters(ppe.length)+' + '+meters(dorsal)+' − '+meters(geo.level)+'. Fator = queda livre ÷ comprimento fechado.</p></div></div>'+
-  '<div class="tiles">'+fallTile('Queda livre máx. · '+Multi.code(geo.i),meters(ceilMM(geo.free)))+
-  fallTile('Fator de queda máx.',n(geo.factor))+
-  fallTile('Referência por pessoa',loading)+
-  fallTile('Sob os pés · '+Multi.code(high.i),meters(ceilMM(high.need)))+'</div>'+
-  '<div class="note '+(deficit?'loss':'distance')+'"><b>'+status+'</b> '+(partial&&low?'Há vãos sem comparação. ':'')+scope+risk+'</div>'+
-  '<h3 class="zoneTitle">ZLQ por vão · '+origin+'</h3><div class="scroll">'+
-  peakTable(['Vão','Queda máx.','Fator máx.','Caso · posição','Descida','ZLQ¹','Sob os pés²','Disponível²','Saldo²'],zones.map(z=>[
-   Multi.code(z.i),demand(z.free),n(z.factor),z.id!==null?'<button type="button" class="caseLink" data-case="'+z.id+'">'+caseNo(z.id)+' · '+compactValue(z.pct)+'%</button>':z.pct===null?'Sem carga':'Doc. · 50%',
-   n(z.move),demand(z.zlq),demand(z.need),n(z.space),z.balance===null?'—':'<b class="'+(z.balance<-1e-9?'shortage':'')+'">'+decimal(floorMM(z.balance))+'</b>'
-  ]))+'</div>'+
-  '<p class="hint">Medidas em metros. ¹ Desde a conexão em repouso no ponto indicado. ² Abaixo dos pés. Necessidades arredondadas para cima e saldos para baixo ao milímetro. Confira também o pêndulo e o resgate.</p>'+
-  '<p class="hint"><b>ZLQ pessoal de '+meters(ppe.zlq)+'.</b> '+info+' A queda máxima é geométrica, no meio de cada vão. A posição que exige mais espaço pode ser outra.</p>'+
-  '<p class="hint">'+(mode==='estimate'?'Força vertical imposta para estudo. O pico real depende do sistema. ':'')+
-  (gear?source(gear):esc(ref))+(mode==='estimate'?'':' · '+esc(doc))+
-  (key==='ultra-usl005600108'?' · Verifique a exigência do manual de ancoragem acima do usuário.':'')+
-  ' Confira o alcance, a altura em suspensão, o CA e a posição do carro. A análise admite conexão direta e queda alinhada, sem rebaixo do carro.</p>'+
-  '<p class="hint">'+(v.n>1?'Verificar quedas simultâneas e sucessivas, incluindo o curso residual. ':'')+
-  'A comparação geométrica não libera o uso. Confirme a ZLQ com o fabricante ou pessoa competente autorizada por ele (NBR 16489, F.4).</p>'
+ el('clear').setAttribute('aria-invalid',String(!!v.measureError))
+ const comparison=v.measureError?'Medições desconsideradas. '+v.measureError:low?siteStatus(low)+' em '+Multi.code(low.i)+
+  (partial?' entre os vãos com dados. Há vãos sem comparação.':'.'):''
+ const alert=comparison?`<div id="zoneCompare" class="note ${v.measureError||low?.balance < -1e-12?'loss':'distance'}"><b>Obra · ${esc(comparison)}</b>${low?' A comparação de distâncias não libera o uso.':''}</div>`:''
+ const label=mode==='estimate'?'Altura livre mínima estimada':'Altura livre mínima'
+ const card=`<div class="zoneHero"><div><span>${label}</span><strong id="minimumHeight">${meters(ceilMM(high.need))}</strong></div>
+ <div><b id="governingSpan">${caption}</b><p>Do piso de trabalho até o topo do obstáculo inferior mais próximo.</p>
+ <p>${localized?'Maior valor entre as posições carregadas deste caso.':'Maior exigência entre os vãos analisados.'}</p></div></div>`
+ el('zoneOutput').innerHTML=card+alert+`<p class="zoneCaution">${esc(scope+risk+review)}</p>
+ <div class="zoneHeading"><h3>Altura mínima por vão</h3><span>${origin}</span></div>
+ <div class="scroll" id="clearanceTable">${zoneTable(v)}</div>
+ <p class="hint">A altura mínima parte do piso. A ZLQ parte da conexão em repouso. A posição é medida a partir da base esquerda. Mínimos arredondados para cima e saldos para baixo ao milímetro.</p>
+ <section id="cutSheet"><div class="cutTools"><h3>Corte cotado</h3><select id="zoneSelect" aria-label="Vão do corte cotado">${selection}</select><span id="cutBalance"></span>
+ <button type="button" id="cutSvg">Salvar corte SVG</button></div>
+ <label class="printChoice" id="printChoice" hidden><input id="printAllZones" type="checkbox">Incluir os cortes de todos os vãos analisados no PDF</label>
+ <div id="zoneDraw"></div><div id="cutEquation"></div><p class="hint" id="cutNote"></p></section>
+ <div id="zoneDetails"><h3>Queda livre e hipóteses</h3>
+ <div class="tiles">${fallTile('Queda máx. · '+Multi.code(geo.i),meters(ceilMM(geo.free)))+fallTile('Fator de queda máx.',decimal(geo.factor))+fallTile('Referência por pessoa',v.study?forceText(v.c.P):'Ver relatório')+fallTile('ZLQ do talabarte',meters(ppe.zlq))}</div>
+ <p class="hint">A maior queda geométrica ocorre no meio de ${Multi.code(geo.i)}. Comprimento fechado ${meters(ppe.length)} + engate ${meters(dorsal)} − cota de repouso (${meters(geo.level)}). A posição de maior altura livre exigida pode ser outra.</p>
+ <div class="scroll">${table(['Vão','Flecha inicial máx. (m)','Cota mínima (m)','Queda máx. (m)','Fator máx.'],zones.map(z=>[Multi.code(z.i),decimal(z.f0),decimal(z.level),decimal(ceilMM(z.free)),decimal(z.factor)]))}</div>
+ <p class="hint">${mode==='estimate'?'Força vertical imposta para estudo. O pico real depende do sistema. ':''}${gear?source(gear):esc(ref)}${mode==='estimate'?'':' · '+esc(doc)}
+ ${key==='ultra-usl005600108'?' · Confira a exigência do manual de ancoragem acima do usuário.':''} Verifique o alcance, o CA, a suspensão, o pêndulo e o resgate. Considera-se conexão direta, sem rebaixo do carro e queda alinhada.</p>
+ <p class="hint">${v.n>1?'Verificar quedas simultâneas e sucessivas, inclusive o curso residual. ':''}Confirme a ZLQ com o fabricante ou pessoa competente autorizada por ele (NBR 16489, F.4). Estudo sem liberação de uso.</p></div>`
+ el('zoneSelect').onchange=e=>updateCut(v,Number(e.target.value))
+ el('cutSvg').onclick=()=>{
+  if(v!==data||!v.zoneReport)return
+  const z=zones[v.zoneIndex]
+  storeDownload(Corte.draw(v,z),'image/svg+xml;charset=utf-8','corte-zlq-'+Multi.code(z.i)+'.svg')
+ }
+ const sheet=el('cutSheet')
+ el('zoneOutput').append(sheet)
+ if(choice.length>1){
+  el('printChoice').hidden=false
+  el('printAllZones').checked=allCuts
+  el('printAllZones').onchange=e=>{allCuts=e.target.checked}
+ }
+ updateCut(v,initial.i)
 }
+el('zoneOutput').addEventListener('click',event=>{
+ const button=event.target.closest('[data-zone]')
+ if(!button||!data?.zoneReport)return
+ updateCut(data,Number(button.dataset.zone))
+ el('cutSheet').scrollIntoView({block:'start'})
+})
+
+// A impressão normal mostra o corte escolhido. Os demais são construídos
+// somente ao imprimir, sem alterar o caso de forças selecionado.
+window.addEventListener('beforeprint',()=>{
+ const v=data
+ if(!allCuts||!v?.zoneReport||fixed||el('geometry').hidden||el('otherCuts'))return
+ const other=document.createElement('div')
+ other.id='otherCuts'
+ for(const z of v.zoneReport.zones){
+  if(z.need===null||z.i===v.zoneIndex)continue
+  const section=document.createElement('section')
+  section.className='printedCut'
+  const note=document.createElement('p')
+  note.textContent=projectPpeName()+' · '+projectContext(v)+'. '+(z.id!==null?Multi.name(v.study.cases[z.id].pts)+'. ':'')+siteStatus(z)+'.'
+  section.innerHTML=Corte.draw(v,z)
+  section.append(note)
+  other.append(section)
+ }
+ el('zoneOutput').append(other)
+})
+window.addEventListener('afterprint',()=>el('otherCuts')?.remove())
 function projectTerminals(v){
  const {study:st}=v,{c,plan,basePeaks}=st
  // Só há um ramo em cada terminal. Logo, a resultante local coincide com sua tração.
@@ -162,17 +243,24 @@ function projectTerminals(v){
 el('zoneCsv').onclick=()=>{
  if(!data?.zoneReport||fixed)return
  const v=data,{gear,ref,ppe,mass,dorsal,mode,doc}=v.equipment
- const rows=[['Uso','Projeto','Vão','Comprimento (m)','Olhal sobre piso (m)','Engate (m)','Massa individual (kg)','Talabarte','Comprimento fechado (m)','ZLQ EPI (m)','Origem EPI','Método','Documento','Flecha inicial máx. (m)','Cota mín. do cabo (m)','Queda livre máx. (m)','Fator máx.','Caso','Posição (%)','Cota local (m)','Descida (m)','ZLQ desde conexão (m)','Necessário abaixo dos pés (m)','Disponível abaixo dos pés (m)','Saldo (m)','Força imposta por pessoa (kN)','Cabo','EA (kN)','Peso (N/m)','Pré-tração (kN)','Vínculo','Busca']]
+ const rows=[['Uso','Projeto','Vão','Comprimento (m)','Olhal sobre piso (m)','Engate (m)','Massa individual (kg)','Talabarte','Comprimento fechado (m)','ZLQ EPI (m)','Origem EPI','Método','Documento','Flecha inicial máx. (m)','Cota mín. do cabo (m)','Queda livre máx. (m)','Fator máx.','Caso','Posição (%)','Cota local (m)','Descida (m)','ZLQ desde conexão (m)','Altura livre mínima do piso ao topo do obstáculo (m)','Disponível abaixo dos pés (m)','Saldo (m)','Força imposta por pessoa (kN)','Cabo','EA (kN)','Peso (N/m)','Pré-tração (kN)','Vínculo','Busca','Maior exigência entre os vãos analisados','Posição desde a base esquerda (m)','Base esquerda','Verificação da obra','Cenário usado para a ZLQ']]
  for(const z of v.zoneReport.zones)rows.push([
   'Estudo preliminar. Confirmar apoios, alcance, quedas sucessivas e sistema. Não executar.',projectContext(v),Multi.code(z.i),v.L[z.i],v.height,dorsal,mass,projectPpeName(),ppe.length,ppe.zlq,
   ref+(gear?' · '+gear.fonte:''),fallOption('zlqMode'),mode==='estimate'?'':doc,z.f0,z.level,z.free,z.factor,z.id===null?'':caseNo(z.id),z.pct,z.pointLevel,z.move,
-  z.zlq===null?null:ceilMM(z.zlq),z.need===null?null:ceilMM(z.need),z.space,z.balance===null?null:floorMM(z.balance),v.study?v.c.P:null,v.c.origin,v.c.EA,v.c.w*1000,v.c.T0,guideName(v.c.guide),v.study?.plan.label||'Relatório do conjunto'
+  z.zlq===null?null:ceilMM(z.zlq),z.need===null?null:ceilMM(z.need),z.space,z.balance===null?null:floorMM(z.balance),v.study?v.c.P:null,v.c.origin,v.c.EA,v.c.w*1000,v.c.T0,guideName(v.c.guide),v.study?.plan.label||'Relatório do conjunto',
+  z.need===null?'Sem carga':v.zoneReport.governing.includes(z.i)?'Sim':'Não',z.pct===null?null:z.pct*v.L[z.i]/100,tag(z.i),
+  v.measureError||siteStatus(z),z.id===null?mode==='estimate'?'Sem carga':fallOption('zlqMode'):Multi.name(v.study.cases[z.id].pts)
  ])
  const cell=x=>typeof x==='number'?'"'+decimal(x,6)+'"':csvCampo(x)
  storeDownload('\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n'),'text/csv;charset=utf-8','zlq-por-vao.csv')
 }
+el('clearMeasures').onclick=()=>{
+ el('clear').value=''
+ el('clear').dispatchEvent(new Event('input',{bubbles:true}))
+}
 el('form').onsubmit=ev=>ev.preventDefault()
 el('form').oninput=({target})=>{
+ const preferred=target.id==='clear'?data?.zoneIndex:undefined
  if(!['docSource','docValue','clear'].includes(target.id)){
   el('docSource').value=''
   el('docValue').value=''
@@ -185,7 +273,7 @@ el('form').oninput=({target})=>{
   el('props').value='given'
   el('projectOptions').open=true
  }
- render()
+ render(preferred)
 }
 
 // A configuração leva apenas valores de campos conhecidos. Uma importação
@@ -203,7 +291,7 @@ el('projectFile').onchange=async ev=>{
  try{
   check(file.size<=65536,'O arquivo de configuração ultrapassa 64 kB.')
   const {formato,fields}=JSON.parse(await file.text())
-  check(formato==='linha-7'&&fields&&Object.keys(fields).length===projectInputs.length,'Selecione uma configuração salva no Projeto V7.')
+  check(formato==='linha-7'&&fields&&Object.keys(fields).length===projectInputs.length,'Selecione uma configuração salva no Projeto V7 ou V8.')
   for(const x of projectInputs){
    const value=fields[x.id]
    check(Object.hasOwn(fields,x.id)&&typeof value==='string'&&value.length<=(x.maxLength>0?x.maxLength:1024)&&
@@ -211,6 +299,7 @@ el('projectFile').onchange=async ev=>{
   }
   check(!fixed&&!el('geometry').hidden,'Abra a configuração na aba Projeto.')
   for(const x of projectInputs)x.value=fields[x.id]
+  el('clearCheck').open=!!fallText('clear')
   render()
   el('importNote').textContent='Entradas carregadas. Verifique a montagem, as hipóteses e os documentos antes de usar os resultados.'
  }catch(err){el('importNote').textContent=err instanceof SyntaxError?'Arquivo JSON inválido.':err.message}

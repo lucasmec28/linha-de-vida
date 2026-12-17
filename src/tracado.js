@@ -32,7 +32,7 @@ function read(){
  check(h>=0&&h<1000,'Confira o braço vertical em Engate, base e cabo. Para olhal abaixo do piso, informe a distância da base ao olhal, positiva ou zero.')
  return {L,h,n,height}
 }
-function makeDrawing({L,h,height,stations:X,total,lineSide}){
+function makeDrawing({L,h,height,stations:X,total,lineSide,zoneReport,equipment}){
  const pick=fixed?null:data?.pick
  const px=[65];for(let v of L)px.push(px.at(-1)+Math.max(130,690*v/total))
  const end=px.at(-1),W=end+65,ink='#18384a',teal='#00756e',warm='#9c4814'
@@ -40,6 +40,7 @@ function makeDrawing({L,h,height,stations:X,total,lineSide}){
  const line=(x,y,b,c,col=ink,t=1,d='')=>a+='<line x1="'+x+'" y1="'+y+'" x2="'+b+'" y2="'+c+'" stroke="'+col+'" stroke-width="'+t+'" stroke-dasharray="'+d+'"/>'
  const text=(x,y,s,col=ink,anchor='middle',weight='normal',size=14)=>a+='<text x="'+x+'" y="'+y+'" fill="'+col+'" text-anchor="'+anchor+'" font-size="'+size+'" font-weight="'+weight+'">'+s+'</text>'
  text(21,24,'PLANTA  /  X, Y',teal,'start','bold',13);text(W-21,24,'+X →     +Y ↑    ·    metros',ink,'end','normal',13)
+ if(zoneReport)text(W/2,24,'H mín. do piso ao obstáculo · '+(equipment.mode==='estimate'?'estimativa':'dados documentados'),teal,'middle','bold',13)
  line(65,68,end,68,'#8399a2');line(65,109,end,109,teal,3)
  text(21,181,'ELEVAÇÃO  /  X, Z',teal,'start','bold',13)
  text(W-21,181,'+X →   +Z ↑   ·   '+(fixed?'':'Piso ao olhal '+fmt(height,3)+' m   ·   ')+'Base ao olhal '+fmt(h,3)+' m',ink,'end','normal',13)
@@ -49,6 +50,13 @@ function makeDrawing({L,h,height,stations:X,total,lineSide}){
  px.forEach((x,i)=>{
   line(x,60,x,98,'#93a6ad');line(x-4,72,x+4,64);text(x,49,tag(i),ink,'middle','bold')
   if(i)text((px[i-1]+x)/2,61,fmt(L[i-1],3)+' m')
+  if(i&&zoneReport){
+   const z=zoneReport.zones[i-1],critical=zoneReport.governing.includes(i-1)
+   const label=z.need===null?'H mín. pendente':'H mín. '+meters(ceilMM(z.need))
+   const center=(px[i-1]+x)/2
+   a+='<rect x="'+(center-62)+'" y="145" rx="4" width="124" height="22" fill="'+(critical?teal:'#e2edee')+'"/>'
+   text(center,160,label,critical?'#fff':ink,'middle','bold',12)
+  }
   if(i&&pick){
    const ps=pick.rec.pts.filter(p=>p.i===i-1),x0=px[i-1],s=pick.result.spans[i-1]
    const xAt=u=>x0+(x-x0)*u/s.L
@@ -81,7 +89,7 @@ function makeDrawing({L,h,height,stations:X,total,lineSide}){
  text(W-21,325,'Σ L = '+fmt(total,3)+' m',ink,'end','bold')
  return a+'</svg>'
 }
-function render(){
+function render(preferredZone){
  resetMultiView()
  if(!fixed)projectFields()
  const same=el('distribution').value==='same';el('sameFields').hidden=!same;el('differentFields').hidden=same
@@ -89,6 +97,7 @@ function render(){
  el('project').setAttribute('aria-pressed',!fixed);el('example').setAttribute('aria-pressed',fixed)
  el('warning').textContent='';el('result').hidden=false;el('print').disabled=false
  try{data=read()}catch(error){data=null;el('warning').textContent=error.message+' Limites de tela sem relação com capacidade de uso.';el('result').hidden=true;el('print').disabled=true;return}
+ data.preferredZone=preferredZone
  let {L,h,n}=data,X=[0];L.forEach(v=>X.push(X.at(-1)+v));data.stations=X;data.total=X.at(-1)
  if(!fixed){
   el('guideFields').hidden=L.length===1||restraint()

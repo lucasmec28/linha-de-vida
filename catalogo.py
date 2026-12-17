@@ -84,7 +84,7 @@ def montar() -> str:
     extras = json.loads(texto("fichas-locais.json"))
     validar_terminais(extras)
     dados = f"const products = {serializar(fichas)}\nconst extrasLocais = {serializar(extras)}\n"
-    script = "\n".join([texto("tracado.js"),texto("mecanica.js"),texto("multivao.js"),texto("projeto.js"),texto("retencao.js"),texto("criterios.js"),
+    script = "\n".join([texto("tracado.js"),texto("mecanica.js"),texto("multivao.js"),texto("projeto.js"),texto("corte.js"),texto("retencao.js"),texto("criterios.js"),
                         texto("triagem.js"),dados,texto("painel.js"),texto("projeto-ui.js"),texto("retencao-ui.js"),texto("estudo.js"),texto("selecao.js")])
     modelo = texto("interface.html").replace("{{SELECAO}}",texto("selecao.html"))
     modelo = modelo.replace("{{RETENCAO}}", texto("retencao.html"))

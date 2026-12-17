@@ -151,4 +151,53 @@ for(const x of [
  {...move,source:' '},{...move,move:NaN},{...move,move:-1},{...move,move:0},{...move,mode:'total',total:mgo.zlq},{ppe:{...mgo,zlq:1.09}},
  {...move,mode:'total',total:4},{...move,mode:'total',total:Infinity}
 ])assert.throws(()=>cfg(x))
-console.log('Projeto V7 · Geometria, alcance, referências, ZLQ e envoltórias por vão conferidos.')
+console.log('Projeto · Geometria, alcance, referências, ZLQ e envoltórias por vão conferidos.')
+
+// V8. O vão de maior exigência independe da medição mais desfavorável.
+assert.deepEqual(all.governing,[1])
+assert.deepEqual(blank.governing,[1])
+assert.deepEqual(Projeto.finish(cfg()).governing,[])
+const equalSpans=scan(cable([8,8,8],1),{spaces:[5,4,3]})
+assert.deepEqual(equalSpans.governing,[0,1,2])
+assert.equal(equalSpans.criticalBalance.i,2)
+assert.equal(directed.zones[2].pct,null)
+
+// O desenho é autônomo e só consulta o caso que governa a ZLQ do vão.
+// Nenhuma coordenada pode depender de um estado de navegação da interface.
+const Corte=new Function('Multi','check','decimal','compactValue','ceilMM','esc','tag','caseNo',
+ read('corte.js')+'\nreturn Corte')(
+  Multi,(ok,err)=>{if(!ok)throw Error(err)},
+  x=>x.toFixed(3).replace('.',','),x=>String(x).replace('.',','),x=>Math.ceil(x*1000-1e-9)/1000,
+  String,i=>'B'+String(i+1).padStart(2,'0'),id=>'C'+String(id).padStart(3,'0'))
+const drawInput=(c,mode='estimate',height=2)=>({height,c,L:c.L,equipment:{mode,dorsal:1.5}})
+const example=drawInput(base)
+const manual=[point(5)]
+const atFive=scan(base,{height:2,spaces:[2.4]},manual).critical
+example.study={c:base,cases:[{pts:[]},{pts:manual}]}
+const noMeasurement=scan(base,{height:2,spaces:null},manual).critical
+const validateSvg=svg=>{
+ assert.match(svg,/^<svg.*xmlns="http:\/\/www.w3.org\/2000\/svg"/)
+ assert.doesNotMatch(svg,/NaN|undefined|Infinity|<script|<foreignObject/)
+ assert.ok(svg.endsWith('</svg>'))
+}
+for(const compact of [true,false]){
+ const drawing=Corte.draw(example,atFive,compact)
+ validateSvg(drawing)
+ for(const token of ['5%','0,500 m de B01','1,962 m','4,299 m','2,337 m','Obstáculo informado','2,400 m'])
+  assert.ok(drawing.includes(token),token)
+ assert.doesNotMatch(Corte.draw(example,noMeasurement,compact),/Obstáculo informado/)
+ const totalSvg=Corte.draw(drawInput(base,'total',1.9),complete,compact)
+ validateSvg(totalSvg)
+ assert.match(totalSvg,/Não indicada/)
+ assert.doesNotMatch(totalSvg,/Cabo sob carga/)
+ const moveSvg=Corte.draw(drawInput(base,'move',1.9),documented,compact)
+ assert.match(moveSvg,/Descida informada/)
+ assert.match(moveSvg,/4,630 m/)
+ assert.throws(()=>Corte.draw(example,directed.zones[2],compact),/não tem posição/)
+ const signed=drawInput(base,'estimate',-.1)
+ signed.study={c:base,cases:{[low.id]:{pts:[point(50)]}}}
+ const below=Corte.draw(signed,low,compact)
+ validateSvg(below)
+ assert.match(below,/-0,300 m/)
+}
+console.log('V8 · Cortes, posição local, empates, cota com sinal, medição opcional e modos documentados conferidos.')

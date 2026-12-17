@@ -28,9 +28,9 @@ class TestCatalogo(unittest.TestCase):
         self.assertEqual(tela, catalogo.montar())
         self.assertIn(catalogo.texto("multivao.js"), tela)
         self.assertIn(catalogo.texto("painel.js"), tela)
-        for nome in ("projeto.js", "projeto-ui.js", "configuracao.html", "folga.html", "retencao.js", "retencao-ui.js", "retencao.html"):
+        for nome in ("corte.js", "projeto.js", "projeto-ui.js", "configuracao.html", "folga.html", "retencao.js", "retencao-ui.js", "retencao.html"):
             self.assertIn(catalogo.texto(nome), tela)
-        self.assertEqual(st.download_button.call_args.kwargs["file_name"], "linha-de-vida-v7.html")
+        self.assertEqual(st.download_button.call_args.kwargs["file_name"], "linha-de-vida-v8.html")
         self.assertEqual(st.download_button.call_args.kwargs["data"], tela.encode("utf-8"))
 
     def test_referencias(self):

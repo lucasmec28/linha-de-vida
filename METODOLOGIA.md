@@ -1,4 +1,4 @@
-# Linha de vida horizontal · Nota de cálculo 07
+# Linha de vida horizontal · Nota de cálculo 08
 
 **Estudo de método para uma linha flexível de aço.** O exemplo ajuda a definir a interface com o projetista dos apoios. A instalação real exige verificação por profissional legalmente habilitado, especificação do sistema, evidências de desempenho e compatibilidade da montagem. O protótipo não libera uma instalação.
 
@@ -45,6 +45,14 @@ O app compara distâncias a partir da conexão inicial do talabarte. A ZLQ pesso
 Para uma distância D dos pés ao primeiro obstáculo, o espaço disponível desde a conexão é **A + D**. A necessidade sob os pés é **máx(0, ZLQ − A)** e o saldo é **A + D − ZLQ**. A queda livre, a abertura axial do absorvedor e a flecha inicial já participaram das parcelas pertinentes. Evite contá-las novamente.
 
 No modo estimado, a rotina conserva por vão a posição carregada e o caso de maior necessidade sob os pés. Um vão sem carga no caso dirigido fica sem essa estimativa. Nos modos documentados, o valor informado deve cobrir todo o percurso e todos os cenários previstos. O centro representa a menor cota inicial do vão para esse valor uniforme. Informe a menor distância D por vão ou uma única medida válida para todos. O vão com menor saldo entre os locais medidos pode diferir daquele que exige mais espaço. Onde faltar D, o saldo fica pendente.
+
+### Altura livre mínima e leitura do corte
+
+Para cada vão, o programa toma o maior valor de **máx(0, ZLQ(x) − A(x))** entre os pontos analisados. O destaque da linha usa o maior desses valores. O dado da obra é opcional. Quando disponível, a indicação de menor saldo vem dos vãos medidos com cálculo aplicável. Um obstáculo próximo pode fazer outro vão governar essa verificação. Em caso dirigido, os vãos sem carga ficam sem estimativa de altura livre. A tabela e o plano de bases indicam os empates. As alturas mínimas são arredondadas para cima ao milímetro e os saldos para baixo, após a comparação.
+
+O desenho mostra o vão e o caso que governam a altura livre local. A distância ao longo do vão parte da base esquerda. O perfil inicial usa a parábola de montagem e a flecha local vale 4 f₀,máx · r · (1 − r), com r = x/L. A curva sob carga vem do mesmo equilíbrio que determinou a altura mínima. A medição da obra fica em uma cota separada do limite requerido. Com descida documentada, só se indica o deslocamento local fornecido. Com ZLQ total documentada, o deslocamento da linha permanece desconhecido. O croqui é esquemático, com espaçamento de cotas ajustado para legibilidade. Use os valores indicados, sem medir o desenho. O deslocamento lateral do trabalhador na ilustração é gráfico. O cálculo supõe queda alinhada.
+
+O código de caso na tabela abre as ações simultâneas. No plano de bases, as alturas indicadas sobre cada vão pertencem à envoltória de ZLQ. O perfil do cabo e as cargas são do caso de forças selecionado, que pode ser diferente. Os arquivos CSV distinguem as duas origens.
 
 ### Conferência do exemplo inicial de Projeto
 
@@ -364,6 +372,13 @@ u(T) = c · máx(0, mín(1, (T − Tᵢ)/(Tf − Tᵢ)))
 ```
 
 A soma abrange os vãos que trocam cabo pela guia livre. Com guias travadas, a abertura afeta apenas o vão do terminal. Na tela, informar o curso axial em milímetros. Na equação, usar metros. Se as forças inicial e final forem iguais, a tração permanece no patamar durante a abertura e a compatibilidade determina o curso usado. Uma continuação com o dispositivo bloqueado após abrir todo o curso requer uma hipótese explícita de travamento. Sem essa hipótese, se a tração necessária ultrapassar o trecho documentado, a rotina interrompe o cálculo correspondente. O **Exemplo de Yu** admite travamento após 127 mm e patamar de 2.000 lbf (8,896 kN). Essa hipótese pertence à simulação publicada. Não deduzir o travamento da resistência à ruptura da peça.
+
+**Por que conferir a abertura de 100% em separado?** O curso do absorvedor terminal acrescenta comprimento ao longo do cabo. A descida vertical depende da geometria e da elasticidade da linha. O teste `node test_retencao.mjs` compara forças verticais impostas no centro de um vão de 10 m, apoios rígidos, flecha inicial de 0,20 m, EA de 4.158,864 kN e peso de 6,5 N/m. O exemplo é próprio do app. De [Yu, 2003, pp. 20 e 43–46](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=ucin1060886371&disposition=inline) vieram a lei idealizada e os parâmetros do absorvedor da linha.
+
+- **Com 6 kN**, liberar 127 mm axiais aumenta a flecha total de 0,597 para 0,943 m. A diferença vertical é de 346 mm. A tração cai de 25,458 para 16,276 kN. Nessa hipótese, o dispositivo já esgotou o curso e a tração superou o patamar de 8,896 kN.
+- **Com 2,60 kN**, a lei de abertura fornece 80,1 mm de curso e tração de 8,896 kN. Impor os 127 mm nessa mesma carga daria 7,563 kN, cerca de 15% abaixo da tração calculada com a abertura parcial.
+
+O curso total permite estudar a sensibilidade da folga após recalcular o equilíbrio. Verificar em separado o deslocamento dinâmico, a ativação, o fim de curso e os esforços nos apoios com dados do conjunto.
 
 ### Primeira parada por energia
 
