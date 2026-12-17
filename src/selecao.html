@@ -1,0 +1,80 @@
+<div id="selection" class="grid" hidden>
+<aside>
+<section class="card">
+<small>01 &nbsp; Ação na terminação</small>
+<h2>Base da comparação</h2>
+<label>Tração axial por extremidade<select id="selSource"><option value="estudo">IRSST · referência rígida</option><option value="projeto">Esforço de projeto externo</option></select></label>
+<div id="externalAction" hidden>
+<label>Montagem documentada<select id="selKit"><option value="">Olhal ou terminal do projeto</option><option value="57252">Travsmart 57252 · cunha</option><option value="57262">Travsmart 57262 · cunha</option></select></label>
+<label>Tração local (kN)<input id="selForce" inputmode="decimal" placeholder="Sem majoração"></label>
+<label>Caso e origem do esforço<input id="selRef" maxlength="150" placeholder="Memória, revisão e terminal"></label>
+<label>Fator na ação<select id="selFactored"><option value="unknown">A confirmar</option><option value="raw">Esforço sem majoração</option><option value="design">Já majorado</option></select></label>
+<label id="confirmKitWrap" class="checkLine" hidden><input type="checkbox" id="confirmKit">A ação pertence à cunha 193837 no kit selecionado, com cabo e configuração da ficha T-2212. Referência internacional.</label>
+</div>
+<p class="hint" id="selHelp"></p>
+<label>FS exigido na terminação<input id="selFS" inputmode="decimal" value="2,00"></label>
+<p class="hint">Mínimo de 2 nesta triagem, conforme orientação do Anexo D da NBR 16325-2. Adote o critério mais restritivo aplicável.</p>
+<button id="fromStudy" class="reset">Voltar ao estudo</button>
+</section>
+<section class="card" id="selRules">
+<small>02 &nbsp; Critério de leitura</small>
+<h3>O que a ficha informa?</h3>
+<p><b>Ruptura mínima</b><br>Dividir pelo FS do estudo uma única vez.</p>
+<p><b>Admissível para retenção</b><br>Usar o valor direto quando o FS já incluído atender ao exigido.</p>
+<p><b>Prova ou base desconhecida</b><br>Manter pendente até obter o critério do fabricante.</p>
+<p><b>Ruptura e admissível</b><br>Respeitar os dois limites, sem nova redução da carga admissível.</p>
+</section>
+</aside>
+<div>
+<section class="card">
+<div class="flex"><div><small>Seleção comercial &nbsp; / &nbsp; Terminações</small><h2>Esforço e resistência de catálogo</h2></div><button id="selCSV" type="button">Exportar CSV</button></div>
+<p class="hint" id="caseSummary"></p>
+<p id="selError" class="note" role="alert" hidden></p>
+<div class="tiles" id="selNumbers"></div>
+<p class="hint" id="selMetricNote">A meta de ruptura vale para a terminação em análise. A força aplicada aos apoios continua sem o fator de seleção. Capacidade de içamento e carga de prova não comprovam aptidão para reter pessoas.</p>
+</section>
+<section class="card" id="autoPanel">
+<div class="flex"><div><small>Fichas pré-cadastradas</small><h2>Triagem automática</h2></div>
+<label aria-label="Filtrar por aplicação" style="margin:0"><select id="refGroup"><option value="">Todas as aplicações</option><option value="sistema">Sistemas horizontais</option><option value="estropo">Estropos de ancoragem</option><option value="eficiencia">Eficiência declarada</option><option value="icamento">Lingas de içamento</option><option value="cunha">Cunha · referência externa</option></select></label></div>
+<p class="note" id="autoStatus" role="status"></p>
+<p class="hint">Selecione o fabricante para conferir o uso autorizado e a fonte. O CSV inclui todas as referências, mesmo com filtro ativo.</p>
+<div id="autoTable" class="scroll"></div>
+<div id="autoDetails" aria-live="polite"></div>
+<div class="tools"><button type="button" id="askDoc">Baixar pedido técnico da ficha</button><button type="button" id="toLayout">Conferir sistemas por traçado →</button></div>
+</section>
+<section class="card" id="supplier">
+<details id="extraOffers"><summary>Avançado · Fichas adicionais de fornecedor</summary>
+<div class="flex"><div><small>Comparação por modelo</small><h2>Olhais e terminais montados</h2></div><button type="button" id="addOffer">+ Ficha de fornecedor</button></div>
+<p class="hint">Use a ficha do conjunto exato. A tração atua na terminação inteira. Não a divida pelo número de grampos.</p>
+<form id="offerForm" hidden autocomplete="off">
+<div class="pair"><label>Fabricante e modelo ou código<input id="offerName" maxlength="100" required></label>
+<label>Documento, revisão e página<input id="offerDoc" maxlength="160" required></label></div>
+<label>Base declarada pelo fornecedor<select id="offerType"><option value="incerta">Valor sem critério identificado</option><option value="minima">Ruptura mínima do conjunto</option><option value="admissivel">Limite admissível com FS incluído</option><option value="dupla">Ruptura mínima e limite admissível</option><option value="eficiencia">Ruptura do cabo e eficiência do olhal</option><option value="prova">Carga de prova ou de ensaio</option></select></label>
+<div class="offerValues">
+<label><span id="valueName">Valor de catálogo</span><input id="offerValue" inputmode="decimal" required></label>
+<label>Unidade<select id="offerUnit"><option>kN</option><option>kgf</option><option>tf</option></select></label>
+<label id="otherValue" hidden><span id="otherName"></span><input id="offerOther" inputmode="decimal"></label>
+</div>
+<p id="offerRule" class="hint"></p>
+<label class="checkLine"><input type="checkbox" id="offerMatch">A documentação cobre retenção de pessoas, o cabo e o terminal exatos, a direção da força e as condições de uso do caso selecionado.</label>
+<p id="offerError" class="note" role="alert" hidden></p>
+<div class="tools"><button type="submit" id="offerSave">Comparar ficha</button><button type="button" id="offerCancel">Cancelar</button></div>
+</form>
+<div id="offerResults" aria-live="polite"></div>
+<p class="hint">A comparação usa valores antes do arredondamento. Uma candidata atende somente ao critério de força. A compatibilidade declarada ainda exige conferência técnica. As fichas ficam nesta sessão. Salve o JSON para reutilizá-las em outros estudos.</p>
+<div class="tools"><button type="button" id="saveOffers" disabled>Salvar fichas JSON</button><button type="button" id="openOffers">Importar fichas JSON</button><input hidden type="file" accept=".json,application/json" id="offersFile"></div>
+<p id="importInfo" class="hint" role="status">A importação preserva os dados comerciais e pede nova conferência da compatibilidade.</p></details>
+</section>
+<section class="card" id="commercial">
+<div class="flex"><div><small>Referências brasileiras &nbsp; / &nbsp; SIVA</small><h2>Cabos, sapatilhos e grampos</h2></div><button id="selSiva" type="button">Ver fichas SIVA</button></div>
+<p class="hint">Agrupamento por bitola para consulta. A coluna de diferença usa a ruptura tabelada do cabo sem terminal menos a meta do olhal. É uma comparação bruta à mesma força de referência.</p>
+<div class="scroll" id="bareTable"></div>
+<p class="note">As fichas mostram a prova do sapatilho e os dados de montagem do grampo. Falta a resistência do olhal montado para retenção de pessoas. Nenhum conjunto SIVA foi selecionado automaticamente.</p>
+<p class="hint">A substituição do cabo altera sua massa e rigidez e exige recalcular a linha. Diferença positiva na tabela não comprova a capacidade da terminação. Clique na bitola ou no código para consultar o fabricante.</p>
+</section>
+<section class="card" id="selRefs">
+<h3>Separação das verificações</h3>
+<p class="hint">NBR 16489:2017, itens 3.9, 12.1, 12.2 e 12.9.2. O fator típico de 2,5 de certos EPI não se acumula com o do olhal. O item 16.4.4 recomenda, para cada ponto da linha horizontal, ruptura mínima de duas vezes a ação local na direção de serviço. O projetista verifica os apoios à parte.</p>
+<p class="hint">NBR 16325-2:2024, Anexo D, itens D.2.1 a D.2.4. Aplique eficiência somente à ruptura do cabo sem terminação e mediante documentação da montagem. Não aplique eficiência à resistência já declarada para o olhal.</p>
+</section>
+</div></div>

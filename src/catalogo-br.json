@@ -1,0 +1,235 @@
+[
+  {
+    "id": "siva-af-ips-09",
+    "grupo": "Cabo de uso geral",
+    "marca": "SIVA",
+    "modelo": "6×19 AF galvanizado · 3/8″ IPS",
+    "dados": "Ø 9,53 mm. Massa de referência 0,35 kg/m. Classe IPS 1.770 N/mm². Ruptura tabelada 5.409 kgf (≈ 53,04 kN).",
+    "limite": "Tabela conjunta 6×19 e 6×25, coluna AF/AFA. Confirmar construção, alma e certificado do lote. Faltam rigidez axial e validação do conjunto para quedas.",
+    "fonte": "https://www.siva.com.br/produtos/cabos-de-aco/uso-geral/construcoes-6x19-6x25",
+    "local": "Uso geral · tabela de peso e ruptura IPS · 3/8″",
+    "comparacao": {
+      "bitola": "3/8″",
+      "fsIncluido": null,
+      "base": "rupturaTabelada",
+      "diametro": 9.53,
+      "valor": 5409,
+      "unidade": "kgf"
+    }
+  },
+  {
+    "id": "siva-af-ips-08",
+    "grupo": "Cabo de uso geral",
+    "marca": "SIVA",
+    "modelo": "6×19 AF galvanizado · 5/16″ IPS",
+    "dados": "Ø 7,94 mm. Massa de referência 0,24 kg/m. Classe IPS 1.770 N/mm². Ruptura tabelada 3.755 kgf (≈ 36,82 kN).",
+    "limite": "Tabela conjunta 6×19 e 6×25, coluna AF/AFA. Confirmar construção, alma e certificado do lote. Faltam rigidez axial e validação do conjunto para quedas.",
+    "fonte": "https://www.siva.com.br/produtos/cabos-de-aco/uso-geral/construcoes-6x19-6x25",
+    "local": "Uso geral · tabela de peso e ruptura IPS · 5/16″",
+    "comparacao": {
+      "bitola": "5/16″",
+      "fsIncluido": null,
+      "base": "rupturaTabelada",
+      "diametro": 7.94,
+      "valor": 3755,
+      "unidade": "kgf"
+    }
+  },
+  {
+    "id": "siva-af-ips-13",
+    "grupo": "Cabo de uso geral",
+    "marca": "SIVA",
+    "modelo": "6×19 AF galvanizado · 1/2″ IPS",
+    "dados": "Ø 12,70 mm. Massa de referência 0,63 kg/m. Classe IPS 1.770 N/mm². Ruptura tabelada 9.607 kgf (≈ 94,21 kN).",
+    "limite": "Tabela conjunta 6×19 e 6×25, coluna AF/AFA. Confirmar construção, alma e certificado do lote. Faltam rigidez axial e validação do conjunto para quedas.",
+    "fonte": "https://www.siva.com.br/produtos/cabos-de-aco/uso-geral/construcoes-6x19-6x25",
+    "local": "Uso geral · tabela de peso e ruptura IPS · 1/2″",
+    "comparacao": {
+      "bitola": "1/2″",
+      "fsIncluido": null,
+      "base": "rupturaTabelada",
+      "diametro": 12.7,
+      "valor": 9607,
+      "unidade": "kgf"
+    }
+  },
+  {
+    "id": "ultra-usl005600108",
+    "grupo": "Talabarte com absorvedor",
+    "marca": "Ultra Safe",
+    "modelo": "SDE Y Duplo MGO56 · USL005600108",
+    "dados": "Comprimento 1,08 m. Com absorvedor aberto, 1,63 m. ZLQ do talabarte 4,13 m desde a ancoragem. Massa total do usuário com equipamentos de 60 a 100 kg.",
+    "limite": "Manual veda fator 2. Conferir etiqueta e combinação com cinturão no CA. Verificar à parte o deslocamento da linha e dos apoios.",
+    "fonte": "https://framerusercontent.com/assets/iBQVTIPz2KrYwiPwNSpbHItV8QA.pdf",
+    "local": "Manual SDE Y Duplo MGO56/110 · rev. 3 · abr/2023 · p. 2"
+  },
+  {
+    "id": "ultra-usl0056ex150",
+    "grupo": "Talabarte com absorvedor",
+    "marca": "Ultra Safe",
+    "modelo": "Expand Duplo Y · USL0056EX150",
+    "dados": "Comprimento 1,50 m. ZLQ do talabarte 4,77 m desde a ancoragem. Faixa de 60 a 100 kg incluindo equipamentos, segundo o manual.",
+    "limite": "Manual veda fator 2. A divulgação de ensaio a 140 kg não amplia a faixa de uso. Exigir confirmação da revisão e do conjunto. A ZLQ total exigida depende também da linha e dos apoios.",
+    "fonte": "https://framerusercontent.com/assets/qaMVz35opQhKtGPx1lPFCEhqM.pdf",
+    "local": "Manual Expand Duplo 56 Elast · rev. 5 · out/2024 · pp. 1–2"
+  },
+  {
+    "id": "dp-abs55c",
+    "grupo": "Absorvedor de linha",
+    "marca": "Delta Plus Brasil",
+    "modelo": "ABS55C · BATILIGNE",
+    "dados": "Peça de aço inoxidável na extremidade da linha para reduzir esforços no cabo e na estrutura.",
+    "limite": "A ficha não fornece curso nem curva de força × deslocamento. O código 55 não define uma força para cálculo. Este absorvedor atua na linha e não substitui o do EPI.",
+    "fonte": "https://media.deltaplus.eu/m/1995ebd852f67143/original/FC_BATILIGNE.pdf",
+    "local": "Ficha comercial BATILIGNE · FC_BATILIGNE · p. 3"
+  },
+  {
+    "id": "dp-batiligne",
+    "grupo": "Sistema horizontal",
+    "marca": "Delta Plus Brasil",
+    "modelo": "BATILIGNE Inox · Linha Essential",
+    "dados": "Kits comerciais de 15, 30 e 40 m ou sem cabo. A ficha indica até 15 m entre suportes. Há indicador visual de tensão e passagem pelos intermediários.",
+    "limite": "O comprimento do kit não define o vão admissível na obra. Confirmar geometria, número de usuários, forças, flecha e admissibilidade de apoios próprios com o fabricante.",
+    "fonte": "https://media.deltaplus.eu/m/1995ebd852f67143/original/FC_BATILIGNE.pdf",
+    "local": "Ficha comercial BATILIGNE · FC_BATILIGNE · p. 2"
+  },
+  {
+    "id": "siva-gp-pf-09",
+    "grupo": "Grampo pesado",
+    "marca": "SIVA",
+    "modelo": "GP-PF-09 · 3/8″",
+    "dados": "Grampo tipo U forjado em aço 1045. Corpo galvanizado a fogo. Massa unitária 0,19 kg.",
+    "limite": "O fabricante limita o uso a movimentação horizontal, cabos estáticos e fixação em equipamentos de elevação de cargas. Veda lingas com grampo U. Sem validação para retenção de pessoas.",
+    "fonte": "https://www.siva.com.br/produtos/acessorios/grampos/grampo-pesado-forjado-clips",
+    "local": "Grampo pesado forjado · observações 1 e 2 · tabela GP-PF-09",
+    "comparacao": {
+      "bitola": "3/8″",
+      "fsIncluido": null,
+      "base": "semResistencia"
+    }
+  },
+  {
+    "id": "siva-gp-pf-08",
+    "grupo": "Grampo pesado",
+    "marca": "SIVA",
+    "modelo": "GP-PF-08 · 5/16″",
+    "dados": "Grampo tipo U forjado em aço 1045. Corpo galvanizado a fogo. Massa unitária 0,14 kg.",
+    "limite": "O fabricante limita o uso a movimentação horizontal, cabos estáticos e fixação em equipamentos de elevação de cargas. Veda lingas com grampo U. Sem validação para retenção de pessoas.",
+    "fonte": "https://www.siva.com.br/produtos/acessorios/grampos/grampo-pesado-forjado-clips",
+    "local": "Grampo pesado forjado · observações 1 e 2 · tabela GP-PF-08",
+    "comparacao": {
+      "bitola": "5/16″",
+      "fsIncluido": null,
+      "base": "semResistencia"
+    }
+  },
+  {
+    "id": "siva-gp-pf-13",
+    "grupo": "Grampo pesado",
+    "marca": "SIVA",
+    "modelo": "GP-PF-13 · 1/2″",
+    "dados": "Grampo tipo U forjado em aço 1045. Corpo galvanizado a fogo. Massa unitária 0,34 kg.",
+    "limite": "O fabricante limita o uso a movimentação horizontal, cabos estáticos e fixação em equipamentos de elevação de cargas. Veda lingas com grampo U. Sem validação para retenção de pessoas.",
+    "fonte": "https://www.siva.com.br/produtos/acessorios/grampos/grampo-pesado-forjado-clips",
+    "local": "Grampo pesado forjado · observações 1 e 2 · tabela GP-PF-13",
+    "comparacao": {
+      "bitola": "1/2″",
+      "fsIncluido": null,
+      "base": "semResistencia"
+    }
+  },
+  {
+    "id": "siva-sp-p-09",
+    "grupo": "Sapatilho pesado",
+    "marca": "SIVA",
+    "modelo": "SP-P-09 · 3/8″",
+    "dados": "Galvanizado a fogo. Massa unitária 0,06 kg. Carga de prova 18,1 kN.",
+    "limite": "A carga de prova do sapatilho não determina a capacidade do olhal montado. Verificar cabo, geometria e terminação no sistema ensaiado.",
+    "fonte": "https://www.siva.com.br/produtos/acessorios/sapatilhos/sapatilho-pesado-abnt-nbr-11900-1",
+    "local": "Sapatilho pesado · tabela SP-P-09 · NBR 11900-1 citada no catálogo",
+    "notaNormativa": "Referência do estudo · ABNT NBR 11900-1:2013, Errata 1 de 08/05/2026. A Figura 1 b revisada elimina a cota J do sapatilho com reforço.",
+    "comparacao": {
+      "bitola": "3/8″",
+      "fsIncluido": null,
+      "base": "prova",
+      "valor": 18.1,
+      "unidade": "kN"
+    }
+  },
+  {
+    "id": "siva-sp-p-08",
+    "grupo": "Sapatilho pesado",
+    "marca": "SIVA",
+    "modelo": "SP-P-08 · 5/16″",
+    "dados": "Galvanizado a fogo. Massa unitária 0,04 kg. Carga de prova 12,7 kN.",
+    "limite": "A carga de prova do sapatilho não determina a capacidade do olhal montado. Verificar cabo, geometria e terminação no sistema ensaiado.",
+    "fonte": "https://www.siva.com.br/produtos/acessorios/sapatilhos/sapatilho-pesado-abnt-nbr-11900-1",
+    "local": "Sapatilho pesado · tabela SP-P-08 · NBR 11900-1 citada no catálogo",
+    "notaNormativa": "Referência do estudo · ABNT NBR 11900-1:2013, Errata 1 de 08/05/2026. A Figura 1 b revisada elimina a cota J do sapatilho com reforço.",
+    "comparacao": {
+      "bitola": "5/16″",
+      "fsIncluido": null,
+      "base": "prova",
+      "valor": 12.7,
+      "unidade": "kN"
+    }
+  },
+  {
+    "id": "siva-sp-p-13",
+    "grupo": "Sapatilho pesado",
+    "marca": "SIVA",
+    "modelo": "SP-P-13 · 1/2″",
+    "dados": "Galvanizado a fogo. Massa unitária 0,13 kg. Carga de prova 31,9 kN.",
+    "limite": "A carga de prova do sapatilho não determina a capacidade do olhal montado. Verificar cabo, geometria e terminação no sistema ensaiado.",
+    "fonte": "https://www.siva.com.br/produtos/acessorios/sapatilhos/sapatilho-pesado-abnt-nbr-11900-1",
+    "local": "Sapatilho pesado · tabela SP-P-13 · NBR 11900-1 citada no catálogo",
+    "notaNormativa": "Referência do estudo · ABNT NBR 11900-1:2013, Errata 1 de 08/05/2026. A Figura 1 b revisada elimina a cota J do sapatilho com reforço.",
+    "comparacao": {
+      "bitola": "1/2″",
+      "fsIncluido": null,
+      "base": "prova",
+      "valor": 31.9,
+      "unidade": "kN"
+    }
+  },
+  {
+    "id": "dp-ci8",
+    "grupo": "Cabo de sistema",
+    "marca": "Delta Plus Brasil",
+    "modelo": "CI8 · BATILIGNE",
+    "dados": "Cabo de aço inoxidável de 8 mm, construção 7×7, com identificação no núcleo.",
+    "limite": "Componente de sistema. O folheto não traz rigidez axial nem curva de tração. Exigir correspondência exata de código e revisão.",
+    "fonte": "https://media.deltaplus.eu/m/1995ebd852f67143/original/FC_BATILIGNE.pdf",
+    "local": "Ficha comercial BATILIGNE · FC_BATILIGNE · p. 3"
+  },
+  {
+    "id": "dp-baint2",
+    "grupo": "Apoio intermediário",
+    "marca": "Delta Plus Brasil",
+    "modelo": "BA.INT2 · BATILIGNE",
+    "dados": "Passagem do usuário sem se desconectar da linha. Espaçamento máximo de 15 m na ficha.",
+    "limite": "A passagem do usuário não caracteriza o deslizamento axial do cabo. Confirmar atrito, distribuição de esforços e fixação antes da análise multivão.",
+    "fonte": "https://media.deltaplus.eu/m/1995ebd852f67143/original/FC_BATILIGNE.pdf",
+    "local": "Ficha comercial BATILIGNE · FC_BATILIGNE · p. 3"
+  },
+  {
+    "id": "dp-es2",
+    "grupo": "Terminal de sistema",
+    "marca": "Delta Plus Brasil",
+    "modelo": "ES-2 · BATILIGNE",
+    "dados": "Terminal em aço inoxidável para a ponta do cabo, aplicado com ferramenta específica.",
+    "limite": "O folheto não declara eficiência ou força de ruptura da terminação montada. A substituição por grampos exige validação específica.",
+    "fonte": "https://media.deltaplus.eu/m/1995ebd852f67143/original/FC_BATILIGNE.pdf",
+    "local": "Ficha comercial BATILIGNE · FC_BATILIGNE · p. 3"
+  },
+  {
+    "id": "dp-batsl250",
+    "grupo": "Tensor de sistema",
+    "marca": "Delta Plus Brasil",
+    "modelo": "WVBATSL250 · BATILIGNE",
+    "dados": "Tensor manual do sistema em cabo inox 316. A ficha distingue o tensor manual do tensor de crimpagem WVBATSL350.",
+    "limite": "Confirmar a pré-tensão, a unidade de força e a faixa de ajuste no manual de instalação aplicável. O número do modelo não define a pré-tensão.",
+    "fonte": "https://www.deltaplusbrasil.com.br/o/commerce-media/accounts/-1/attachments/590477687?download=true&locale=pt_BR&siteKey=bresil",
+    "local": "Ficha técnica PT-BR BATILIGNE · pp. 1–2"
+  }
+]

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linha de vida · V4 · Seleção por catálogo</title>
+<style>
+{{CSS}}</style>
+<header><div class="wrap flex"><div><small>Estudo de engenharia &nbsp; / &nbsp; 04</small><h1>Linha de vida horizontal</h1><p>Catálogos de fabricantes · Plano de bases e quadro de cargas</p></div><button id="print">Imprimir / salvar PDF</button></div></header>
+<main>
+<nav class="mode" aria-label="Modos do estudo"><button id="irsst">Estudo IRSST</button><button id="compare">Seleção por catálogo</button><button id="project">Traçado livre</button><button id="example">Exemplo SESI</button><button id="catalog">Catálogos BR</button><p>Protótipo para estudo · Sem validade para execução</p></nav>
+{{SELECAO}}
+<div id="study" class="grid">
+<aside>
+<section class="card">
+<small>01 &nbsp; Caso de estudo</small>
+<h2>Um vão · Uma pessoa</h2>
+<label>Vão do estudo<select id="rL"><option value="5">5 m</option><option value="10" selected>10 m</option><option value="15">15 m</option></select></label>
+<p id="mount" class="hint"></p>
+<label>Dos pés ao obstáculo inferior (m)<input inputmode="decimal" id="rD" value="4,00" placeholder="A medir"></label><p class="hint">Distância vertical disponível abaixo dos pés. A altura de queda livre do exemplo fica fixa em 1,20 m.</p>
+<hr>
+<small>02 &nbsp; Absorção de energia</small>
+<label for="rPPE">Talabarte com absorvedor integrado</label>
+<select id="rPPE"><option value="E4">Referência E4 do IRSST</option><option value="ultra-usl005600108">Ultra Safe · MGO56</option><option value="ultra-usl0056ex150">Ultra Safe · Expand Duplo Y</option></select>
+<p class="hint" id="ppeInfo"></p>
+<label>Absorvedor no cabo<select id="rLine"><option value="none">Sem absorvedor de linha</option><option value="dp-abs55c">Com absorvedor · ABS55C</option><option value="custom">Com outro absorvedor</option></select></label>
+<p class="hint" id="lineInfo"></p>
+<hr>
+<small>03 &nbsp; Apoios iguais</small>
+<p class="hint">Apoio rígido como referência. O app não dimensiona o poste, a placa ou as fixações.</p>
+<details id="advanced"><summary>Comparar apoio elástico</summary>
+<label>Rigidez por apoio (kN/m)<input id="rK" inputmode="decimal" placeholder="Exemplo do guia · 4230"></label>
+<p class="hint">K horizontal do conjunto no olhal. Em um modelo externo linear, divida a força em kN pelo deslocamento em metros, na direção da linha. Vazio mantém só a referência rígida.</p>
+</details>
+<button id="resetStudy" class="reset">Restaurar caso de 10 m</button>
+</section>
+</aside>
+<div>
+<section class="card">
+<div class="flex"><div><small>IRSST R-971 &nbsp; / &nbsp; Método estático</small><h2 id="caseName">Ações e espaço livre</h2></div><span class="status" id="rStatus">USO DIDÁTICO</span></div>
+<div id="rWarning" class="note" role="alert" hidden></div>
+<div id="rLive">
+<div class="tiles" id="numbers"></div>
+<div class="scroll" id="figureStudy"></div>
+<p id="figNote" class="hint"></p>
+<p class="hint" id="zOrigin"></p><div class="note positive" id="target"></div>
+<div id="rCompare" class="scroll"></div>
+<p class="hint">As alternativas usam a mesma força central e a mesma montagem. A tabela mostra o deslocamento sob a força de cada caso. O saldo compara apenas distâncias. A verificação da zona livre de queda (ZLQ) fica pendente até confirmar os apoios e o sistema.</p>
+</div>
+<div id="rBlocked" hidden>
+<h3>O que falta para calcular</h3>
+<div id="pending"></div>
+<button type="button" id="pendingCatalog">Ver documentação no catálogo</button>
+</div>
+</section>
+<section class="card" id="exportPanel">
+<div class="flex"><div><small>Interface com o projeto estrutural</small><h2>Plano de bases e ações</h2></div><div class="tools"><button id="rSvg">Salvar SVG</button><button id="rCsv">Baixar CSV</button></div></div>
+<p class="hint" id="rGeo"></p>
+<div class="scroll" id="rTable"></div>
+<p class="hint">Forças em kN e momentos em kN·m. Ações do cabo nos apoios do caso central, sem coeficientes e sem o peso distribuído do cabo no equilíbrio vertical. No modelo do poste, aplicar a força no topo. Na estrutura abaixo do poste, aplicar a resultante e o momento na base uma só vez. Sem peso do poste ou ações adicionais de montagem.</p>
+<p class="hint" id="rAnchor"></p>
+<button id="toSelection" type="button">Comparar terminais de catálogo →</button>
+</section>
+<section class="card" id="mathPanel">
+<h2>Memória de conferência</h2>
+<p class="hint" id="rMath"></p>
+<details><summary>Ver equações, parcelas e limites</summary>
+<p>O exemplo considera um cabo B de 12,7 mm, um vão nivelado e dois apoios idênticos, lineares e independentes. O diâmetro não identifica um produto nacional. A deformação do cabo é elástica. Não se atribui a ele o papel de dissipador.</p>
+<div class="formula">Sₐ = L/2 + 4 f₁² / (3 L)<br>c = L / {2 [Sₐ (1 + T / EA) + T / K]}<br>2 T √(1 − c²) = F<br>f₂ = (w L² + 2 F L) / (8 T)</div>
+<p>K é a rigidez horizontal de cada apoio completo no olhal, com placa, fixações e estrutura. No caso rígido, T/K vale zero. A raiz positiva é obtida por bisseção. O deslocamento horizontal no olhal é H/K, com H = T c. O peso distribuído entra na flecha conforme a equação 9. O quadro de ações segue o equilíbrio simplificado da equação 5, com F/2 vertical por extremo, sem a parcela vertical distribuída do cabo. Não somar a pré-tensão à tração calculada.</p>
+<p>A força central de 4 kN é imposta pelo caso E4, com absorvedor no talabarte e sem absorvedor de linha. O exemplo não calcula o pico de impacto a partir da altura. O teto de 6 kN da NR-35, item 35.6.7, aplica-se ao impacto sobre o trabalhador. A tração do cabo é outra grandeza. Os apoios estão na cota 1,50 m + f₁, por escolha didática, para alinhar a conexão inicial ao engate de 1,50 m. Queda livre idealizada vertical de 1,20 m.</p>
+<p>A distância requerida abaixo da reta dos olhais soma f₂, o comprimento fechado de 1,20 m, a abertura adicional máxima de 1,20 m, 1,50 m entre engate e pés, 0,20 m de acomodação e 1 m de margem. O total adicional de 5,10 m pertence ao exemplo. A partir da conexão inicial, usar f₂ − f₁ e descontar f₁ da altura disponível. As duas referências dão a mesma diferença.</p>
+<p>A NBR 16489:2017, item 9.7.5, adota o nível inicial da linha como referência. Os 0,20 m de acomodação vêm da equação 20 do IRSST. O Anexo F.4 da norma recomenda o cálculo da ZLQ de uma linha horizontal flexível pelo fabricante do sistema ou por pessoa competente autorizada por ele. Esta simulação não valida um produto comercial. Verificar ainda pêndulo, massa com equipamentos, pré-tensão, resgate e compatibilidade do conjunto.</p>
+<p>A rigidez alvo é uma inversão proposta para o estudo. A partir da flecha disponível b, calcula-se T* = (wL² + 2FL)/(8b) e K* = T*/[L/(2√(1 − (F/(2T*))²)) − Sₐ(1 + T*/EA)]. É o limiar geométrico do modelo, sem reserva além da já considerada. A interface mostra o valor somente quando a solução está entre os exemplos explorados de 708 kN/m e o apoio rígido. O piso de comparação não é uma exigência normativa. Para comparar no projeto externo, o deslocamento limite sob a força do caso rígido é H rígido / K*. É uma prova de rigidez no modelo linear, distinta do deslocamento sob a força reduzida do caso elástico. Não considerar valores arredondados como tolerâncias de obra.</p>
+<p>Não extrapolar para queda fora do centro, suportes diferentes, rotação ou deslocamento vertical expressivo, plastificação, absorção de linha, usuários simultâneos ou cabo multivão. Verificar outros cenários, rigidez, resistência, compatibilidade e ZLQ real em projeto próprio.</p>
+</details>
+<details><summary>Comparar com a tabela 24 do IRSST</summary><div class="scroll" id="bench"></div><p class="hint">Coluna da planilha publicada e cálculo deste arquivo. O valor de 6,50 N/m é uma hipótese explícita para reproduzir aproximadamente a flecha. Não foi obtido de uma ficha do cabo B. Comparação de modelos, sem ensaio de um produto nacional.</p></details>
+</section>
+</div></div>
+<section class="card" id="library" hidden>
+<div class="flex"><div><small>Fontes de fabricantes &nbsp; / &nbsp; Brasil</small><h2>Componentes de referência</h2></div><button id="catalogData">Baixar dados JSON</button></div>
+<p class="note">Referências para consulta. A presença na lista não autoriza combinar componentes nem comprova conformidade. A seleção no estudo não substitui a validação do sistema e dos apoios.</p>
+<div class="filters"><label>Buscar por componente, bitola ou código<input id="findItem" type="search" placeholder="Ex. 3/8, ABS55C, talabarte"></label><label>Fabricante<select id="maker"><option value="">Todos</option></select></label><label>Grupo<select id="family"><option value="">Todos</option></select></label></div>
+<p class="hint" id="countItems" aria-live="polite"></p>
+<div id="records"></div>
+</section>
+<div id="geometry" class="grid" hidden><aside>
+<section class="card" id="form">
+<small>01 &nbsp; Geometria</small><h2>Configurar a linha</h2>
+<label>Distribuição<select id="distribution"><option value="different">Vãos diferentes</option><option value="same">Vãos iguais</option></select></label>
+<div id="sameFields" class="split" hidden><label>Quantidade<input id="count" inputmode="numeric" value="3"></label><label>Vão (m)<input id="length" inputmode="decimal" value="8"></label></div>
+<div id="differentFields"><label>Vãos em metros<input id="spans" value="8; 12; 6" aria-describedby="how"></label><p class="hint" id="how">Use ponto e vírgula entre os vãos. Exemplo de 2 vãos com decimais <b>8,5; 6,25</b>.</p></div>
+<label>Pessoas conectadas à linha<input id="users" inputmode="numeric" value="2"></label>
+<label>Altura dos olhais sobre o piso (m)<input id="height" inputmode="decimal" value="1,20"></label>
+<p class="hint">Piso plano na cota zero e bases no piso. Um olhal por base, sem excentricidade.</p>
+<hr><small>02 &nbsp; Espaço livre</small>
+<label>Elemento de ligação<select id="ppe"><option value="l">Talabarte com absorvedor</option><option value="r">Trava-quedas retrátil</option></select></label>
+<label>Dos pés ao primeiro obstáculo (m)<input id="clear" inputmode="decimal" value="" placeholder="A medir"></label>
+<div class="note positive" id="reference"></div>
+<p class="hint">A altura dos olhais difere da altura local do cabo. A flecha, o deslocamento dos apoios e o EPI ainda precisam de dados técnicos.</p>
+</section>
+<section class="card" id="historical" hidden><small>Memória de conferência</small><h2>Um vão de 6 m</h2><p class="sideNote">Reprodução fixa das páginas 56 e 60–61 do guia do SESI de 2017.</p><ul><li>Cabo 6 × 19 AF de 9,52 mm, flecha inicial de 3%.</li><li>Força vertical imposta no centro de 600 kgf (5,884 kN).</li><li>Tração de 22,347 kN e flecha total de 0,398 m.</li></ul><hr><h3>Transporte à base</h3><p class="sideNote">Acrescentei dois postes rígidos hipotéticos de 1,20 m, sem excentricidade. Os momentos vêm do produto vetorial entre o braço e a força.</p><p class="note">Caso didático sem coeficientes, peso próprio dos postes ou verificação estrutural. Não usar estes esforços em obra.</p></section>
+</aside>
+<div>
+<div id="warning" class="note" role="alert"></div>
+<div id="result">
+<section class="card">
+<div class="flex"><div><small id="modeLabel"></small><h2>Plano de bases</h2></div><div class="tools"><button id="svg">Salvar desenho SVG</button><button id="csv">Baixar tabela CSV</button></div></div>
+<div class="tiles" id="summary"></div>
+<div class="scroll" id="drawing"></div>
+<p class="hint" id="legend"></p>
+</section>
+<section class="card">
+<div class="flex"><h2>Quadro de cargas</h2><span class="status" id="state"></span></div>
+<div class="flex"><label for="scenario" style="margin:6px 0">Caso de carga</label><select id="scenario"></select></div>
+<div id="loads" class="scroll"></div>
+<p class="hint">Ações transmitidas à estrutura no centro de cada base. Forças em kN e momentos em kN·m. Eixos globais com +X para a direita e +Z para cima na elevação. Ao modelar o poste, aplique a ação no topo. Ao modelar só a estrutura abaixo do poste, use o conjunto equivalente na base uma única vez.</p>
+<div class="note" id="message"></div>
+</section>
+<section class="card" id="brandCheck" hidden>
+<small>Pré-seleção por catálogo · Sistemas horizontais</small>
+<h2>Famílias para este traçado</h2>
+<p class="hint">Filtro preliminar por geometria, número de pessoas e absorvedores da linha. Cada família exige seu próprio conjunto de cabo, EPI, terminação e absorvedor.</p>
+<div class="split">
+<label>Interface<select id="ambiente"><option value="geral">Geral · sem telhas</option><option value="telha">Telha · Loop Roof</option></select></label>
+<label>Absorvedores na linha<select id="qAbs"><option value="1">1 absorvedor</option><option value="2">2 absorvedores</option></select></label>
+</div>
+<div class="scroll" id="lineList"></div>
+<p class="hint">As opções em consulta dependem do projeto, placa, massa total dos usuários, pontos de conexão e confirmação do manual aplicável no Brasil. Os limites das fichas não são reações nas bases.</p>
+<h3 style="margin-top:15px">Bonier LVHF Loop · linha sem emendas</h3>
+<p id="brandLimits" class="hint"></p>
+<p id="brandResult" role="status" class="note"></p>
+<p class="hint">O número de intermediários pode exigir dois absorvedores mesmo abaixo de 50 m. Confirmar configuração, conectores, usuários, pré-tensão, esforços e ZLQ com a Bonier. A ação limitada a 15 kN e a exigência de 30 kN em regime elástico na estrutura terminal têm funções distintas. Não são a ruptura do olhal.</p>
+<p class="hint" id="brandEvidence"></p>
+</section></div></div></div>
+<p class="foot" id="source">Referências &nbsp; <a href="https://www.irsst.qc.ca/media/documents/PubIRSST/R-971.pdf">IRSST R-971, §§2.2 e 2.5, tabela 24</a> &nbsp; · &nbsp; <a href="https://cbic.org.br/wp-content/uploads/2017/12/guia_pratico_para_calculo_de_linha_de_vida_e_restricao_para_industria_da_construcao.pdf">SESI, 2017, pp. 52–63</a> &nbsp; · &nbsp; <a href="https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-35-atualizada-2025-1.pdf">NR-35, glossário e Anexo II</a>. Cálculos locais de estudo conforme as hipóteses indicadas. Ver também ABNT NBR 16325-2:2024, versão corrigida, itens 3.16, 4.3, 4.4 e seção 7, e ABNT NBR 16489:2017, itens 3.9, 9.5 a 9.7, 12, 16.4.4 e F.4. O traçado livre informa a geometria e confere limites de catálogo. Os esforços multivão permanecem pendentes.</p>
+</main>
+<script>
+{{JS}}</script>
+</html>

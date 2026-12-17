@@ -1,0 +1,251 @@
+[
+  {
+    "id": "bonier-loop",
+    "marca": "Bonier",
+    "modelo": "LVHF Loop · EloLoop",
+    "grupo": "Sistema horizontal",
+    "dados": "Tipo C. Cabo inox 304/316, 6×19 AACI, diâmetro mínimo de 8 mm. Até quatro usuários se previstos em projeto. Loop ABS limita a ação nas ancoragens a 15 kN. A estrutura da extremidade deve resistir a 30 kN em regime elástico.",
+    "limite": "O FS mínimo de projeto é 2:1. Os 30 kN já são uma exigência do suporte, não a ruptura do olhal. A Bonier calcula as forças e deflexões da configuração. Confirmar terminal, interfaces e montagem no projeto.",
+    "fonte": "https://docs.bonier.com.br/wl/?id=KwrK3WlIxIDE66UmzA3fS143NytobbWy&mode=grid&download=1",
+    "local": "Manual LVHF Loop · nov/2025 · pp. 8–10, 38–39 e 48–55",
+    "triagem": {
+      "declaracao": "15 kN nas ancoragens",
+      "fator": "2:1 no projeto",
+      "classe": "sistema",
+      "limites": {
+        "usuarios": 4,
+        "geral_m": 15,
+        "telha_m": 10,
+        "um_abs_m": 50,
+        "dois_abs_m": 100,
+        "acao_kN": 15,
+        "estrutura_kN": 30,
+        "usuarios_telha": 3,
+        "ficha": "https://docs.bonier.com.br/wl/?id=k0oHPdspsYnfCUgGOwjiK5bqoYTsX36X&mode=grid&download=1"
+      },
+      "site": "https://bonier.com.br/lvh-loop/"
+    }
+  },
+  {
+    "id": "fp-ecs100",
+    "marca": "FP Safe",
+    "modelo": "ECS100 · 3/8″ com sapatilhas",
+    "grupo": "Estropo de ancoragem",
+    "dados": "Laço acabado de 1,00 m com sapatilhas nos olhais. O fornecedor informa ruptura de 55 kN para o estropo de ancoragem.",
+    "limite": "Não há limite admissível com FS declarado nem comprovação da resistência de cada olhal como terminal de linha horizontal. O dado do estropo não pode ser transferido ao cabo do projeto.",
+    "fonte": "https://www.fpsolucao.com.br/produtos/laco-de-cabo-de-aco-estropo-de-cabo-de-aco-com-sapatilha-38-100-cm-55-kn-fp-safe",
+    "local": "FP Soluções · características e aplicação",
+    "triagem": {
+      "declaracao": "55 kN · ruptura do laço",
+      "fator": "Não indicado",
+      "classe": "estropo",
+      "rupturaLaco_kN": 55
+    }
+  },
+  {
+    "id": "fp-sem",
+    "marca": "FP Safe",
+    "modelo": "Estropo · 3/8″ sem sapatilha",
+    "grupo": "Estropo de ancoragem",
+    "dados": "Laço acabado de 1,00 m com olhais no próprio cabo, sem sapatilha. O fornecedor informa 55 kN de ruptura do produto.",
+    "limite": "Ancoragem em estruturas para acesso por corda ou resgate. Faltam declaração específica para linha horizontal, condições de ensaio e limite admissível dessa montagem.",
+    "fonte": "https://www.fpsolucao.com.br/produtos/laco-de-cabo-de-aco-estropo-fp-safe-38-100-cm-55-kn",
+    "local": "FP Soluções · dados técnicos",
+    "triagem": {
+      "declaracao": "55 kN · ruptura do laço",
+      "fator": "Não indicado",
+      "classe": "estropo",
+      "rupturaLaco_kN": 55
+    }
+  },
+  {
+    "id": "safetec-ecs120",
+    "marca": "Safe-Tec",
+    "modelo": "ECS120 · 3/8″ × 1,20 m",
+    "grupo": "Estropo de ancoragem",
+    "dados": "Estropo de ancoragem de 1,20 m. A descrição chama 55 kN de carga de ruptura e a especificação usa o termo carga máxima.",
+    "limite": "Solicitar esclarecimento sobre o tipo de resistência, ensaio e uso autorizado. Não assumir capacidade de trabalho nem FS.",
+    "fonte": "https://www.safetecbr.com.br/produtos/estropo-de-cabo-de-aco-3-8-120-cm/",
+    "local": "Safe-Tec · descrição e especificação",
+    "triagem": {
+      "declaracao": "55 kN · denominação ambígua",
+      "fator": "Não indicado",
+      "classe": "estropo",
+      "dado_kN": 55
+    }
+  },
+  {
+    "id": "iph-f1",
+    "marca": "IPH Brasil",
+    "modelo": "FUNILING F1-SA-SA · 9,50 mm",
+    "grupo": "Linga de içamento",
+    "dados": "Família de uma perna, duas sapatilhas. Carga de trabalho vertical simples de 1.170 kgf com alma AFS ou 1.260 kgf com AAC para 9,50 mm.",
+    "limite": "FS 5:1 da linga de movimentação de carga. Não multiplicar a CMT por cinco para deduzir ruptura de olhal. Não selecionar para reter pessoas.",
+    "fonte": "https://www.iphglobal.com/file-download?modo=downloads&id=332&target=",
+    "local": "Catálogo FUNILING · pp. 3–6 e 8",
+    "triagem": {
+      "declaracao": "1.170 / 1.260 kgf · CMT",
+      "fator": "5:1 incluído",
+      "classe": "icamento",
+      "fsCMT": 5
+    }
+  },
+  {
+    "id": "cabopec-l",
+    "marca": "Cabopec",
+    "modelo": "CaboLaço L · 3/8″ AF EIPS",
+    "grupo": "Linga de içamento",
+    "dados": "Olhal flamengo com presilha de aço. Coluna de uma perna a 0°, alma de fibra EIPS. Carga de trabalho de 1,10 t em 3/8″.",
+    "limite": "FS 5:1 da linga. Condições de contato e curvatura específicas. Sem capacidade declarada do olhal para uma linha de vida tipo C.",
+    "fonte": "https://www.cabopec.com.br/upload/catalogos/Catalogo_Cabopec_Edicao_V.pdf#page=19",
+    "local": "Catálogo Cabopec · edição V · pp. 19 e 23",
+    "triagem": {
+      "declaracao": "1,10 t · CMT",
+      "fator": "5:1 incluído",
+      "classe": "icamento",
+      "fsCMT": 5
+    }
+  },
+  {
+    "id": "siva-sl1",
+    "marca": "SIVA",
+    "modelo": "SL-1 · 3/8″ AF 1770",
+    "grupo": "Linga de içamento",
+    "dados": "Olhais prensados da linga SL-1. Carga de trabalho vertical de 0,90 t para AF 1770 ou 1,10 t para AF 1960 em 3/8″.",
+    "limite": "O FS 5:1 já está aplicado à carga de içamento. O catálogo não autoriza seu uso como terminal da linha.",
+    "fonte": "https://www.siva.com.br/produtos/lingas/lingas-de-cabos-de-aco/linga-de-cabo-de-aco-tipo-sl-1",
+    "local": "SL-1 · tabela de uma perna a 0°",
+    "triagem": {
+      "declaracao": "0,90 t · CMT",
+      "fator": "5:1 incluído",
+      "classe": "icamento",
+      "fsCMT": 5
+    }
+  },
+  {
+    "id": "fitacabo-lc1",
+    "marca": "Fitacabo",
+    "modelo": "FC-LC1-SS · 9,5 mm",
+    "grupo": "Linga de içamento",
+    "dados": "Linga com duas sapatilhas. A tabela vertical da família indica 1,10 t para AF e AACI em 9,5 mm.",
+    "limite": "FS não explicitado na tabela consultada. Não adotar o fator de outra marca nem usar capacidade vertical em retenção.",
+    "fonte": "https://www.fitacabo.com.br/pdf/catalogo-fitacabo.pdf#page=60",
+    "local": "Catálogo rev. 03 · pp. 60–61",
+    "triagem": {
+      "declaracao": "1,10 t · CMT",
+      "fator": "Não indicado na tabela",
+      "classe": "icamento"
+    }
+  },
+  {
+    "id": "topcabos-top1",
+    "marca": "Topcabos",
+    "modelo": "TOP 1 · 3/8″",
+    "grupo": "Linga de içamento",
+    "dados": "Olhais trançados tipo flamengo, prensados com presilhas de aço, opção de sapatilho. Para 3/8″, carga de trabalho vertical de 1,10 t nas colunas de fibra e aço.",
+    "limite": "A página não identifica o FS dessa tabela ou a capacidade em queda. Uso documentado para içamento.",
+    "fonte": "https://topcabos.com.br/produto/top-1/",
+    "local": "TOP 1 · tabela de carga vertical",
+    "triagem": {
+      "declaracao": "1,10 t · CMT",
+      "fator": "Não indicado na tabela",
+      "classe": "icamento"
+    }
+  },
+  {
+    "id": "crosby-s505",
+    "marca": "Crosby · Cabopec",
+    "modelo": "National S-505 · cód. 1041107",
+    "grupo": "Eficiência de terminação",
+    "dados": "Presilha de aço do olhal flamengo de 3/8″. Eficiência sobre a resistência catalogada do cabo nas condições da tabela. Conferir construção, alma, classe, sentido de torção, matriz e prensagem.",
+    "limite": "Os percentuais de 93% em FC e 96% em IWRC não são coeficientes de segurança. Não transferir a outros fabricantes ou a uma montagem para retenção de pessoas sem prova específica.",
+    "fonte": "https://www.cabopec.com.br/upload/catalogos/CrosbyGunneboCatalog-Metric2025-2026.pdf#page=193",
+    "local": "Catálogo métrico 2025–26 · pp. 192–193",
+    "triagem": {
+      "declaracao": "93% FC / 96% IWRC",
+      "fator": "Eficiência, não FS",
+      "classe": "eficiencia"
+    }
+  },
+  {
+    "id": "crosby-g450",
+    "marca": "Crosby · Cabopec",
+    "modelo": "G-450 · cód. 1010097",
+    "grupo": "Eficiência de terminação",
+    "dados": "Grampo U. Referência de 3/8″. Eficiência de 80% na faixa indicada e sob as condições expressamente especificadas para cabo, número de grampos, montagem e controle.",
+    "limite": "Não é uma eficiência genérica de grampos. O catálogo dessa montagem não qualifica a combinação brasileira para retenção de pessoas.",
+    "fonte": "https://www.cabopec.com.br/upload/catalogos/CrosbyGunneboCatalog-Metric2025-2026.pdf#page=385",
+    "local": "Catálogo métrico 2025–26 · pp. 182 e 384",
+    "triagem": {
+      "declaracao": "80% · montagem específica",
+      "fator": "Eficiência, não FS",
+      "classe": "eficiencia"
+    }
+  },
+  {
+    "id": "xenon",
+    "marca": "Honeywell Miller",
+    "modelo": "Xenon · 2 × 30 pés",
+    "grupo": "Sistema horizontal",
+    "dados": "Exemplo de dois vãos de 30 pés, um absorvedor de linha e 1–2 usuários. Requisitos de 20,9 kN por extremidade e 10,8 kN no intermediário, com FS 2:1 já incluído. Cabo inox de 8 mm, sapatilho XP00001 e grampos XP00002.",
+    "limite": "Resistências exigidas nos apoios pelo manual, sem equivalência com a ruptura do olhal ou as forças físicas. Confirmar código e revisão do kit brasileiro e limites do fabricante. Não interpolar.",
+    "fonte": "https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/his/en-us/products/fall-protection/documents/sps-his-i283-xenon-instruction-manual-rev-b-website.pdf#page=4",
+    "local": "I283 · rev. B · mar/2020 · pp. 4–6",
+    "triagem": {
+      "declaracao": "20,9 / 10,8 kN · apoios",
+      "fator": "2:1 incluído",
+      "classe": "sistema",
+      "site": "https://automation.honeywell.com/br/pt/products/personal-protective-equipment/fall-protection/horizontal-lifeline-systems/miller-xenon-permanent-horizontal-lifeline-kits",
+      "limites": {
+        "usuarios": 4,
+        "vao_m": 9.1,
+        "comprimento_ft": 510,
+        "minVaos": 1,
+        "usuarios1abs": 2
+      }
+    }
+  },
+  {
+    "id": "3m-ms",
+    "marca": "3M DBI-SALA",
+    "modelo": "MultiSpan · Zorbit",
+    "grupo": "Sistema horizontal",
+    "dados": "Sistema com cabo galvanizado 7×19 de 3/8″, olhal com sapatilho e grampo específicos. Exigência de resistência dos apoios rígidos de extremidade de 22 kN axial e 16 kN transversal nas condições do manual.",
+    "limite": "O FS mínimo do sistema não define um FS no olhal. Confirmar correspondência do produto e manual com a versão brasileira. Valores dos apoios não alimentam a comparação de terminais.",
+    "fonte": "https://multimedia.3m.com/mws/media/1300517O/3m-dbi-sala-multi-span-wire-rope-horizontal-lifeline-system-user-instructions.pdf",
+    "local": "Manual 5902167 · rev. F · pp. 1–4, 7 e 10",
+    "triagem": {
+      "declaracao": "22 kN · apoio axial",
+      "fator": "Mín. 2 no sistema",
+      "classe": "sistema",
+      "site": "https://www.3m.com.br/3M/pt_BR/p/d/b00036501/",
+      "limites": {
+        "usuarios": 2,
+        "vao_m": 9.1,
+        "comprimento_ft": 180,
+        "minVaos": 2,
+        "abs": 2
+      }
+    }
+  },
+  {
+    "id": "tr-193837",
+    "marca": "Tractel",
+    "modelo": "Travsmart · cunha 193837",
+    "grupo": "Terminal de sistema",
+    "dados": "Ruptura mínima de 30 kN da caixa de cunha instalada com o cabo Tractel especificado, kits 57252 (8 mm 7×19 galvanizado) ou 57262 (8 mm 5×19 inox 316).",
+    "limite": "Referência externa, sem distribuição nacional confirmada. Comparar somente a cunha desta montagem. Não estender ao olhal com sapatilho da ponta oposta. Confirmar condições da marca, postes e uso no Brasil.",
+    "fonte": "https://www.tractel.com/PIM/Technical%20Data%20Sheets/HSS/Permanent%20lifeline%20150kg/travsmart%20150kg/T2212%20TS%20Travsmart%20EN795%202012_150kg%20d%C3%A9taill%C3%A9e.ind-01.03-23%20FR.pdf#page=4",
+    "local": "Referência internacional · T-2212 · rev. 01 · mar/2023 · pp. 4 e 6",
+    "triagem": {
+      "declaracao": "30 kN · ruptura mínima",
+      "fator": "Sem redução de uso",
+      "classe": "cunha",
+      "rupturaMinima_kN": 30,
+      "kits": [
+        "57252",
+        "57262"
+      ]
+    }
+  }
+]
