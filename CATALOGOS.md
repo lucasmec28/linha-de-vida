@@ -1,8 +1,21 @@
-# Catálogos de terminações e linhas de vida · V5
+# Catálogos de terminações e linhas de vida · V6
 
 **Resultado da pesquisa.** Nas fichas públicas consultadas para o mercado brasileiro, não localizamos um olhal avulso com resistência documentada para a montagem exata de uma linha horizontal tipo C do projeto e dados suficientes para seleção automática. A resistência de um laço completo, a capacidade de uma linga de içamento e a ação sobre uma ancoragem têm aplicações diferentes. O aplicativo conserva a finalidade declarada em cada referência.
 
 A biblioteca reúne 31 fichas. As 14 abaixo ampliam o cadastro de cabos, sapatilhos, grampos, talabartes e componentes de linha da SIVA, Ultra Safe e Delta Plus. Alguns fornecedores brasileiros comercializam marcas internacionais. É preciso conferir o código, a edição do manual e a versão fornecida no país. A referência Tractel é internacional e a distribuição nacional dessa montagem segue sem confirmação.
+
+## Dados de retenção e espaço livre
+
+| Talabarte Ultra Safe | Comprimento fechado | ZLQ pessoal desde a ancoragem | Massa total no manual |
+|---|---:|---:|---:|
+| [SDE Y Duplo MGO56 · USL005600108](https://framerusercontent.com/assets/iBQVTIPz2KrYwiPwNSpbHItV8QA.pdf) | 1,08 m | 4,13 m | 60 a 100 kg |
+| [Expand Duplo Y · USL0056EX150](https://framerusercontent.com/assets/qaMVz35opQhKtGPx1lPFCEhqM.pdf) | 1,50 m | 4,77 m | 60 a 100 kg |
+
+Consulte os manuais MGO56/110 rev. 3 e Expand rev. 5, pp. 1–2. A [ficha de divulgação do Expand](https://framerusercontent.com/assets/9carSHmqDA9xZiCdxZRruBzHsL8.pdf) cita 140 kg. Mantivemos a faixa do manual até a confirmação da unidade e da revisão pelo fabricante. Os manuais recomendam fator inferior a 1, sinalizam atenção para fator 1 e vedam fator 2. A ferramenta suspende a soma acima de 1 até confirmação da aplicabilidade.
+
+Em **Retenção e ZLQ**, a ZLQ publicada já inclui a ligação aberta, a distância considerada até os pés e a margem do manual. Para uma linha flexível, a rotina soma somente a descida vertical adicional documentada da conexão em relação ao repouso. Essa informação precisa abranger a instalação, os apoios, os usuários e os dispositivos terminais do caso. Se o fabricante já informou a ZLQ completa do sistema, use-a diretamente em sua verificação. Digitar esse total no campo de descida duplicaria parcelas.
+
+O limite de impacto e os comprimentos aberto e fechado são insuficientes para obter a força em função da massa e da queda. Para o [Delta Plus ABS55C](https://media.deltaplus.eu/m/1995ebd852f67143/original/FC_BATILIGNE.pdf), faltam também a ativação, a curva e o curso do absorvedor de linha. O aplicativo mantém a força pendente nessas fichas. As hipóteses E4 e Yu, descritas na [nota de cálculo](METODOLOGIA.md#9-retenção-e-zlq), servem exclusivamente para estudo.
 
 ## Como o aplicativo trata o fator de segurança
 

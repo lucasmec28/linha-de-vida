@@ -97,7 +97,7 @@ function summaryMulti(st){
  for(const id of ['calculated','spanDetail','pickCase','envelope'])el(id).hidden=false
  el('caseCount').textContent=cases.length+' casos · '+c.L.length+' '+(c.L.length===1?'vão':'vãos')
  const alert=plan.grid?.length===1?' Atenção, busca restrita aos centros. Reações perto dos apoios podem ser maiores.':''
- el('multiNotice').textContent='Estudo preliminar sem majoração. '+plan.label+alert+' A força por pessoa é imposta. Quedas sequenciais e ZLQ continuam pendentes.'
+ el('multiNotice').textContent='Estudo preliminar sem majoração. '+plan.label+alert+' A força por pessoa é imposta. Estude o caso individual em Retenção e ZLQ. Quedas sequenciais exigem outra análise.'
  const tied=st.spanPeaks.filter(p=>Math.abs(p.T.value-peaks.T.value)<1e-8&&p.T.id===peaks.T.id).length
  const tiles=[[peaks.T,'Tração no cabo','kN'],[peaks.f,'Flecha total','m'],[peaks.guide||peaks.R,peaks.guide?'Força em guia':'Força em base','kN']]
  el('peakTiles').innerHTML=tiles.map(([p,label,unit])=>'<button type="button" data-case="'+p.id+'">'+label+'<strong>'+decimal(p.value)+' '+unit+'</strong>'+caseNo(p.id)+' · '+(label.startsWith('Força')?tag(p.idx):p===peaks.T&&tied>1?tied+' vãos':Multi.code(p.idx))+'</button>').join('')
@@ -137,6 +137,9 @@ function jumpCase(id){
  const {spans,bases}=result
  el('drawing').innerHTML=makeDrawing(data)
  el('state').textContent='ESTÁTICA EQUIVALENTE'
+ const eligible=rec.pts.length>0&&el('ppe').value==='l'
+ el('fromMulti').disabled=!eligible
+ el('fromMultiHint').textContent=eligible?'Copia as posições, o cabo e as alturas. A força imposta fica nesta aba. Confira a massa e os absorvedores no estudo de retenção.':'Selecione um caso de queda com talabarte para estudar a retenção.'
  el('currentInfo').textContent=caseName(rec)+' · '+rec.pts.length+' em queda · Tração máxima '+decimal(result.T)+' kN · Flecha '+decimal(result.f)+' m.'
  el('loadCase').textContent=caseName(rec)+' · '+guideName(st.c.guide)+' · h = '+fmt(data.h,3)+' m · sem majoração'
  el('message').textContent='Ações simultâneas do caso '+caseNo(id)+', incluindo o peso do cabo. Os apoios recebem a soma vetorial das trações. O peso dos postes e as verificações de resistência cabem ao projetista.'

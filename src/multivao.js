@@ -76,16 +76,24 @@ const Multi=(()=>{
  }
  // H² muda ao atravessar a guia. Desconhecida escalar = menor H do grupo.
  // T² na saída direita de um vão iguala T² na entrada esquerda do próximo.
- function group(spans,S0,EA,T0){
+ // Um absorvedor terminal atua pela tração local do ramo conectado.
+ // A abertura acrescenta comprimento natural ao grupo de vãos comunicantes.
+ function deviceTravel(device,T){
+  if(!device||T<device.start)return 0
+  if(T>=device.end)return device.stroke
+  return device.stroke*(T-device.start)/(device.end-device.start)
+ }
+ function group(spans,S0,EA,T0,device){
   const D=[0]
   for(let i=1;i<spans.length;i++)D.push(D[i-1]+spans[i-1].b**2-spans[i].a**2)
   const minD=Math.min(...D)
   for(let i=0;i<D.length;i++)D[i]-=minD
   const H=(u,i)=>Math.sqrt(u*u+D[i])
+  const terminal=u=>device?.side==='right'?Math.hypot(H(u,spans.length-1),spans.at(-1).b):Math.hypot(H(u,0),spans[0].a)
   function residual(u){
    let S=0
    for(let i=0;i<spans.length;i++)S+=natural(spans[i],H(u,i),EA)
-   return S-S0
+   return S-S0-(device?deviceTravel(device,terminal(u)):0)
   }
   let lo=0,hi=Math.max(1,T0*2)
   while(residual(hi)>0){
@@ -99,14 +107,23 @@ const Multi=(()=>{
    if(hi-lo<1e-11*Math.max(1,u))break
   }
   const u=(lo+hi)/2
-  check(Math.abs(residual(u))<=1e-9*S0,'Não foi possível fechar o comprimento natural do cabo.')
+  // No patamar horizontal a abertura é a incógnita. A compatibilidade determina
+  // o curso entre zero e o limite quando a tração é igual à de ativação.
+  const plateau=device&&device.start===device.end&&Math.abs(terminal(u)-device.start)<1e-8
+  check(plateau||Math.abs(residual(u))<=1e-9*S0,'Não foi possível fechar o comprimento natural do cabo.')
   return D.map((_,i)=>H(u,i))
  }
- function solve(c,points){
+ function solve(c,points,device=null){
+  if(device){
+   check(['left','right'].includes(device.side)&&valid(device.start,.01,500)&&
+    valid(device.end,device.start,500)&&valid(device.stroke,.001,5),'Confira a extremidade, as forças e o curso do absorvedor de linha.')
+   check(c.T0<device.start,'A pré-tração alcança a força de ativação do absorvedor de linha.')
+  }
   const lists=pointList(c,points)
   const ss=lists.map((ps,i)=>ps.length?loadSpan(c.L[i],c.w,ps):c.initial[i].s)
   const H=!points.length?c.initial.map(t=>t.H):c.guide==='free'?
-   group(ss,c.S0,c.EA,c.T0):ss.map((s,i)=>lists[i].length?group([s],c.initial[i].S,c.EA,c.T0)[0]:c.initial[i].H)
+   group(ss,c.S0,c.EA,c.T0,device):ss.map((s,i)=>lists[i].length?
+    group([s],c.initial[i].S,c.EA,c.T0,i===(device?.side==='right'?ss.length-1:0)?device:null)[0]:c.initial[i].H)
   let balance=0
   const spans=ss.map((s,i)=>{
    const h=H[i],left=Math.hypot(h,s.a),right=Math.hypot(h,s.b),S=natural(s,h,c.EA)
@@ -131,8 +148,13 @@ const Multi=(()=>{
   }
   moment-=arm*bases.at(-1).Fz+c.w*length*length/2
   check(Math.abs(moment)<1e-8*Math.max(1,down*length),'Resíduo do momento global fora da tolerância.')
+  const terminalT=device?.side==='right'?spans.at(-1).right:spans[0].left
+  let travel=deviceTravel(device,terminalT)
+  if(device&&device.start===device.end&&Math.abs(terminalT-device.start)<1e-8)
+   travel=Math.min(device.stroke,Math.max(0,balance))
+  balance-=travel
   check(Math.abs(sum(bases.map(b=>b.Fx)))<1e-7&&Math.abs(sum(bases.map(b=>b.Fz))+down)<1e-7&&Math.abs(balance)<=1e-9*c.S0,'Resíduo de força ou comprimento fora da tolerância.')
-  return {spans,bases,balance,T:Math.max(...spans.map(s=>s.T)),f:Math.max(...spans.map(s=>s.f)),R:Math.max(...bases.map(b=>b.R))}
+  return {spans,bases,balance,terminalT,travel,T:Math.max(...spans.map(s=>s.T)),f:Math.max(...spans.map(s=>s.f)),R:Math.max(...bases.map(b=>b.R))}
  }
  // Número de multiconjuntos de 0 a n pessoas. C(m+n,n) inclui a montagem.
  function size(m,n,distinct){

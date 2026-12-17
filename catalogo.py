@@ -31,6 +31,13 @@ def validar_fichas(fichas: list[dict]) -> None:
             if link in ficha:
                 url = urlsplit(ficha[link])
                 exigir(url.scheme == "https" and url.hostname, f"Fonte inválida em {codigo}")
+        if codigo in ("ultra-usl005600108", "ultra-usl0056ex150"):
+            q = ficha.get("queda", {})
+            exigir(isinstance(q, dict) and all(
+                type(q.get(k)) in (int, float) and math.isfinite(q[k]) and q[k] > 0
+                for k in ("length", "zlq", "minKg", "maxKg")
+            ) and q["length"] < q["zlq"] and q["minKg"] <= q["maxKg"],
+                f"Revisar o comprimento, a ZLQ e as massas em {codigo}")
         if "triagem" in ficha:
             t = ficha["triagem"]
             exigir(t.get("classe") in ("estropo", "sistema", "eficiencia", "cunha", "icamento"), codigo)
@@ -77,9 +84,10 @@ def montar() -> str:
     extras = json.loads(texto("fichas-locais.json"))
     validar_terminais(extras)
     dados = f"const products = {serializar(fichas)}\nconst extrasLocais = {serializar(extras)}\n"
-    script = "\n".join([texto("tracado.js"),texto("mecanica.js"),texto("multivao.js"),texto("criterios.js"),
-                        texto("triagem.js"),dados,texto("painel.js"),texto("estudo.js"),texto("selecao.js")])
+    script = "\n".join([texto("tracado.js"),texto("mecanica.js"),texto("multivao.js"),texto("retencao.js"),texto("criterios.js"),
+                        texto("triagem.js"),dados,texto("painel.js"),texto("retencao-ui.js"),texto("estudo.js"),texto("selecao.js")])
     modelo = texto("interface.html").replace("{{SELECAO}}",texto("selecao.html"))
+    modelo = modelo.replace("{{RETENCAO}}", texto("retencao.html"))
     return modelo.replace("{{CSS}}",texto("estilos.css")).replace("{{JS}}",script)
 
 

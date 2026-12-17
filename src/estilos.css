@@ -140,3 +140,39 @@ label{font-size:14px;font-weight:600;display:block;margin-top:15px}select,input{
  #geometry .card:has(#loads){break-inside:auto}
  #geometry #familyTable+.hint{display:none}
 }
+
+/* Primeira parada e comparação de distâncias */
+#fallInput input,#fallInput label{min-width:0}
+#fallInput .split{align-items:end}
+#fallInput .hint:empty{display:none}
+#fallReport{overflow-wrap:anywhere}
+#fallReport .tiles div{min-width:145px}
+#fallReport .tiles strong{font-size:clamp(17px,1.5vw,21px)}
+#fallReport .loss{border-color:#b33228}
+#fallReport .distance{background:#eff5f7;border-color:#48718b;color:var(--ink)}
+#fallReport .fallSubtitle{margin:18px 0 10px}
+#fallReport tr:last-child>*{background:#eff6f6}
+#fallReport .scroll{max-width:100%}
+#fallReport .hint a{overflow-wrap:anywhere}
+.fallStrip{display:flex;gap:2px;height:17px;overflow:hidden;border-radius:4px;margin-bottom:10px}
+.fallKey{display:flex;gap:4px 16px;flex-wrap:wrap;margin-bottom:14px;font-size:13px;color:var(--mid)}
+.fallKey i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.fallKey b{font-weight:600;color:var(--ink)}
+.part0{background:#17445c}.part1{background:#00847b}.part2{background:#d87834}.part3{background:#638191}.part4{background:#9e638a}.part5{background:#89c9c2}
+@media(max-width:600px){
+ #fallReport .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #fallReport .tiles div{min-width:0;padding:9px}
+ #fallReport td,#fallReport th{white-space:normal;font-size:12px;padding:7px 4px}
+ #fallDetails td,#fallDetails th{white-space:nowrap}
+}
+@media print{
+ #fallStudy aside{display:none}
+ #fallDetails{break-inside:auto;break-before:page}
+ #fallReport .card,#fallReport .hint,#fallReport .note,#fallReport td,#fallReport th{font-size:11px}
+ #fallReport tr{break-inside:avoid}
+ #fallReport td,#fallReport th{padding:3px 6px}
+ #fallReport .tiles{margin:6px 0}
+ #fallReport .tiles strong{font-size:14px}
+ #fallReport .fallSubtitle{margin:9px 0 6px}
+ .fallStrip,.fallKey{print-color-adjust:exact}
+}

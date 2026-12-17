@@ -125,12 +125,13 @@ el('rCsv').onclick=()=>{
 el('rSvg').onclick=()=>{if(studyData)storeDownload(sketch(studyData),'image/svg+xml;charset=utf-8','bases-irsst-didatico.svg')}
 el('study').oninput=updateStudy
 el('resetStudy').onclick=()=>{for(const [id,val] of Object.entries({rL:'10',rK:'',rPPE:'E4',rLine:'none',rD:'4,00'}))el(id).value=val;el('advanced').open=false;updateStudy()}
-const tabs=['irsst','compare','project','example','catalog']
+const tabs=['fall','irsst','compare','project','example','catalog']
 function view(id){
  const geom=id==='project'||id==='example'
+ el('fallStudy').hidden=id!=='fall'
  el('study').hidden=id!=='irsst';el('library').hidden=id!=='catalog';el('geometry').hidden=!geom;el('selection').hidden=id!=='compare'
  el('print').disabled=false
- if(geom){fixed=id==='example';render()}else if(id==='irsst')updateStudy();else if(id==='compare'){
+ if(id==='fall')renderFall();else if(geom){fixed=id==='example';render()}else if(id==='irsst')updateStudy();else if(id==='compare'){
   if(!el('offerForm').hidden)el('offerMatch').checked=false
   renderSelection()
  }else renderCatalog()
@@ -149,5 +150,7 @@ window.addEventListener('beforeprint',()=>{
 })
 window.addEventListener('afterprint',()=>{printFlags.forEach(([d,opened])=>d.open=opened);printFlags=[]})
 el('print').onclick=()=>window.print()
-view('irsst')
+// O exemplo IRSST também alimenta a seleção de catálogo antes da primeira visita à aba.
+updateStudy()
+view('fall')
 

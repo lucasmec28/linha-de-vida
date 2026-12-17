@@ -1,8 +1,8 @@
-# Linha de vida horizontal · Nota de cálculo 05
+# Linha de vida horizontal · Nota de cálculo 06
 
 **Estudo de método para uma linha flexível de aço.** O exemplo ajuda a definir a interface com o projetista dos apoios. A instalação real exige verificação por profissional legalmente habilitado, especificação do sistema, evidências de desempenho e compatibilidade da montagem. O protótipo não libera uma instalação.
 
-Veja a [análise de vãos consecutivos e usuários simultâneos](#8-vários-vãos-e-vários-usuários). A [seleção comercial](#6-seleção-comercial-sem-repetir-o-fator-de-segurança) e as [recomendações da NBR 16489](#7-aplicação-da-abnt-nbr-164892017) complementam o estudo do IRSST.
+Veja o [cálculo de retenção e ZLQ](#9-retenção-e-zlq) e a [análise de vãos consecutivos e usuários simultâneos](#8-vários-vãos-e-vários-usuários). A [seleção comercial](#6-seleção-comercial-sem-repetir-o-fator-de-segurança) e as [recomendações da NBR 16489](#7-aplicação-da-abnt-nbr-164892017) complementam o estudo do IRSST.
 
 ## 1. Decisão sobre os postes
 
@@ -15,7 +15,7 @@ O exemplo de um vão do SESI, pp. 52–61, mantém a distância entre os extremo
 1. A pessoa que estuda a linha seleciona o vão e informa a distância vertical dos pés até o primeiro obstáculo. O caso de referência já traz a altura dos olhais e o talabarte.
 2. O app calcula a tração com apoios rígidos e quanto da altura disponível pode ser consumido pela flecha total. Se a referência rígida já excede a altura, rever o arranjo.
 3. Havendo espaço e um limiar dentro do domínio avaliado, o app informa a rigidez mínima por apoio e uma verificação equivalente de deslocamento. O projetista confere esse deslocamento no modelo estrutural externo, na direção do cabo, incluindo poste, base, fixações e estrutura de suporte.
-4. Se os apoios forem iguais, independentes e lineares, basta comparar o resultado externo ao limite para a parcela geométrica. Se desejar recalcular a tração e a flecha, abrir **Comparar apoio elástico** e informar um único valor de K por apoio. Sem dados de rigidez, a ZLQ continua pendente.
+4. Se os apoios forem iguais, independentes e lineares, basta comparar o resultado externo ao limite para a parcela geométrica. Se desejar recalcular a tração e a flecha, abrir **Comparar apoio elástico** e informar um único valor de K por apoio. A ZLQ calculada com apoios rígidos é uma estimativa. Para verificar a instalação, considerar também os deslocamentos reais dos apoios.
 
 Em um modelo linear, K = ΔH/Δu, com a força horizontal em kN e o deslocamento do olhal em metros. O app usa kN/m. Para um balanço ideal perfeitamente engastado, o IRSST fornece 3EI/h³. Evitar essa simplificação quando a base e a estrutura contribuem para a deformação. Uma placa montada diretamente na estrutura também pode deslocar o olhal. Se os dois apoios compartilham uma estrutura deformável, verificar o acoplamento e o movimento relativo em modelo próprio.
 
@@ -130,7 +130,7 @@ Em **Seleção por catálogo**, o caso IRSST usa a tração rígida no ramo do c
 
 O item 16.4.4 da NBR 16489:2017 (p. 114) recomenda resistência mínima de ruptura de cada ponto da linha horizontal de pelo menos duas vezes a ação local na direção de serviço. Na referência rígida, isso dá aproximadamente **37,872 kN por ponto**. Esse valor serve à verificação de resistência. A força física do quadro de cargas permanece 18,936 kN. Os componentes do vetor e o momento na base seguem a mesma convenção. A estrutura, as fixações e o substrato exigem verificação própria, inclusive quando o projetista usa estados-limite. Ver itens 16.2.1 a 16.2.5.
 
-Para o **olhal do cabo**, o critério de triagem da V5 segue o Anexo D informativo da NBR 16325-2, em especial D.2.4. A referência inicial de FS é 2, com possibilidade de aumentar conforme o projeto e o fornecedor. No extremo reto do exemplo, a tração no olhal e a resultante no ponto coincidem em módulo. Cada verificação tem o próprio objeto. Os dois fatores de 2 nunca são aplicados em sequência. No intermediário compartilhado, a ação no apoio resulta da soma vetorial das forças simultâneas. Ela pode diferir da tração em cada trecho.
+Para o **olhal do cabo**, o critério de triagem da V6 segue o Anexo D informativo da NBR 16325-2, em especial D.2.4. A referência inicial de FS é 2, com possibilidade de aumentar conforme o projeto e o fornecedor. No extremo reto do exemplo, a tração no olhal e a resultante no ponto coincidem em módulo. Cada verificação tem o próprio objeto. Os dois fatores de 2 nunca são aplicados em sequência. No intermediário compartilhado, a ação no apoio resulta da soma vetorial das forças simultâneas. Ela pode diferir da tração em cada trecho.
 
 ### Como ler a resistência
 
@@ -147,7 +147,7 @@ Definições para a tabela abaixo. S é a tração local sem majoração. R é a
 | Ruptura mínima do cabo sem terminal e eficiência documentada da montagem | Ruptura do cabo × eficiência / FS exigido | Aplicar a eficiência uma vez. Não multiplicar as eficiências de extremidades em série. |
 | Prova, carga de ensaio isolada, valor sem definição ou massa nominal em kg | Pendente | Solicitar a grandeza comparável. A unidade kgf é de força. Um kgf corresponde a 0,00980665 kN. |
 
-O fator de 2,5 citado em 12.2.2 é um valor usual em certas especificações de componentes de EPI. Não acrescentá-lo aos fatores acima. Os 6 kN referem-se ao impacto sobre a pessoa. Os 12 kN ou 18 kN de referências estáticas de dispositivos de ancoragem não substituem a avaliação da força no ponto. O ensaio do item 4.4.2.3 da NBR 16325-2 compara o pico medido na extremidade com metade da ruptura mínima declarada da linha. A V5 não reproduz esse ensaio.
+O fator de 2,5 citado em 12.2.2 é um valor usual em certas especificações de componentes de EPI. Não acrescentá-lo aos fatores acima. Os 6 kN referem-se ao impacto sobre a pessoa. Os 12 kN ou 18 kN de referências estáticas de dispositivos de ancoragem não substituem a avaliação da força no ponto. O ensaio do item 4.4.2.3 da NBR 16325-2 compara o pico medido na extremidade com metade da ruptura mínima declarada da linha. A V6 não reproduz esse ensaio.
 
 ### Exemplo numérico para conferir o app
 
@@ -261,7 +261,7 @@ Para quatro vãos de 10 m, uma carga central de 4 kN em um vão, apoios rígidos
 
 A NR-35, Anexo II, 5.1.1, requer considerar os efeitos de impactos simultâneos ou sequenciais. A hipótese de picos verticais coincidentes em posições fixas **não resolve a sequência temporal**. Verificar separadamente massas suspensas, tempo entre quedas, deformação residual, curso consumido, queda induzida, pêndulo, colisões e ZLQ. Consultar a ABNT NBR 16489:2017, itens 9.5.7, 9.7.6, 16.2.3 e F.4, e os requisitos de ensaio da ABNT NBR 16325-2:2024, seção 5.3. As massas de ensaio e os acréscimos da prova estática não definem uma força a aplicar por pessoa.
 
-A força por pessoa deve representar a combinação de massa, altura de queda, EPI e sistema. A escolha do E4 apenas reproduz uma hipótese bibliográfica. A opção de absorvedor no cabo suspende a análise até haver dados e modelo para ativação, curva força × abertura e fim de curso. O absorvedor integrado ao talabarte é outro dispositivo. A compatibilidade dos materiais, resistência das terminações, deslocamentos dos apoios e margem ao obstáculo exigem verificação independente.
+A força por pessoa deve representar a combinação de massa, altura de queda, EPI e sistema. A escolha do E4 apenas reproduz uma hipótese bibliográfica. A busca estática de **Vãos e esforços** pressupõe cabo sem absorvedor de linha. Para estudar a abertura de um absorvedor terminal em um caso específico, consulte [Retenção e ZLQ](#9-retenção-e-zlq). O absorvedor integrado ao talabarte é outro dispositivo. A compatibilidade dos materiais, resistência das terminações, deslocamentos dos apoios e margem ao obstáculo exigem verificação independente.
 
 ## Fontes principais
 
@@ -273,3 +273,89 @@ A força por pessoa deve representar a combinação de massa, altura de queda, E
 6. ABNT NBR 16489:2017. Sistemas e equipamentos de proteção individual para trabalhos em altura — Recomendações e orientações para seleção, uso e manutenção. Primeira edição de 10/07/2017. Itens 3.9, 9.5 a 9.7, 12.1 a 12.2, 12.9, 16.2, 16.4.4 e Anexo F.4.
 7. SIVA, [cabos](https://www.siva.com.br/produtos/cabos-de-aco/uso-geral/construcoes-6x19-6x25), [grampos](https://www.siva.com.br/produtos/acessorios/grampos/grampo-pesado-forjado-clips) e [sapatilhos](https://www.siva.com.br/produtos/acessorios/sapatilhos/sapatilho-pesado-abnt-nbr-11900-1). Ultra Safe, [MGO56](https://framerusercontent.com/assets/iBQVTIPz2KrYwiPwNSpbHItV8QA.pdf) e [Expand](https://framerusercontent.com/assets/qaMVz35opQhKtGPx1lPFCEhqM.pdf). Delta Plus, [BATILIGNE](https://media.deltaplus.eu/m/1995ebd852f67143/original/FC_BATILIGNE.pdf).
 8. Xu, He e Guo (2025). [Cabo contínuo com passagem e atrito](https://doi.org/10.1038/s41598-025-02809-y), p. 3, equações 4 e 5 com atrito nulo. Ver também Kan, Peng e Chen (2019), [mecânica de elementos de cabo deslizante](https://doi.org/10.1016/j.ymssp.2019.05.012), [preprint](https://arxiv.org/pdf/1809.05652), §§3.1–3.2. Referências para as condições na guia.
+
+## 9. Retenção e ZLQ
+
+A aba **Retenção e ZLQ** estima a primeira parada de uma queda vertical nas posições escolhidas. A partir da massa por pessoa, da queda livre e da curva do conjunto pessoal, calcula a força na ligação, o movimento local da linha e os esforços nos apoios. A análise usa os vãos, as guias e o cabo elástico da seção 8. Repete o equilíbrio com apoios rígidos a cada nível de força. A varredura estática da seção 8 continua disponível para forças prescritas.
+
+### Altura de queda e referência das medidas
+
+Considere a pessoa em pé, o engate alinhado verticalmente com o ponto de conexão e esse ponto imóvel até a ligação ficar tensa. Use metros. Se o campo de posições ficar vazio, a rotina reúne todos no centro do primeiro vão de maior comprimento. Sejam H a altura dos olhais sobre o piso, f₀ a flecha de montagem **na posição escolhida**, E a altura inicial do engate e L o comprimento do talabarte com conectores antes da abertura.
+
+- A altura inicial da conexão é A = H − f₀.
+- A queda livre é h = L + E − A. O fator de queda é h/L e a velocidade ao iniciar a retenção é √(2gh), com g = 9,80665 m/s².
+- Se a entrada for h, a rotina recupera A = E + L − h e H = A + f₀. A geometria exige A ≥ 0 e |A − E| ≤ L. Valores fora desse intervalo exigem rever a montagem.
+- Se o obstáculo mais próximo estiver D metros abaixo dos pés, a ZLQ disponível desde a conexão inicial é A + D. Sem D, ainda é possível calcular a necessidade de espaço.
+
+O limite geométrico de fator 2 decorre dessa posição inicial e do alinhamento vertical. Para uma segunda queda com a linha já deslocada, a altura de queda livre pode mudar. Reavaliar também o alcance, a postura, o movimento do carro e o risco de colisão.
+
+### Resposta dos dois absorvedores
+
+**Talabarte com absorvedor integrado.** A curva relaciona a extensão adicional `e` do conjunto pessoal, em m, à força P por pessoa, em kN. Para curva fornecida pelo usuário, usar de 2 a 24 pares, iniciando em extensão zero, com extensões estritamente crescentes e forças não negativas e não decrescentes. A interpolação é linear. Uma força inicial positiva representa ligação sem extensão até aquele valor. A opção **Exemplo progressivo fictício** serve para explorar o efeito da variação da força. Em **Informar curva do conjunto**, registre os pares `extensão@força` e a fonte do ensaio. Para um produto real, conferir modelo, revisão, massa, trajetória, condições de ensaio, extensão elástica e curso documentado. Uma força máxima isolada não define a curva.
+
+A referência **E4** usa comprimento de 1,20 m, patamar médio idealizado de 2,60 kN, curso adicional de 1,20 m e força de referência de 4 kN. O exemplo supõe condições normais e massa total inferior a 115 kg. O app limita essa simulação a 1,80 m de queda livre como recorte do estudo. A admissibilidade de uma queda deve ser conferida no manual do EPI. O patamar serve ao balanço de energia. Os 4 kN servem à comparação com o curso completo. O [IRSST R-971](https://doi.org/10.70010/XOZR8078), pp. 4, 22, 33 e 39–42, relata forças médias de abertura entre 2,5 e 2,8 kN e identifica o DBI Sala EZ Stop II de 4 ft nos ensaios. A figura 31 representa deslocamento da massa, incluindo o movimento da linha. Esses dados fundamentam uma idealização, sem determinar a curva de outro talabarte.
+
+**Absorvedor da linha.** A rotina admite um dispositivo em uma das extremidades. O acionamento depende da tração local T no terminal escolhido, com pré-tração inferior à força de início Tᵢ. Para curso c e força final Tf maior que Tᵢ, a abertura é
+
+```
+u(T) = c · máx(0, mín(1, (T − Tᵢ)/(Tf − Tᵢ)))
+Σ S(P) = Σ S(montagem) + u(T)
+```
+
+A soma abrange os vãos que trocam cabo pela guia livre. Com guias travadas, a abertura afeta apenas o vão do terminal. Na tela, informar o curso axial em milímetros. Na equação, usar metros. Se as forças inicial e final forem iguais, a tração permanece no patamar durante a abertura e a compatibilidade determina o curso usado. Uma continuação com o dispositivo bloqueado após abrir todo o curso requer uma hipótese explícita de travamento. Sem essa hipótese, se a tração necessária ultrapassar o trecho documentado, a rotina interrompe o cálculo correspondente. O **Exemplo de Yu** admite travamento após 127 mm e patamar de 2.000 lbf (8,896 kN). Essa hipótese pertence à simulação publicada. Não deduzir o travamento da resistência à ruptura da peça.
+
+### Primeira parada por energia
+
+A força P atua em cada ligação. Para k pessoas em queda simultânea, a rotina exige massas e curvas iguais, a mesma flecha inicial local e o mesmo movimento vertical em todas as conexões durante o carregamento. O equilíbrio do cabo inclui as k forças simultaneamente. O balanço abaixo é **por pessoa**, em kJ, com massa m em kg incluindo vestimenta, ferramentas e equipamentos. A descida adicional local é y(P) = f(P) − f₀.
+
+```
+W = m · g / 1000
+Trabalho da ligação pessoal = ∫₀ᵉ P(s) ds
+Trabalho da linha por pessoa = P · y(P) − ∫₀ᴾ y(p) dp
+Trabalho da gravidade = W · [h + e + y(P)]
+```
+
+O programa soma trapézios na curva pessoal e integra o movimento da linha pelo método adaptativo de Simpson. A expressão da linha resulta da integração por partes de ∫ P dy. Ela inclui a abertura do absorvedor terminal através do equilíbrio. Somar novamente o trabalho desse dispositivo duplicaria sua contribuição.
+
+A primeira parada ocorre quando a soma dos trabalhos resistentes alcança o trabalho da gravidade, com P > W. A solução usa bisseção nos ramos crescentes e cálculo direto nos patamares. A tolerância final do balanço é de 10⁻⁶ kJ por pessoa. Se o curso pessoal terminar antes, a rotina informa a energia residual. Um pico após o esgotamento exige dados adicionais. A força no instante da parada corresponde à curva adotada. Um patamar médio não reproduz os picos rápidos de ativação e rasgamento.
+
+### Espaço requerido
+
+Para talabarte, medir desde a conexão inicial. Se B for a distância final do engate aos pés, C a acomodação do cinturão ainda não incluída em B e M a margem de segurança de pelo menos 1 m, valem
+
+```
+ZLQ requerida = L + e + y(P) + B + C + M
+Espaço necessário abaixo dos pés = máx(0, ZLQ requerida − A)
+Saldo = A + D − ZLQ requerida
+```
+
+A queda livre já participa da geometria. A abertura axial da linha já participa de y. Para medir desde a reta dos olhais, somar f₀ à ZLQ requerida e à disponível. Verificar o saldo antes do arredondamento.
+
+A rotina compara a primeira parada com o **curso pessoal completo** e a descida da linha sob a força de referência. Essa segunda combinação avalia uma necessidade de espaço adicional e pode reunir extremos que ocorrem em instantes distintos. Se faltar informação sobre o fim de curso da linha ou os pontos passarem a se mover de maneira desigual na força de referência, essa comparação fica indisponível.
+
+**Produto comercial sem curva.** Usar a ZLQ pessoal publicada para a condição de uso e acrescentar só a descida adicional da conexão fornecida pelo fabricante para o arranjo, se ainda não incluída. Confirmar previamente o mesmo referencial, o EPI, o número de usuários e as parcelas de margem. Essa soma não determina força pessoal, tração no cabo nem reações estruturais.
+
+### Exemplo para conferir a conta
+
+Em **Retenção e ZLQ**, escolha **Restaurar exemplo de 10 m** e informe 4,00 m dos pés ao obstáculo inferior. O caso tem uma pessoa de 100 kg no centro de um vão de 10 m com apoios rígidos e sem absorvedor de linha. Adote os dados mecânicos E4 da seção 8, olhais a 1,70 m, E = B = 1,50 m, C = 0,20 m, M = 1,00 m e D = 4,00 m. A flecha inicial de 0,20 m fixa A em 1,50 m. A queda livre é 1,20 m, o fator é 1 e há 5,50 m disponíveis desde a conexão inicial.
+
+| Resultado | Primeira parada pelo patamar E4 | Comparação com curso completo |
+|---|---:|---:|
+| Força pessoal adotada | 2,60 kN | 4,00 kN |
+| Tração máxima no cabo | 14,130 kN | 19,167 kN |
+| Descida adicional da conexão | 0,268 m | 0,329 m |
+| Extensão pessoal | 0,745 m | 1,200 m |
+| ZLQ desde a conexão inicial | 4,913 m | 5,429 m |
+| Saldo vertical | +0,587 m | +0,071 m |
+
+Na primeira parada, o trabalho da gravidade é 2,169844 kJ. A ligação pessoal responde por 1,936426 kJ e a linha por 0,233418 kJ. A pequena diferença para a estimativa rígida da seção 2 sob 4 kN decorre da formulação do cabo. Aqui o peso distribuído e o comprimento natural entram no equilíbrio da seção 8. A aba **Estudo IRSST** preserva a aproximação original do relatório.
+
+Ao escolher **Exemplo de Yu** no mesmo caso, o dispositivo terminal libera 0,080 m de comprimento axial até a primeira parada. A tração cai para 8,896 kN, a descida adicional da conexão sobe para 0,548 m e a extensão pessoal passa a 0,569 m. A ZLQ da primeira parada passa a 5,017 m. A verificação com curso completo e 4 kN exige 5,810 m e supera em 0,310 m os 5,50 m disponíveis desde a linha. Essa combinação de duas referências bibliográficas é um exemplo teórico.
+
+### Limites e referências
+
+A solução pressupõe carregamento monotônico, posições horizontais fixas e equilíbrio do cabo a cada incremento, desprezando sua inércia. Descarga, deslocamentos desiguais entre as pessoas, quedas em sequência, atrito, pêndulo e mudança de trajetória exigem análise própria. Um saldo positivo vale para as hipóteses e a posição examinadas. Verificar ainda todos os obstáculos, a deformação dos suportes e a compatibilidade do conjunto real.
+
+- [NR-35](https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-35-atualizada-2025-1.pdf), glossário, itens 35.6.5, 35.6.7, 35.6.9.1.1, 35.6.11 e Anexo II, 5.1.1. Verificar o limite de impacto de 6 kN sobre a pessoa, a conexão, a massa e os efeitos simultâneos ou sequenciais. A força média do exemplo não comprova esse limite. A referência de espaço para trava-quedas parte dos pés e requer os dados próprios do equipamento.
+- ABNT NBR 16325-2:2024, itens 3.13 a 3.16 e seção 7. ABNT NBR 16489:2017, itens 9.5.7, 9.7.5–6 e Anexo F.4. Considerar a deflexão local e conferir os limites do fabricante. O Anexo F.4 recomenda cálculo da ZLQ da linha horizontal flexível pelo fabricante do sistema ou pessoa competente autorizada por ele.
+- IRSST R-971, seção 2.5, equações 20 a 22. A estimativa de abertura para um patamar isolado é W·h/(P − W). A rotina inclui também a resposta da linha. [Yu, 2003](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=ucin1060886371&disposition=inline), seções 3.1, 4.1 e 4.4, apresenta dois absorvedores com cursos próprios e compara a resposta simultânea com quedas defasadas. A formulação energética desta aba é uma adaptação para estudo, sem simulação do histórico temporal.

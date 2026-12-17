@@ -55,6 +55,7 @@
   },
   {
     "id": "ultra-usl005600108",
+    "queda": {"length": 1.08, "zlq": 4.13, "minKg": 60, "maxKg": 100},
     "grupo": "Talabarte com absorvedor",
     "marca": "Ultra Safe",
     "modelo": "SDE Y Duplo MGO56 · USL005600108",
@@ -65,6 +66,7 @@
   },
   {
     "id": "ultra-usl0056ex150",
+    "queda": {"length": 1.50, "zlq": 4.77, "minKg": 60, "maxKg": 100},
     "grupo": "Talabarte com absorvedor",
     "marca": "Ultra Safe",
     "modelo": "Expand Duplo Y · USL0056EX150",

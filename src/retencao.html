@@ -1,0 +1,82 @@
+<div id="fallStudy" class="grid" hidden>
+<aside class="card">
+<form id="fallInput" autocomplete="off">
+<small>01 &nbsp; Condições de queda</small>
+<label>Vão ou sequência de vãos (m)<input id="fallSpans" value="10" placeholder="8; 12; 6"></label>
+<p class="hint">Para vários vãos, separe as medidas com ponto e vírgula.</p>
+<div class="split"><label>Massa total (kg)<input inputmode="decimal" id="fallMass" value="100"></label>
+<label>Pessoas em queda<input inputmode="numeric" id="fallUsers" value="1"></label></div>
+<p class="hint">Por pessoa, com equipamentos e ferramentas. Mesma massa e mesmo EPI.</p>
+<label>Queda livre<select id="fallMode"><option value="auto">Calcular pelos olhais</option><option value="given">Já conheço a queda livre</option></select></label>
+<label id="fallAuto">Altura dos olhais sobre o piso (m)<input inputmode="decimal" id="fallHeight" value="1,70"></label>
+<label id="fallDirect" hidden>Queda até iniciar a retenção (m)<input inputmode="decimal" id="fallFree" value="1,20"></label>
+<label>Dos pés ao obstáculo inferior (m)<input inputmode="decimal" id="fallSpace" placeholder="Opcional · a medir"></label>
+<hr>
+<small>02 &nbsp; Absorção de energia</small>
+<label>Talabarte com absorvedor<select id="fallPpe">
+<option value="e4">E4 · estudo IRSST</option>
+<option value="ramp">Exemplo progressivo fictício</option>
+<option value="custom">Informar curva do conjunto</option>
+<option value="ultra-usl005600108">Ultra Safe · MGO56</option>
+<option value="ultra-usl0056ex150">Ultra Safe · Expand Duplo Y</option>
+</select></label>
+<p class="hint" id="fallPpeHint"></p>
+<div id="fallPpeFields" hidden>
+<label>Comprimento com conectores (m)<input inputmode="decimal" id="fallLength"></label>
+<label>Extensão (m) @ força (kN)<input id="fallCurve" placeholder="0@0; 0,03@2,4; 1,20@4"></label>
+<p class="hint">Do conjunto fechado até o curso limite. Use pontos de carga crescente ou constante. Comece com extensão zero.</p>
+<label>Fonte da curva e condições do ensaio<input id="fallPpeSource" maxlength="160"></label>
+</div>
+<label>Absorvedor no cabo<select id="fallAbs"><option value="none">Sem absorvedor na linha</option><option value="yu">Exemplo de Yu · 127 mm</option><option value="custom">Informar ativação e curso</option><option value="dp-abs55c">Delta Plus · ABS55C</option></select></label>
+<p class="hint" id="fallAbsHint"></p>
+<div id="fallAbsFields" hidden>
+<div class="split"><label>Ativação (kN)<input inputmode="decimal" id="fallStart"></label><label>Fim (kN)<input inputmode="decimal" id="fallEnd"></label></div>
+<label>Curso axial (mm)<input inputmode="decimal" id="fallStroke"></label>
+<label>Fonte dos dados do absorvedor<input id="fallAbsSource" maxlength="160"></label>
+</div>
+<label id="fallSideField" hidden>Extremidade do cabo<select id="fallSide"><option value="left">Inicial · B01</option><option value="right">Final · última base</option></select></label>
+<div id="fallDocFields" hidden>
+<label>Descida adicional documentada (m)<input inputmode="decimal" id="fallDocMove" placeholder="A confirmar"></label>
+<p class="hint">Máxima descida vertical da conexão desde o repouso. Inclua linha, apoios e eventual absorvedor terminal para este caso.</p>
+<label>Fonte do deslocamento e cenário<input id="fallDocSource" maxlength="160"></label>
+</div>
+<details id="fallCable"><summary>Posições e dados do cabo</summary>
+<label>Vão @ posição (%) por pessoa<input id="fallPoints" placeholder="Centro do maior vão"></label>
+<p class="hint">Exemplo para duas pessoas em vãos vizinhos — 1@90; 2@10. Vazio reúne todos no centro do primeiro vão mais longo.</p>
+<label>Guias intermediárias<select id="fallGuide"><option value="free">Passagem livre</option><option value="fixed">Travadas</option></select></label>
+<label>Rigidez axial EA (kN)<input inputmode="decimal" id="fallEA" value="4158,864"></label>
+<label>Peso por metro (N/m)<input inputmode="decimal" id="fallWeight" value="6,5"></label>
+<label>Pré-tração no apoio (kN)<input inputmode="decimal" id="fallPre" placeholder="Automática"></label>
+<p class="hint">A pré-tração automática produz flecha inicial de 2% no maior vão. Confira os dados da montagem.</p>
+</details>
+<details><summary>Engate e margem</summary>
+<label>Engate acima do piso (m)<input inputmode="decimal" id="fallDorsal" value="1,50"></label>
+<div id="fallBodyFields">
+<label>Engate aos pés em suspensão (m)<input inputmode="decimal" id="fallBody" value="1,50"></label>
+<label>Acomodação adicional do cinto (m)<input inputmode="decimal" id="fallHarness" value="0,20"></label>
+<p class="hint">Use zero se a acomodação já foi incluída na distância em suspensão.</p>
+<label>Margem inferior (m)<input inputmode="decimal" id="fallMargin" value="1,00"></label>
+</div>
+</details>
+<button class="reset" id="fallReset" type="button">Restaurar exemplo de 10 m</button>
+</form>
+</aside>
+<div id="fallReport">
+<section class="card">
+<div class="flex"><div><small>Queda vertical &nbsp; / &nbsp; Apoios rígidos</small><h2>Retenção e zona livre de queda</h2></div><span class="status">ESTUDO PRELIMINAR</span></div>
+<p id="fallCase" class="hint"></p>
+<div id="fallError" class="note" role="alert" hidden></div>
+<div id="fallResult" aria-live="polite"></div>
+</section>
+<section class="card" id="fallDetails" hidden>
+<div class="flex"><h2>Memória do caso</h2><button id="fallCsv" type="button">Baixar CSV</button></div>
+<div id="fallMemory"></div>
+</section>
+<section class="card">
+<h3>Limites de uso</h3>
+<p class="hint">Uma posição de queda por pessoa, sem pêndulo. Para quedas simultâneas, o modelo exige alturas e movimentos verticais iguais. Use <b>Vãos e esforços</b> para comparar posições com forças impostas. Quedas sucessivas, deformação dos apoios, deslocamento do carro e resposta dinâmica exigem análise própria.</p>
+<p class="hint">A NR-35 limita a força de impacto no trabalhador a 6 kN. Este estudo não determina o pico real nem autoriza o uso do sistema. Confirme a ZLQ com o fabricante do sistema ou pessoa competente autorizada por ele, conforme ABNT NBR 16489, F.4. Verifique o engate, o CA, a trajetória, os obstáculos e o resgate.</p>
+<p class="hint"><a href="https://www.irsst.qc.ca/media/documents/PubIRSST/R-971.pdf" target="_blank" rel="noopener noreferrer">IRSST R-971 ↗</a> · <a href="https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=ucin1060886371&amp;disposition=inline" target="_blank" rel="noopener noreferrer">Yu, 2003 ↗</a> · <a href="https://github.com/lucasmec28/linha-de-vida/blob/main/METODOLOGIA.md" target="_blank" rel="noopener noreferrer">Método e hipóteses ↗</a></p>
+</section>
+</div>
+</div>

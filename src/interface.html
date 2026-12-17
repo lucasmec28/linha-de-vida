@@ -3,12 +3,13 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Linha de vida · V5 · Vãos e esforços</title>
+<title>Linha de vida · V6 · Retenção e ZLQ</title>
 <style>
 {{CSS}}</style>
-<header><div class="wrap flex"><div><small>Estudo de engenharia &nbsp; / &nbsp; 05</small><h1>Linha de vida horizontal</h1><p>Catálogos de fabricantes · Plano de bases e quadro de cargas</p></div><button id="print">Imprimir / salvar PDF</button></div></header>
+<header><div class="wrap flex"><div><small>Estudo de engenharia &nbsp; / &nbsp; 06</small><h1>Linha de vida horizontal</h1><p>Catálogos de fabricantes · Plano de bases e quadro de cargas</p></div><button id="print">Imprimir / salvar PDF</button></div></header>
 <main>
-<nav class="mode" aria-label="Modos do estudo"><button id="irsst">Estudo IRSST</button><button id="compare">Seleção por catálogo</button><button id="project">Vãos e esforços</button><button id="example">Exemplo SESI</button><button id="catalog">Catálogos BR</button><p>Protótipo para estudo · Sem validade para execução</p></nav>
+<nav class="mode" aria-label="Modos do estudo"><button id="fall">Retenção e ZLQ</button><button id="irsst">Estudo IRSST</button><button id="compare">Seleção por catálogo</button><button id="project">Vãos e esforços</button><button id="example">Exemplo SESI</button><button id="catalog">Catálogos BR</button><p>Protótipo para estudo · Sem validade para execução</p></nav>
+{{RETENCAO}}
 {{SELECAO}}
 <div id="study" class="grid">
 <aside>
@@ -143,6 +144,7 @@
 <div id="caseBrowser" class="flex"><label>Filtrar casos<select id="kind"><option value="">Todos</option><option value="M0">Montagem</option><option value="Q">Individual</option><option value="S1">Mesmo vão</option><option value="S2">Vãos diferentes</option></select></label><label>Ir para o número<input id="caseId" type="number" min="0" step="1"></label></div>
 <div id="caseSelector"><label for="scenario">Caso de carga</label><select id="scenario"></select></div>
 <p class="note positive" id="currentInfo"></p>
+<button class="reset" type="button" id="fromMulti">Estudar retenção e ZLQ deste caso</button><p class="hint" id="fromMultiHint"></p>
 </section>
 <section class="card">
 <div class="flex"><div><small id="modeLabel"></small><h2>Plano de bases</h2></div><div class="tools"><button id="svg">Salvar desenho SVG</button><button id="csv">Baixar tabela CSV</button></div></div>
@@ -166,7 +168,7 @@
 <p class="hint">R é a resultante da força na base. My = h × Fx. Como h é constante e positivo ou nulo, os extremos de Fx também determinam os extremos de My.</p>
 <details><summary>Hipóteses e verificações pendentes</summary>
 <p class="hint">Cada carga ocupa uma posição horizontal na geometria carregada. O programa equilibra forças verticais, distribui a tração entre vãos e conserva o comprimento natural do cabo com elasticidade linear. Nas guias livres, iguala os módulos da tração em cada par de saídas. Nos apoios travados, conserva o comprimento natural de cada vão.</p>
-<p class="hint">A análise supõe picos coincidentes, cabo intacto, apoios rígidos e temperatura constante. O modelo não prevê o impacto pela altura de queda. Quedas em sequência, pendulação, deformação dos suportes, atrito, abertura do absorvedor da linha, colisões e ZLQ exigem verificações próprias. Ver NR-35, Anexo II, 5.1.1, e ABNT NBR 16325-2, itens 4.3.14 e 5.3.</p>
+<p class="hint">A análise supõe picos coincidentes, cabo intacto, apoios rígidos e temperatura constante. Nesta aba, as forças são impostas. Use Retenção e ZLQ para o estudo por energia em posições específicas. Quedas em sequência, pendulação, deformação dos suportes, atrito, abertura do absorvedor da linha, colisões e ZLQ exigem verificações próprias. Ver NR-35, Anexo II, 5.1.1, e ABNT NBR 16325-2, itens 4.3.14 e 5.3.</p>
 </details></section>
 <section class="card" id="brandCheck" hidden>
 <small>Pré-seleção por catálogo · Sistemas horizontais</small>

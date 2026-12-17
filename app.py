@@ -15,7 +15,7 @@ def montar_aplicativo():
     modulo = module_from_spec(spec)
     spec.loader.exec_module(modulo)
     html = modulo.montar()
-    if "const Multi=" not in html or "function resetMultiView(" not in html:
+    if "const Fall=" not in html or "function renderFall(" not in html or "const Multi=" not in html or "function resetMultiView(" not in html:
         raise ValueError("Atualização incompleta. Recarregue a página após a publicação.")
     return html
 
@@ -35,4 +35,4 @@ except (OSError, ValueError, TypeError, KeyError, ImportError) as erro:
     st.stop()
 st.iframe(tela, height="content", width="stretch", alt="Cálculo e seleção de linha de vida")
 st.download_button("Baixar versão offline em HTML", data=tela.encode("utf-8"),
-                   file_name="linha-de-vida-v5.html", mime="text/html", on_click="ignore")
+                   file_name="linha-de-vida-v6.html", mime="text/html", on_click="ignore")

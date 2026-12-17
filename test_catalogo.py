@@ -12,7 +12,7 @@ class TestCatalogo(unittest.TestCase):
     def test_montagem(self):
         tela = catalogo.montar()
         self.assertIn("LVHF Loop", tela)
-        self.assertTrue(all(m not in tela for m in ["{{CSS}}", "{{JS}}", "{{SELECAO}}"]))
+        self.assertTrue(all(m not in tela for m in ["{{CSS}}", "{{JS}}", "{{SELECAO}}", "{{RETENCAO}}"]))
         self.assertNotIn("<script>", catalogo.serializar({"id":"</script><script>"}))
 
     def test_publicacao_com_importacao_anterior(self):
@@ -28,6 +28,9 @@ class TestCatalogo(unittest.TestCase):
         self.assertEqual(tela, catalogo.montar())
         self.assertIn(catalogo.texto("multivao.js"), tela)
         self.assertIn(catalogo.texto("painel.js"), tela)
+        for nome in ("retencao.js", "retencao-ui.js", "retencao.html"):
+            self.assertIn(catalogo.texto(nome), tela)
+        self.assertEqual(st.download_button.call_args.kwargs["file_name"], "linha-de-vida-v6.html")
         self.assertEqual(st.download_button.call_args.kwargs["data"], tela.encode("utf-8"))
 
     def test_referencias(self):
@@ -39,6 +42,13 @@ class TestCatalogo(unittest.TestCase):
         for f in fichas:
             if f.get("triagem",{}).get("classe")=="icamento":
                 self.assertNotIn("rupturaMinima_kN", f["triagem"])
+
+    def test_dados_manuais_zlq(self):
+        fichas = json.loads(catalogo.texto("catalogo-br.json"))
+        dados = {f["id"]: f.get("queda") for f in fichas}
+        self.assertEqual(dados["ultra-usl005600108"], dict(length=1.08, zlq=4.13, minKg=60, maxKg=100))
+        self.assertEqual(dados["ultra-usl0056ex150"], dict(length=1.50, zlq=4.77, minKg=60, maxKg=100))
+        self.assertIsNone(dados["dp-abs55c"])
 
     def test_particulares(self):
         base = dict(tipo="admissivel", valor=20, unidade="kN", modelo="Teste", documento="Simulação",fsIncluso=2)
