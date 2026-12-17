@@ -8,7 +8,7 @@
 <label>Pessoas em queda<input inputmode="numeric" id="fallUsers" value="1"></label></div>
 <p class="hint">Por pessoa, com equipamentos e ferramentas. Mesma massa e mesmo EPI.</p>
 <label>Queda livre<select id="fallMode"><option value="auto">Calcular pelos olhais</option><option value="given">Já conheço a queda livre</option></select></label>
-<label id="fallAuto">Altura dos olhais sobre o piso (m)<input inputmode="decimal" id="fallHeight" value="1,70"></label>
+<label id="fallAuto">Altura do piso ao olhal do cabo (m)<input inputmode="decimal" id="fallHeight" value="1,70"><span class="hint">Meça a partir do piso de trabalho até o centro do olhal. Esta análise pressupõe bases no piso.</span></label>
 <label id="fallDirect" hidden>Queda até iniciar a retenção (m)<input inputmode="decimal" id="fallFree" value="1,20"></label>
 <label>Dos pés ao obstáculo inferior (m)<input inputmode="decimal" id="fallSpace" placeholder="Opcional · a medir"></label>
 <hr>
@@ -63,7 +63,7 @@
 </aside>
 <div id="fallReport">
 <section class="card">
-<div class="flex"><div><small>Queda vertical &nbsp; / &nbsp; Apoios rígidos</small><h2>Retenção e zona livre de queda</h2></div><span class="status">ESTUDO PRELIMINAR</span></div>
+<div class="flex"><div><small>Energia avançada &nbsp; / &nbsp; Apoios rígidos</small><h2>Retenção e zona livre de queda</h2></div><span class="status">ESTUDO PRELIMINAR</span></div>
 <p id="fallCase" class="hint"></p>
 <div id="fallError" class="note" role="alert" hidden></div>
 <div id="fallResult" aria-live="polite"></div>
@@ -74,7 +74,7 @@
 </section>
 <section class="card">
 <h3>Limites de uso</h3>
-<p class="hint">Uma posição de queda por pessoa, sem pêndulo. Para quedas simultâneas, o modelo exige alturas e movimentos verticais iguais. Use <b>Vãos e esforços</b> para comparar posições com forças impostas. Quedas sucessivas, deformação dos apoios, deslocamento do carro e resposta dinâmica exigem análise própria.</p>
+<p class="hint">Uma posição de queda por pessoa, sem pêndulo. Para quedas simultâneas, o modelo exige alturas e movimentos verticais iguais. Use <b>Projeto</b> para comparar posições com forças impostas. Quedas sucessivas, deformação dos apoios, deslocamento do carro e resposta dinâmica exigem análise própria.</p>
 <p class="hint">A NR-35 limita a força de impacto no trabalhador a 6 kN. Este estudo não determina o pico real nem autoriza o uso do sistema. Confirme a ZLQ com o fabricante do sistema ou pessoa competente autorizada por ele, conforme ABNT NBR 16489, F.4. Verifique o engate, o CA, a trajetória, os obstáculos e o resgate.</p>
 <p class="hint"><a href="https://www.irsst.qc.ca/media/documents/PubIRSST/R-971.pdf" target="_blank" rel="noopener noreferrer">IRSST R-971 ↗</a> · <a href="https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=ucin1060886371&amp;disposition=inline" target="_blank" rel="noopener noreferrer">Yu, 2003 ↗</a> · <a href="https://github.com/lucasmec28/linha-de-vida/blob/main/METODOLOGIA.md" target="_blank" rel="noopener noreferrer">Método e hipóteses ↗</a></p>
 </section>

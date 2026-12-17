@@ -168,42 +168,80 @@ const Multi=(()=>{
   for(let i=1;i<=n;i++)k=k*(m+i)/i
   return Math.round(k)
  }
- function plan(c,mode,manual,distinct=false,edge=10){
+ // Para cada vão, contar os arranjos de k cargas e combinar por total de pessoas.
+ // Só precisamos distinguir os planos viáveis dos que excedem o limite da busca.
+ function cappedSize(m,n,distinct,caps){
+  let ways=Array(n+1).fill(0)
+  ways[0]=1
+  for(const cap of caps){
+   const next=ways.slice()
+   let local=1
+   for(let k=1;k<=Math.min(cap,distinct?m:n);k++){
+    // Combinações simples ou com repetição entre os m postos deste vão.
+    local=local*(distinct?m-k+1:m+k-1)/k
+    for(let j=k;j<=n;j++)next[j]=Math.min(limit+1,next[j]+ways[j-k]*local)
+   }
+   ways=next
+  }
+  return ways[n]?sum(ways):Infinity
+ }
+ function plan(c,mode,manual,distinct=false,edge=10,caps=null){
+  if(caps!==null){
+   check(Array.isArray(caps)&&caps.length===c.L.length&&c.L.every((_,i)=>
+    Number.isInteger(caps[i])&&valid(caps[i],1,c.n)),
+    'Informe uma lotação por vão, em números inteiros de 1 até o total de usuários.')
+   check(sum(caps)>=c.n,'A soma das lotações por vão é menor que o total de usuários.')
+   caps=caps.slice()
+  }
   if(mode==='manual'){
    check(manual?.length,'Defina ao menos uma carga no caso dirigido.')
-   pointList(c,manual)
-   return {manual,count:2}
+   const groups=pointList(c,manual)
+   if(caps)groups.forEach((ps,i)=>check(ps.length<=caps[i],'O caso dirigido excede a lotação de '+code(i)+'.'))
+   return {manual,count:2,caps}
   }
-  let grid=mode==='auto'?grids.find(g=>size(g.length*c.L.length,c.n,distinct)<=limit):grids.find(g=>String(g.length)===mode)
-  check(grid&&size(grid.length*c.L.length,c.n,distinct)<=limit,'A malha excede 25.000 casos ou faltam postos distintos. Escolha a malha automática ou informe as posições no caso dirigido.')
+  let grid,count
+  for(const g of grids){
+   if(mode!=='auto'&&String(g.length)!==mode)continue
+   count=caps?cappedSize(g.length,c.n,distinct,caps):size(g.length*c.L.length,c.n,distinct)
+   if(count<=limit){grid=g;break}
+  }
+  check(grid,'A malha excede 25.000 casos ou faltam postos distintos. Escolha a malha automática ou informe as posições no caso dirigido.')
   if(grid.length>1){
    check(valid(edge,.1,24.9),'A posição próxima ao apoio deve ficar entre 0,1% e 24,9% do vão.')
    grid=[edge,...grid.slice(1,-1),Number((100-edge).toFixed(3))]
   }
   const sites=c.L.flatMap((_,i)=>grid.map(pct=>({i,pct})))
-  return {grid,sites,distinct,count:size(sites.length,c.n,distinct)}
+  return {grid,sites,distinct,count,caps}
  }
  function* situations(c,plan){
   yield []
   if(plan.manual){yield plan.manual;return}
-  const pts=[]
+  const pts=[],remaining=plan.caps?.slice()
   function* choose(from,count){
    if(!count){yield pts.slice();return}
    for(let j=from;j<plan.sites.length;j++){
-    pts.push(plan.sites[j])
+    const site=plan.sites[j]
+    if(remaining){
+     if(!remaining[site.i])continue
+     remaining[site.i]--
+    }
+    pts.push(site)
     yield* choose(j+(plan.distinct?1:0),count-1)
     pts.pop()
+    if(remaining)remaining[site.i]++
    }
   }
   for(let k=1;k<=c.n;k++)yield* choose(0,k)
  }
- function* scan(c,plan){
+ function* scan(c,plan,observe=null){
   const cases=[],byFamily={},spanPeaks=c.L.map(()=>({})),basePeaks=c.initial.concat([null]).map(()=>({})),peaks={}
   const peak=(obj,k,v,id,idx)=>{
    if(!obj[k]||v>obj[k].value+1e-10)obj[k]={value:v,id,idx}
   }
   for(const pts of situations(c,plan)){
    const id=cases.length,kind=family(pts),r=solve(c,pts)
+   // Consumir o equilíbrio deste caso sem reter todos os perfis da malha.
+   if(observe)observe(pts,r,id)
    const rec={id,kind,pts,T:r.T,f:r.f,R:r.R,guide:r.bases.length>2?Math.max(...r.bases.slice(1,-1).map(b=>b.R)):null}
    cases.push(rec)
    const key=kind+'-'+pts.length

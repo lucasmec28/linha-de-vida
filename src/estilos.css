@@ -176,3 +176,40 @@ label{font-size:14px;font-weight:600;display:block;margin-top:15px}select,input{
  #fallReport .fallSubtitle{margin:9px 0 6px}
  .fallStrip,.fallKey{print-color-adjust:exact}
 }
+
+/* Projeto · a cota de uso e o braço estrutural têm referências distintas. */
+#form .split{align-items:end}
+#form label,#form input,#form select{min-width:0}
+#form small+label{margin-top:8px}
+#clearance,#terminalInfo,#lineDocHint{overflow-wrap:anywhere}
+#clearance .zoneTop{margin-top:14px;display:grid;grid-template-columns:minmax(210px,38%) 1fr;gap:20px;align-items:center}
+#clearance .zoneFigure{background:#f2f8f7;border-radius:9px;border:1px solid #d7e8e6;line-height:0}
+#clearance svg{width:100%;min-width:0}
+#clearance .tiles div{min-width:130px}
+#clearance .tiles strong{font-size:clamp(17px,1.5vw,21px)}
+#clearance .distance{background:#eff5f7;border-color:#48718b;color:var(--ink)}
+#clearance .zoneTitle{margin-top:17px}
+#clearance td,#clearance th{padding:9px 7px;font-size:13px}
+#clearance .shortage{color:#a72e19}
+#clearance .loss{border-color:#b33228}
+#clearance .caseLink{white-space:nowrap;font-size:13px}
+#projectSelection{margin:9px 0}
+#saved .tools{margin-top:10px}
+#saved button{padding:8px 10px}
+#height{border-color:#669e98}
+#form :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media(max-width:600px){
+ #clearance .zoneTop{grid-template-columns:1fr;gap:10px}
+ #clearance .zoneFigure svg{max-height:145px}
+ #clearance .tiles div{padding:9px}
+}
+@media print{
+ #clearance .zoneTop{grid-template-columns:205px 1fr;margin-top:6px;gap:14px}
+ #clearance .zoneTop,#clearance .tiles,#clearance .note{break-inside:avoid}
+ #clearance .zoneTitle{margin-top:5px;break-after:avoid}
+ #clearance table{width:100%}
+ #clearance td,#clearance th,#clearance .caseLink{font-size:10px!important;padding:3px}
+ #clearance .tiles strong{font-size:15px}
+ #clearance .scroll{break-before:avoid}
+ #geometry #multiSummary,#geometry #pickCase{break-inside:avoid}
+}

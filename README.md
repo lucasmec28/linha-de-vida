@@ -1,32 +1,38 @@
 # Linha de vida horizontal
 
-Aplicativo em português para estudar esforços numa linha horizontal flexível de cabo de aço, consultar 31 fichas com fontes e comparar terminações comerciais. A V6 roda no Streamlit e permite baixar uma cópia HTML para uso offline.
+Aplicativo em português para estudar esforços numa linha horizontal flexível de cabo de aço, consultar 31 fichas com fontes e comparar terminações comerciais. A V7 roda no Streamlit e permite baixar uma cópia HTML para uso offline.
 
 **Uso preliminar.** A indicação “Candidata” significa que a peça atende à comparação de força para as hipóteses confirmadas. A validação do sistema e a liberação para uso exigem documentação do fabricante, verificação do projeto e responsabilidade de profissional legalmente habilitado. Consulte a [nota de cálculo](METODOLOGIA.md) e o [levantamento de catálogos](CATALOGOS.md).
 
-## Calcular a retenção e a zona livre de queda
+## Comece pela aba Projeto
 
-Abra [Linha de Vida Horizontal](https://linha-de-vida.streamlit.app/) em **Retenção e ZLQ**. O exemplo começa com uma pessoa no centro de um vão de 10 m, cabo de referência e talabarte E4 idealizado. Os apoios são rígidos.
+Abra [Linha de Vida Horizontal](https://linha-de-vida.streamlit.app/). O exemplo inicial tem um vão de 10 m, uma pessoa de 100 kg, olhais a 2 m sobre o piso, um talabarte MGO56 e um cabo de referência. É uma combinação didática. Confira se a montagem, a posição de conexão, os documentos e a faixa de uso correspondem ao seu caso.
 
-1. Informe os vãos, a massa por pessoa com equipamentos e a altura dos olhais sobre o piso. A queda livre sai da altura local da linha em repouso, da altura do engate e do comprimento do talabarte. Quem já conhece a queda livre pode informá-la diretamente.
-2. Confira o talabarte e selecione o absorvedor do cabo, se houver. Em **Posições e dados do cabo**, ajuste as posições e as propriedades da montagem. Em **Engate e margem**, confira as medidas corporais e a acomodação do cinturão.
-3. Para comparar a folga, informe a distância vertical dos pés ao obstáculo. A tela distingue a ZLQ medida desde a conexão inicial e o espaço necessário abaixo dos pés. Deixar o campo vazio mantém o cálculo da distância necessária.
-4. Compare a primeira parada pelo balanço de energia com a hipótese de curso completo. Na memória, consulte o quadro de cargas, o efeito do absorvedor terminal e o CSV. Na aba **Vãos e esforços**, use **Estudar retenção e ZLQ deste caso** para reaproveitar o cabo e as posições. Confira os equipamentos ao trocar de aba.
+1. **Geometria.** Informe os comprimentos em metros, por exemplo `8; 12; 6`, e a altura vertical do piso onde a pessoa pisa até o centro do olhal do cabo. Não desconte a flecha. O app calcula a cota da conexão em repouso em cada posição. Piso e olhais precisam estar nivelados. Se a base do poste estiver em outra cota, informe também o braço em **Engate, base e cabo**.
+2. **Ocupação.** Informe o total de usuários e a massa individual com ferramentas e EPI. Para limitar a ocupação por vão, use por exemplo `1; 2; 1`. Preencha apenas se esses limites forem garantidos na operação.
+3. **Equipamentos.** Confira o modelo do talabarte com absorvedor e a existência de absorvedor no cabo. O modo inicial adota 6 kN como referência vertical individual de estudo. A massa verifica a faixa da ficha. O pico de uma queda real depende do conjunto. Em **Engate, base e cabo** é possível fornecer dados mecânicos documentados.
+4. **Espaço livre.** Meça a distância vertical dos pés até o primeiro obstáculo inferior. Informe uma medida comum ou uma por vão, por exemplo `4; ?; 3,5`. Deixe em branco para obter somente o espaço necessário. Com absorvedor no cabo, informe a descida máxima ou a ZLQ total do sistema desde a conexão em repouso, com a fonte aplicável. Nesse caso, solicite também as forças ao fabricante.
 
-No exemplo E4, o patamar médio idealizado de 2,60 kN determina a força enquanto o absorvedor abre. A massa e a queda alteram o curso consumido. A curva progressiva fictícia permite explorar a sensibilidade da força. Para um equipamento real, use uma curva aplicável ao caso e identifique sua fonte. O modelo estima a força na primeira parada e não comprova o pico de impacto. A comparação usa o curso completo e 4 kN no exemplo E4 em condições normais.
+Em **Reutilizar configuração**, salve ou abra as entradas em JSON. O arquivo inclui as referências digitadas, inclusive nos campos avançados. Revise os dados de obra antes de usar novamente. Esse arquivo é separado das fichas de terminais.
 
-A análise simultânea requer massas, equipamentos e movimentos verticais iguais. Para múltiplos vãos, o preenchimento automático reúne os usuários no centro do primeiro vão mais longo. Outras posições podem governar. Veja [hipóteses, limites e exemplo numérico](METODOLOGIA.md#9-retenção-e-zlq).
+### Conferência de um vão
 
-## Calcular vãos consecutivos
+No exemplo inicial, a conexão no meio do vão está a 1,80 m do piso após o desconto da flecha inicial de 0,20 m. A queda livre é 1,08 + 1,50 − 1,80 = 0,78 m. A tração estática máxima é 25,458 kN. A ZLQ estimada é de 4,527 m desde a conexão, equivalente a 2,727 m abaixo dos pés. Esses valores servem para conferir o cálculo. Verifique a exigência de ancoragem acima do usuário no manual do EPI. A flecha estática pode subestimar a descida real.
 
-Abra [Linha de Vida Horizontal](https://linha-de-vida.streamlit.app/) e selecione **Vãos e esforços**. Digite os vãos separados por ponto e vírgula ou escolha vãos iguais. Informe o total de usuários e a altura dos olhais. A aba recalcula os esforços e compara quedas no mesmo vão e em vãos diferentes.
+### Como conferir os resultados
 
-1. Confira se o cabo desliza livremente ou fica travado nas guias. O deslizamento do carro do usuário é uma característica separada. Se o vínculo for desconhecido, suspenda a avaliação.
-2. O exemplo com talabarte E4 usa 4 kN por pessoa. Para outros dados, informe força vertical equivalente, pré-tração, peso, rigidez EA e origem dos parâmetros. A análise usa forças impostas e apoios rígidos.
-3. Em **Posições de queda**, revise os pontos próximos às guias. Para um caso dirigido, escreva por exemplo `1@90; 2@10`. Os máximos são dos casos avaliados. A busca de todas as posições contínuas e a simulação dinâmica de quedas em sequência ficam fora do escopo.
-4. Clique em um máximo para ver o traçado e o quadro de cargas daquele caso. Baixe o resumo de toda a busca, o CSV do caso ou os conjuntos completos dos casos críticos. O arquivo SVG identifica as bases e a configuração selecionada.
+- **ZLQ por vão.** Cada linha mostra a maior queda livre geométrica, a posição de maior necessidade de espaço na busca e o saldo no vão. As duas posições podem ser diferentes. O CSV registra as respectivas cotas e as fontes. Uma margem positiva não libera uma instalação.
+- **Vãos consecutivos.** Confira se o cabo corre nas guias ou fica travado. Para três vãos e dois usuários sem restrição de lotação por vão, a busca inicial avalia 136 casos com cargas coincidentes e distribuídas. Confira também as posições reais e os pontos próximos às guias. O modelo não simula quedas sucessivas.
+- **Plano e quadro de cargas.** Clique em um máximo para abrir o caso completo e baixar o desenho SVG ou a tabela CSV. Há também exportações da busca inteira e das ações simultâneas de cada caso crítico. Os esforços são sem majoração. O projeto dos postes, das placas e das fixações é externo.
+- **Comparação de terminações.** A aba de seleção recebe a maior tração local de cada extremidade. Escolha uma ponta específica ou o maior valor entre as duas. Revise a origem da capacidade e o fator de segurança antes de comparar.
 
-O exemplo de 8 + 12 + 6 m e dois usuários tem 136 casos na configuração inicial. Veja o [modelo, os testes e o contraexemplo com postos distintos](METODOLOGIA.md#8-vários-vãos-e-vários-usuários). Os dados de catálogo e a seleção de terminais permanecem independentes do exemplo de múltiplos vãos. Para estudar a resposta de uma queda, leve o caso selecionado à aba **Retenção e ZLQ**. As envoltórias permanecem baseadas nas forças impostas.
+A [nota de cálculo](METODOLOGIA.md) registra o modelo, o domínio das fichas, as referências e as verificações que dependem do responsável técnico. Para restrição de movimentação, a V7 gera apenas o plano geométrico. Para retráteis, a força precisa ser documentada e a ZLQ depende do modelo.
+
+## Energia avançada
+
+A aba mantém o estudo por energia da V6. O exemplo E4 usa um patamar médio idealizado de 2,60 kN durante a abertura e uma força de referência de 4 kN para a comparação com o curso completo. Massa e altura afetam a abertura. A curva progressiva fictícia permite estudar a sensibilidade da força. Para um equipamento real, use dados aplicáveis e identifique a fonte. Um manual com a ZLQ pessoal pode não fornecer a curva necessária para calcular a primeira parada.
+
+Em **Projeto**, selecione um caso com talabarte e bases no piso e use **Abrir caso em Energia avançada**. A transferência preserva a geometria, a massa, o modelo do EPI e as posições carregadas. Para obstáculos em vários vãos ocupados, a aba usa a menor distância conhecida se todos estiverem medidos. Confira as hipóteses e as curvas. A análise simultânea por energia exige massas, equipamentos e movimentos verticais iguais. As envoltórias de Projeto permanecem baseadas nas forças impostas.
 
 ## Publicar no Streamlit Community Cloud
 
@@ -52,10 +58,10 @@ Para gerar apenas a versão offline, execute `python catalogo.py` e abra `index.
 
 | Aba | O que é possível fazer |
 |---|---|
-| Retenção e ZLQ | Estimar a queda livre e a primeira parada, comparar a necessidade de espaço e obter as cargas nas bases do caso estudado. |
+| Energia avançada | Estimar a queda livre e a primeira parada, comparar a necessidade de espaço e obter as cargas nas bases do caso estudado. |
 | Estudo IRSST | Comparar apoios rígidos e elásticos no caso de referência, com um vão nivelado e uma força equivalente no centro. Conferir o quadro de ações, obter o CSV e o desenho em SVG e imprimir a memória. |
-| Seleção por catálogo | Usar tração local do estudo ou de uma memória externa. Conferir as restrições das fichas, gerar o pedido técnico ao fornecedor e exportar a triagem em CSV. |
-| Vãos e esforços | Comparar configurações de um cabo contínuo, forças simultâneas em posições distintas ou coincidentes, quadros de carga e flechas. Consultar limites de três famílias de produtos. |
+| Seleção por catálogo | Usar tração local do Projeto, do estudo IRSST ou de uma memória externa. Conferir as restrições das fichas, gerar o pedido técnico ao fornecedor e exportar a triagem em CSV. |
+| Projeto | Calcular a queda e a ZLQ por vão. Comparar configurações de um cabo contínuo, forças simultâneas em posições distintas ou coincidentes, quadros de carga e flechas. Consultar limites de três famílias de produtos. |
 | Exemplo SESI | Consultar um exemplo histórico com hipóteses fixas. |
 | Catálogos BR | Pesquisar referências, abrir fontes e baixar o catálogo em JSON. Há uma cunha internacional identificada separadamente. |
 
@@ -73,16 +79,17 @@ O servidor Python valida os arquivos do repositório e monta a página. Os cálc
 
 ## Manutenção e testes
 
-O arquivo `src/montagens.json` contém 14 referências de montagens e sistemas. As demais 17 estão em `src/catalogo-br.json`. Os critérios de força e as restrições comerciais estão em `src/criterios.js` e `src/triagem.js`. Os módulos `src/mecanica.js` e `src/tracado.js` implementam o estudo IRSST e o traçado. O modelo multivão está em `src/multivao.js` e o painel interativo em `src/painel.js`. O cálculo de energia e espaço livre fica em `src/retencao.js`, com interface em `src/retencao.html` e `src/retencao-ui.js`.
+O arquivo `src/montagens.json` contém 14 referências de montagens e sistemas. As demais 17 estão em `src/catalogo-br.json`. Os critérios de força e as restrições comerciais estão em `src/criterios.js` e `src/triagem.js`. Os módulos `src/mecanica.js` e `src/tracado.js` implementam o estudo IRSST e o traçado. O modelo multivão está em `src/multivao.js` e o painel interativo em `src/painel.js`. O cálculo de ZLQ por vão fica em `src/projeto.js`, com interface em `src/projeto-ui.js`. O cálculo por energia fica em `src/retencao.js`, com interface em `src/retencao.html` e `src/retencao-ui.js`.
 
 ```sh
 python -m unittest
 python catalogo.py
 node test.mjs
 node test_multivao.mjs
+node test_projeto.mjs
 node test_retencao.mjs
 ```
 
-Os três últimos comandos requerem Node.js 18 ou posterior para os testes adicionais. A suíte compara quatro linhas da tabela 24 do IRSST e verifica relações numéricas em 3.780 combinações, aplicação do FS e bloqueios de seleção. A verificação multivão inclui o caso E-R-10-B da tabela 26, cálculo independente, simetria, conservação de comprimento e equilíbrio de forças e momentos. Os testes de retenção verificam a energia, o acionamento e o esgotamento dos absorvedores, a ZLQ em dois referenciais, as reações nas bases, a simetria e a suspensão dos resultados sem dados suficientes. Esses testes de software não validam o desempenho de uma instalação física.
+Os quatro últimos comandos requerem Node.js 18 ou posterior para os testes adicionais. A suíte compara quatro linhas da tabela 24 do IRSST e verifica relações numéricas em 3.780 combinações, aplicação do FS e bloqueios de seleção. A verificação multivão inclui o caso E-R-10-B da tabela 26, cálculo independente, simetria, conservação de comprimento e equilíbrio de forças e momentos. Os testes de retenção verificam a energia, o acionamento e o esgotamento dos absorvedores, a ZLQ em dois referenciais, as reações nas bases, a simetria e a suspensão dos resultados sem dados suficientes. Esses testes de software não validam o desempenho de uma instalação física.
 
 Os documentos originais de terceiros ficam com seus respectivos titulares. Consulte a revisão vigente do manual e a documentação específica do fornecimento.

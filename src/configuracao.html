@@ -1,0 +1,88 @@
+<form class="card" id="form" autocomplete="off">
+<small>01 &nbsp; Geometria</small>
+<label>Distribuição<select id="distribution"><option value="different">Um ou mais vãos</option><option value="same">Vãos iguais</option></select></label>
+<div id="sameFields" class="split" hidden><label>Quantidade<input id="count" inputmode="numeric" value="3"></label><label>Vão (m)<input id="length" inputmode="decimal" value="8"></label></div>
+<div id="differentFields"><label>Comprimentos (m)<input id="spans" value="10" aria-describedby="how"></label><p class="hint" id="how">Separe os vãos com ponto e vírgula. Exemplo <b>8; 12; 6</b>.</p></div>
+<label>Altura do piso ao olhal do cabo (m)<input id="height" inputmode="decimal" value="2,00" aria-describedby="heightHint"></label>
+<p class="hint" id="heightHint">Meça na vertical do piso onde a pessoa pisa até o centro do olhal. Use sinal negativo abaixo do piso. O app desconta a flecha inicial.</p>
+<div id="guideFields" hidden>
+<label>Cabo nas guias intermediárias<select id="guide">
+<option value="free">Passante livre, sem atrito</option><option value="fixed">Travado em cada apoio</option><option value="unknown">Atrito ou vínculo a confirmar</option></select></label>
+<p class="hint">Confirme se o cabo corre na guia. A passagem do carro é outra característica.</p>
+</div>
+<hr>
+<small>02 &nbsp; Ocupação</small>
+<div class="split"><label>Usuários na linha<input id="users" inputmode="numeric" value="1"></label>
+<label id="massField">Massa (kg)<input id="mass" inputmode="decimal" value="100"></label></div>
+<p class="hint" id="massNote">Por pessoa, com EPI e ferramentas. Mesma massa e equipamento para todos.</p>
+<label id="capsField" hidden>Limites por vão, se houver<input id="caps" placeholder="Ex. 1; 2; 1"></label>
+<hr>
+<small>03 &nbsp; Equipamentos</small>
+<label>Finalidade<select id="use"><option value="fall">Retenção de queda</option><option value="restraint">Restrição de movimentação</option></select></label>
+<div id="gear">
+<label>Elemento de ligação<select id="ppe"><option value="l">Talabarte com absorvedor</option><option value="r">Trava-quedas retrátil</option></select></label>
+<div id="lanyard">
+<label>Modelo<select id="projectPpe">
+<option value="ultra-usl005600108">Ultra Safe · MGO56</option>
+<option value="ultra-usl0056ex150">Ultra Safe · Expand Duplo Y</option>
+<option value="custom">Outra ficha documentada</option>
+<option value="e4">E4 · exemplo IRSST</option>
+</select></label>
+<div id="customGear" hidden>
+<label>Comprimento fechado com conectores (m)<input id="ppeLength" inputmode="decimal"></label>
+<label>ZLQ pessoal desde a conexão (m)<input id="ppeClear" inputmode="decimal"></label>
+<div class="split"><label>Mínimo (kg)<input id="ppeMin" inputmode="decimal"></label><label>Máximo (kg)<input id="ppeMax" inputmode="decimal"></label></div>
+<label>Fator máximo permitido<input id="ppeFactor" inputmode="decimal"></label>
+<label>Modelo, manual e revisão<input id="ppeSource" maxlength="160"></label>
+</div>
+<p class="hint" id="gearNote"></p>
+</div>
+<label>Absorvedor no cabo<select id="multiAbs"><option value="none">Sem absorvedor de linha</option><option value="dp-abs55c">Delta Plus · ABS55C</option><option value="with">Outro conjunto com absorvedor</option></select></label>
+<label id="absPosition" hidden>Posição do absorvedor<select id="absSide"><option value="left">Início · B01</option><option value="right">Fim · última base</option><option value="both">Duas extremidades</option></select></label>
+<p class="hint" id="lineDocHint" hidden></p>
+</div>
+<div id="obstacleFields">
+<hr>
+<small>04 &nbsp; Espaço livre</small>
+<label>Dos pés ao primeiro obstáculo (m)<input id="clear" placeholder="Opcional · a medir"></label>
+<p class="hint">Informe uma medida para toda a linha ou uma por vão, separadas por ponto e vírgula. Use “?” onde faltar a medida.</p>
+<label id="clearMethod">Dados para a ZLQ<select id="zlqMode">
+<option value="estimate">Estimar com a flecha calculada</option><option value="move">Descida máxima documentada</option><option value="total">ZLQ total documentada</option>
+</select></label>
+<div id="docFields" hidden>
+<label><span id="docLabel"></span><input inputmode="decimal" id="docValue"></label>
+<p class="hint" id="docHint"></p>
+<label>Relatório, revisão e cenário<input id="docSource" maxlength="160"></label>
+<p class="hint">A medida deve cobrir todos os vãos, posições, massas e quedas previstos, inclusive em sequência. Alterar a montagem limpa esses dados.</p>
+</div>
+</div>
+<details id="projectOptions"><summary>Engate, base e cabo</summary>
+<label id="dorsalField">Engate do cinturão sobre o piso (m)<input id="dorsal" inputmode="decimal" value="1,50"></label>
+<label>Da base ao olhal (m)<input id="arm" inputmode="decimal" placeholder="Automático · base no piso"></label>
+<p class="hint">Braço vertical para os momentos. Preencha se a base estiver em outra cota. O olhal deve estar centrado, no nível ou acima da base.</p>
+<div id="cableProps">
+<label>Dados mecânicos<select id="props"><option value="demo">Cabo B · referência IRSST</option><option value="given">Dados documentados</option></select></label>
+<p class="hint" id="demoNote">Exemplo de 12,7 mm, EA de 4.158,864 kN, peso adotado de 6,5 N/m e flecha inicial de 2% no maior vão. Confira a montagem real.</p>
+<div id="customProps" hidden>
+<label id="pointField">Força vertical por pessoa (kN)<input id="pointLoad" inputmode="decimal" placeholder="Referência · 6 kN"></label>
+<label>Tração inicial no apoio (kN)<input id="preload" inputmode="decimal" placeholder="Módulo, sem majoração"></label>
+<label>Rigidez axial EA (kN)<input id="stiffness" inputmode="decimal"></label>
+<label>Peso horizontal (N/m)<input id="weight" inputmode="decimal"></label>
+<label>Fonte e revisão dos dados<input id="multiSource" maxlength="140" placeholder="Cabo, EPI e condição de queda"></label>
+<p class="hint">Alterar a geometria ou o EPI limpa a força específica. Essa força exige comprovação para a massa, o EPI e a queda previstos. Use o pico aplicável. Não use a força média de abertura.</p></div>
+</div></details>
+<details id="locations"><summary>Posições de queda</summary>
+<label>Busca por vão<select id="mesh"><option value="auto">Automática</option><option value="5">5 posições por vão</option><option value="3">3 posições por vão</option><option value="1">Somente centro</option><option value="manual">Caso dirigido</option></select></label>
+<label id="edgeLabel">Ponto próximo a cada apoio (% do vão)<input id="edge" inputmode="decimal" value="5"><span class="hint">De 0,1% a 24,9%. Com 10%, os pontos ficam a 10% e 90% de cada vão. Só as malhas de 3 e 5 posições usam este dado.</span></label>
+<label id="placesLabel">Ocupação dos pontos<select id="places"><option value="repeat">Permitir cargas coincidentes</option><option value="distinct">Uma pessoa por posição</option></select></label>
+<div id="manualWrap" hidden><label>Vão e posição (%) por pessoa<input id="manual" value="1@90; 2@10"></label><p class="hint">Exemplo com uma pessoa em V01 a 90% e outra em V02 a 10%. Separe as pessoas por ponto e vírgula. As posições partem do apoio esquerdo.</p></div>
+<p class="hint">A busca automática escolhe 5, 3 ou 1 posição por vão para até 25.000 combinações. Postos distintos só se aplicam a locais de trabalho que excluam a coincidência.</p>
+</details>
+<details id="saved"><summary>Reutilizar configuração</summary>
+<p class="hint">Salve as entradas do projeto em JSON. Ao abrir, confira novamente os dados da obra e as fontes. O app recalcula os resultados.</p>
+<div class="tools"><button type="button" id="saveProject">Salvar JSON</button><button type="button" id="loadProject">Abrir JSON</button></div>
+<p class="hint" role="status" id="importNote"></p>
+</details>
+<button type="button" class="reset" id="resetMulti">Restaurar exemplo de 10 m</button>
+</form>
+<input type="file" accept=".json,application/json" id="projectFile" hidden>

@@ -278,3 +278,62 @@ for(const invalido of [{guide:'unknown'},{T0:.02},{w:-1},{P:0},{EA:NaN},{n:1.2},
   assert.throws(()=>Multi.setup({...padrao,guide:'free',...invalido}))
 }
 console.log('Malha de posições, cargas simultâneas, casos dirigidos, envoltórias por apoio e bloqueios verificados.')
+
+// Enumeração independente. Distribuir usuários identificados pelos postos e só
+// depois eliminar permutações e aplicar as restrições de ocupação.
+function enumerar(n,locais,limites,distintos){
+  const esperados=new Set()
+  for(let k=0;k<=n;k++){
+    for(let chave=0;chave<locais.length**k;chave++){
+      const indices=Array.from({length:k},(_,j)=>Math.floor(chave/locais.length**j)%locais.length)
+      if(distintos&&new Set(indices).size!==k)continue
+      const pts=indices.sort((a,b)=>a-b).map(j=>locais[j])
+      if(limites.every((cap,i)=>pts.filter(p=>p.i===i).length<=cap))esperados.add(Multi.name(pts))
+    }
+  }
+  return esperados
+}
+for(const distintos of [false,true]){
+  const caps=[1,2,1]
+  const plano=Multi.plan(tres,'3',null,distintos,5,caps)
+  const esperado=enumerar(tres.n,plano.sites,caps,distintos)
+  assert.equal(plano.count,esperado.size)
+  caps[0]=3
+  assert.deepEqual(plano.caps,[1,2,1])
+  const vistos=new Set()
+  const iter=Multi.scan(tres,plano,(pts,r,id)=>{
+    assert.equal(id,vistos.size)
+    assert.equal(pts.length===0,id===0)
+    assert.equal(r.spans.length,tres.L.length)
+    assert.equal(r.bases.length,tres.L.length+1)
+    perto(r.T,Multi.solve(tres,pts).T,'Resultado entregue ao observador')
+    vistos.add(Multi.name(pts))
+  })
+  let passo=iter.next()
+  while(!passo.done)passo=iter.next()
+  assert.deepEqual(vistos,esperado)
+  assert.equal(passo.value.cases.length,esperado.size)
+  assert.deepEqual(plano.caps,[1,2,1])
+}
+assert.equal(estudo.plan.caps,null)
+const pontosManuais=[{i:0,pct:20},{i:0,pct:80},{i:1,pct:50}]
+assert.throws(()=>Multi.plan(tres,'manual',pontosManuais,false,5,[1,2,1]),/V01/)
+const manualLimitado=Multi.plan(tres,'manual',pontosManuais,false,5,[2,1,1])
+assert.equal(manualLimitado.count,2)
+assert.deepEqual(manualLimitado.caps,[2,1,1])
+assert.deepEqual([...Multi.scan(tres,manualLimitado)],[1,2])
+for(const caps of [[],[1,1],[1,1,1,1],[1,0,3],[1,2.5,1],[4,2,1],[1,'2',1],[1,,2],false]){
+  assert.throws(()=>Multi.plan(tres,'auto',null,false,5,caps),/lotação/)
+}
+const seis=Multi.setup({...padrao,L:Array(6).fill(8),n:4,guide:'free'})
+assert.equal(Multi.plan(seis,'auto').grid.length,3)
+const restrito=Multi.plan(seis,'auto',null,false,5,[1,1,1,1,1,1])
+assert.equal(restrito.grid.length,5)
+assert.equal(restrito.count,1+6*5+15*25+20*125+15*625)
+// Três postos por vão seriam seis ao todo, mas só quatro estão disponíveis
+// quando um vão admite uma única pessoa. Não reduzir a lotação silenciosamente.
+const cinco=Multi.setup({...padrao,L:[6,8],n:5,guide:'fixed'})
+assert.throws(()=>Multi.plan(cinco,'3',null,true,5,[1,4]),/postos distintos/)
+assert.throws(()=>Multi.plan(cinco,'auto',null,false,5,[1,3]),/soma/)
+assert.equal(Multi.plan(cinco,'auto',null,true,5,[1,4]).grid.length,5)
+console.log('Lotações por vão, contagem independente, posições dirigidas e observação de cada equilíbrio verificadas.')

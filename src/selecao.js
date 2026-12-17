@@ -14,12 +14,34 @@ const explicacoes={
 const formatos={minima:'Ruptura mínima',admissivel:'Carga admissível',dupla:'Ruptura mínima',eficiencia:'Ruptura mínima do cabo',prova:'Carga de prova',incerta:'Valor de catálogo'}
 const fmtSel=x=>fmt(x,3)
 const textoFS=x=>x==null?'A confirmar':fmt(x,3).replace(/0+$/,'').replace(/,$/,'')
+function acaoDaLinha(){
+  const p=window.terminaisProjeto
+  check(p,'Sem esforços nos terminais. Confira o cálculo na aba Projeto ou informe uma memória externa.')
+  const {left,right,key,reference}=p
+  const valido=t=>Number.isFinite(t?.force)&&t.force>0&&Number.isSafeInteger(t.id)&&t.id>=0
+  check(valido(left)&&valido(right)&&typeof key==='string'&&key&&typeof reference==='string'&&reference.trim(),
+        'Os esforços e a origem dos dois terminais precisam estar disponíveis na aba Projeto.')
+  const opcao=el('selEnd').value
+  const maior=opcao==='max'
+  const inicio=maior?left.force>=right.force:opcao==='left'
+  const acao=(inicio?left:right).force
+  const ponto=maior&&left.force===right.force?'Ambas as extremidades':inicio?'B01':'Última base'
+  const dado=t=>fmtSel(t.force)+' kN ('+caseNo(t.id)+')'
+  // A comparação de um modelo comum às duas pontas exige compatibilidade em ambas.
+  // Usar os máximos locais sem arredondamento, inclusive se forem de casos diferentes.
+  const resumo='Projeto · '+reference+' · '+(maior?'Maior tração · ':'')+ponto+
+    ' · B01 '+dado(left)+' · Última base '+dado(right)+' · Sem majoração'
+  const chave=JSON.stringify(['linha',key,opcao,left.id,left.force,right.id,right.force])
+  return {acao,resumo,chave}
+}
 function entenderCaso(){
-  const direto=el('selSource').value==='estudo'
+  const origem=el('selSource').value,externo=origem==='projeto'
   const fs=field('selFS')
-  const kit=direto?'':el('selKit').value
+  const kit=externo?el('selKit').value:''
   let acao,resumo,chave
-  if(direto){
+  if(origem==='linha'){
+    ({acao,resumo,chave}=acaoDaLinha())
+  }else if(origem==='estudo'){
     check(studyData,'Estudo IRSST sem esforço disponível. Confira o EPI, o absorvedor da linha e as entradas, ou use uma memória externa independente.')
     acao=studyData.r.T
     resumo='IRSST E4 · '+fmt(studyData.L,0)+' m · um usuário · força central de 4 kN · B01 e B02 · apoio rígido · sem absorvedor na linha'
@@ -33,7 +55,7 @@ function entenderCaso(){
     resumo='Projeto externo · '+resumo+(kit?' · Travsmart '+kit+' · cunha 193837':'')
   }
   const meta=metaDeRuptura(acao,fs)
-  return {acao,fs,meta,resumo,chave,semMajoracao:true,externo:!direto,kit,confirmaKit:!!kit&&el('confirmKit').checked}
+  return {acao,fs,meta,resumo,chave,semMajoracao:true,externo,kit,confirmaKit:!!kit&&el('confirmKit').checked}
 }
 function verCaso(){
   try{return entenderCaso()}catch{return null}
@@ -94,10 +116,13 @@ function renderFichas(caso) {
   }
 }
 function renderSelection(){
-  const ext=el('selSource').value==='projeto'
+  const origem=el('selSource').value,ext=origem==='projeto',linha=origem==='linha'
+  el('terminalChoice').hidden=!linha
   el('externalAction').hidden=!ext
   el('confirmKitWrap').hidden=!ext||!el('selKit').value
-  el('selHelp').textContent=ext?'Use a tração do caso crítico na terminação exata, incluindo efeitos dinâmicos. Esta análise é independente do estudo IRSST.':'Usa a tração do modelo rígido no centro do vão, mesmo ao comparar apoios elásticos. O resultado é didático.'
+  el('fromStudy').textContent=linha?'Voltar ao projeto':'Voltar ao estudo IRSST'
+  el('selHelp').textContent=linha?'Cada ponta usa sua maior tração local entre os casos calculados. Compare as duas juntas apenas se a mesma montagem for compatível com ambas.':
+    ext?'Use a tração do caso crítico na terminação exata, incluindo efeitos dinâmicos. Esta análise é independente do estudo IRSST.':'Usa a tração do modelo rígido no centro do vão, mesmo ao comparar apoios elásticos. O resultado é didático.'
   let c=null
   el('selError').hidden=true
   try{ c=entenderCaso() }catch(err){
@@ -179,10 +204,22 @@ function exportSelection(){
 el('selCSV').onclick=exportSelection
 el('addOffer').onclick=()=>abrirFicha()
 el('offerCancel').onclick=fecharFicha
-el('fromStudy').onclick=()=>{view('irsst');el('irsst').focus()}
-el('toSelection').onclick=()=>{el('selSource').value='estudo';el('refGroup').value='';el('confirmKit').checked=false;el('offerMatch').checked=false;view('compare');el('compare').focus()}
+el('fromStudy').onclick=()=>{
+  const destino=el('selSource').value==='linha'?'project':'irsst'
+  view(destino);el(destino).focus()
+}
+function abrirSelecao(origem){
+  el('selSource').value=origem
+  el('selEnd').value='max'
+  el('refGroup').value=''
+  el('confirmKit').checked=el('offerMatch').checked=false
+  view('compare');el('compare').focus()
+}
+el('toSelection').onclick=()=>abrirSelecao('estudo')
+el('projectSelection').onclick=()=>abrirSelecao('linha')
 el('selSiva').onclick=()=>{el('findItem').value='';el('maker').value='SIVA';el('family').value='';view('catalog');el('catalog').focus()}
-for(const id of ['selSource','selForce','selRef','selFactored','selFS','selKit','confirmKit'])el(id).oninput=()=>{
+for(const id of ['selSource','selEnd','selForce','selRef','selFactored','selFS','selKit','confirmKit'])el(id).oninput=()=>{
+  if(id==='selSource')el('selEnd').value='max'
   if(id!=='selFS')el('offerMatch').checked=false
   if(!['confirmKit','selFS'].includes(id))el('confirmKit').checked=false
   if(id==='selKit'||id==='selSource')el('refGroup').value=el('selSource').value==='projeto'&&el('selKit').value?'cunha':''

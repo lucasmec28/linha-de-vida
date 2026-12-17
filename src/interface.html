@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Linha de vida · V6 · Retenção e ZLQ</title>
+<title>Linha de vida · V7 · Projeto e ZLQ</title>
 <style>
 {{CSS}}</style>
-<header><div class="wrap flex"><div><small>Estudo de engenharia &nbsp; / &nbsp; 06</small><h1>Linha de vida horizontal</h1><p>Catálogos de fabricantes · Plano de bases e quadro de cargas</p></div><button id="print">Imprimir / salvar PDF</button></div></header>
+<header><div class="wrap flex"><div><small>Estudo de engenharia &nbsp; / &nbsp; 07</small><h1>Linha de vida horizontal</h1><p>Queda e ZLQ por vão · Esforços no cabo · Plano de bases</p></div><button id="print">Imprimir / salvar PDF</button></div></header>
 <main>
-<nav class="mode" aria-label="Modos do estudo"><button id="fall">Retenção e ZLQ</button><button id="irsst">Estudo IRSST</button><button id="compare">Seleção por catálogo</button><button id="project">Vãos e esforços</button><button id="example">Exemplo SESI</button><button id="catalog">Catálogos BR</button><p>Protótipo para estudo · Sem validade para execução</p></nav>
+<nav class="mode" aria-label="Modos do estudo"><button id="project">Projeto</button><button id="compare">Seleção por catálogo</button><button id="fall">Energia avançada</button><button id="catalog">Catálogos BR</button><button id="irsst">Estudo IRSST</button><button id="example">Exemplo SESI</button><p>Estudo preliminar · Sem liberação para execução</p></nav>
 {{RETENCAO}}
 {{SELECAO}}
 <div id="study" class="grid">
@@ -86,53 +86,21 @@
 <div id="records"></div>
 </section>
 <div id="geometry" class="grid" hidden><aside>
-<section class="card" id="form">
-<small>01 &nbsp; Geometria</small><h2>Configurar a linha</h2>
-<label>Distribuição<select id="distribution"><option value="different">Vãos diferentes</option><option value="same">Vãos iguais</option></select></label>
-<div id="sameFields" class="split" hidden><label>Quantidade<input id="count" inputmode="numeric" value="3"></label><label>Vão (m)<input id="length" inputmode="decimal" value="8"></label></div>
-<div id="differentFields"><label>Vãos em metros<input id="spans" value="8; 12; 6" aria-describedby="how"></label><p class="hint" id="how">Use ponto e vírgula entre os vãos. Exemplo de 2 vãos com decimais <b>8,5; 6,25</b>.</p></div>
-<label>Usuários simultâneos<input id="users" inputmode="numeric" value="2"></label>
-<label>Altura dos olhais sobre o piso (m)<input id="height" inputmode="decimal" value="1,20"></label>
-<p class="hint">São analisadas quedas de uma pessoa até o total informado na busca automática. Piso na cota zero e bases no piso. Um olhal por base, sem excentricidade.</p>
-<hr><small>02 &nbsp; Espaço livre</small>
-<label>Elemento de ligação<select id="ppe"><option value="l">Talabarte com absorvedor</option><option value="r">Trava-quedas retrátil</option></select></label>
-<label>Dos pés ao primeiro obstáculo (m)<input id="clear" inputmode="decimal" value="" placeholder="A medir"></label>
-<div class="note positive" id="reference"></div>
-<p class="hint">A ZLQ exige a resposta do EPI e dos apoios. A altura do olhal e a cota do cabo são diferentes.</p>
-<hr><small>03 &nbsp; Modelo de cálculo</small>
-<label>Cabo nos apoios intermediários<select id="guide">
-<option value="free">Passante livre, sem atrito</option><option value="fixed">Travado em cada apoio</option><option value="unknown">Atrito ou vínculo a confirmar</option></select></label>
-<p class="hint">Apoios rígidos e nivelados. Confirme se o cabo pode correr na guia, mesmo quando o carro de conexão passa por ela.</p>
-<label>Absorvedor no cabo do cálculo<select id="multiAbs"><option value="none">Sem absorvedor de linha</option><option value="with">Com absorvedor de linha</option></select></label>
-<label>Dados mecânicos<select id="props"><option value="demo">Exemplo com talabarte E4</option><option value="given">Informar dados documentados</option></select></label>
-<p class="hint" id="demoNote">Exemplo didático com 4 kN por pessoa, EA de 4.158,864 kN e peso de 6,5 N/m. Flecha inicial de 2% no maior vão. Os 4 kN pertencem ao exemplo canadense.</p>
-<div id="customProps" hidden>
-<label>Força vertical por pessoa (kN)<input id="pointLoad" inputmode="decimal" placeholder="Pico equivalente"></label>
-<label>Tração inicial no apoio (kN)<input id="preload" inputmode="decimal" placeholder="Módulo, sem majoração"></label>
-<label>Rigidez axial EA (kN)<input id="stiffness" inputmode="decimal"></label>
-<label>Peso horizontal (N/m)<input id="weight" inputmode="decimal"></label>
-<label>Fonte e revisão dos dados<input id="multiSource" maxlength="140" placeholder="Cabo, EPI e condição de queda"></label>
-<p class="hint">Use a força transmitida ao cabo no cenário de queda previsto. O limite de impacto na pessoa e a ruptura do cabo são grandezas distintas. Os usuários têm a mesma força imposta.</p></div>
-<details id="locations"><summary>Posições de queda</summary>
-<label>Busca por vão<select id="mesh"><option value="auto">Automática</option><option value="5">5 posições por vão</option><option value="3">3 posições por vão</option><option value="1">Somente centro</option><option value="manual">Caso dirigido</option></select></label>
-<label id="edgeLabel">Ponto próximo a cada apoio (% do vão)<input id="edge" inputmode="decimal" value="10"><span class="hint">De 0,1% a 24,9%. Com 10%, os pontos ficam a 10% e 90% de cada vão. Só as malhas de 3 e 5 posições usam este dado.</span></label>
-<label id="placesLabel">Ocupação dos pontos<select id="places"><option value="repeat">Permitir cargas coincidentes</option><option value="distinct">Uma pessoa por posição</option></select></label>
-<div id="manualWrap" hidden><label>Vão e posição (%) por pessoa<input id="manual" value="1@90; 2@10"></label><p class="hint">Exemplo com uma pessoa em V01 a 90% e outra em V02 a 10%. Separe as pessoas por ponto e vírgula. As posições partem do apoio esquerdo.</p></div>
-<p class="hint">A busca automática escolhe 5, 3 ou 1 posição por vão para até 25.000 combinações. Postos distintos só se aplicam a locais de trabalho que excluam a coincidência.</p>
-</details>
-<button type="button" class="reset" id="resetMulti">Restaurar exemplo de três vãos</button>
-</section>
+{{CONFIGURACAO}}
 <section class="card" id="historical" hidden><small>Memória de conferência</small><h2>Um vão de 6 m</h2><p class="sideNote">Reprodução fixa das páginas 56 e 60–61 do guia do SESI de 2017.</p><ul><li>Cabo 6 × 19 AF de 9,52 mm, flecha inicial de 3%.</li><li>Força vertical imposta no centro de 600 kgf (5,884 kN).</li><li>Tração de 22,347 kN e flecha total de 0,398 m.</li></ul><hr><h3>Transporte à base</h3><p class="sideNote">Acrescentei dois postes rígidos hipotéticos de 1,20 m, sem excentricidade. Os momentos vêm do produto vetorial entre o braço e a força.</p><p class="note">Caso didático sem coeficientes, peso próprio dos postes ou verificação estrutural. Não usar estes esforços em obra.</p></section>
 </aside>
 <div>
 <div id="warning" class="note" role="alert"></div>
 <div id="result">
+{{FOLGA}}
 <section id="multiSummary" class="card" hidden>
-<div class="flex"><div><small>Cabo de aço · Estática equivalente</small><h2>Esforços nos vãos</h2></div><span id="caseCount" class="status"></span></div>
+<div class="flex"><div><small>02 &nbsp; Cabo de aço · Estática equivalente</small><h2>Esforços nos vãos</h2></div><span id="caseCount" class="status"></span></div>
 <p id="multiNotice" class="note" role="status"></p>
 <div id="calculated" hidden>
 <div id="peakTiles" class="tiles"></div>
 <p id="modelText" class="hint"></p>
+<div id="terminalInfo" class="hint"></div>
+<button id="projectSelection" type="button" class="reset">Comparar terminações de catálogo →</button>
 <div id="familyTable" class="scroll"></div>
 <button id="caseListCsv" type="button">Baixar resumo de todos os casos</button>
 <p class="hint">Clique em um máximo para abrir o caso completo. Cada coluna tem seu próprio máximo entre as posições examinadas. A flecha total é medida desde a reta dos olhais.</p>
@@ -144,7 +112,7 @@
 <div id="caseBrowser" class="flex"><label>Filtrar casos<select id="kind"><option value="">Todos</option><option value="M0">Montagem</option><option value="Q">Individual</option><option value="S1">Mesmo vão</option><option value="S2">Vãos diferentes</option></select></label><label>Ir para o número<input id="caseId" type="number" min="0" step="1"></label></div>
 <div id="caseSelector"><label for="scenario">Caso de carga</label><select id="scenario"></select></div>
 <p class="note positive" id="currentInfo"></p>
-<button class="reset" type="button" id="fromMulti">Estudar retenção e ZLQ deste caso</button><p class="hint" id="fromMultiHint"></p>
+<button class="reset" type="button" id="fromMulti">Abrir caso em Energia avançada</button><p class="hint" id="fromMultiHint"></p>
 </section>
 <section class="card">
 <div class="flex"><div><small id="modeLabel"></small><h2>Plano de bases</h2></div><div class="tools"><button id="svg">Salvar desenho SVG</button><button id="csv">Baixar tabela CSV</button></div></div>
@@ -165,10 +133,10 @@
 <div class="flex"><h2>Envoltórias por base e vão</h2><button type="button" id="savePeaks">Baixar casos críticos CSV</button></div>
 <p class="hint">Máximos e mínimos independentes, incluindo a montagem. Clique em um valor para recuperar todas as ações simultâneas desse caso. Use o conjunto completo no modelo estrutural.</p>
 <div id="basePeaks" class="scroll"></div><div id="spanPeaks" class="scroll"></div>
-<p class="hint">R é a resultante da força na base. My = h × Fx. Como h é constante e positivo ou nulo, os extremos de Fx também determinam os extremos de My.</p>
+<p class="hint">R é a resultante da força na base. My = h × Fx. O braço h é medido da base ao olhal. Como h é constante e positivo ou nulo, os extremos de Fx também determinam os extremos de My.</p>
 <details><summary>Hipóteses e verificações pendentes</summary>
 <p class="hint">Cada carga ocupa uma posição horizontal na geometria carregada. O programa equilibra forças verticais, distribui a tração entre vãos e conserva o comprimento natural do cabo com elasticidade linear. Nas guias livres, iguala os módulos da tração em cada par de saídas. Nos apoios travados, conserva o comprimento natural de cada vão.</p>
-<p class="hint">A análise supõe picos coincidentes, cabo intacto, apoios rígidos e temperatura constante. Nesta aba, as forças são impostas. Use Retenção e ZLQ para o estudo por energia em posições específicas. Quedas em sequência, pendulação, deformação dos suportes, atrito, abertura do absorvedor da linha, colisões e ZLQ exigem verificações próprias. Ver NR-35, Anexo II, 5.1.1, e ABNT NBR 16325-2, itens 4.3.14 e 5.3.</p>
+<p class="hint">Piso e olhais devem estar nivelados. A análise supõe picos coincidentes, cabo intacto, apoios rígidos e temperatura constante. Nesta aba, as forças são impostas. Use Energia avançada para o estudo por energia em posições específicas. Quedas em sequência, pendulação, deformação dos suportes, atrito, abertura do absorvedor da linha, colisões e ZLQ exigem verificações próprias. Ver NR-35, Anexo II, 5.1.1, e ABNT NBR 16325-2, itens 4.3.14 e 5.3.</p>
 </details></section>
 <section class="card" id="brandCheck" hidden>
 <small>Pré-seleção por catálogo · Sistemas horizontais</small>
@@ -186,7 +154,7 @@
 <p class="hint">O número de intermediários pode exigir dois absorvedores mesmo abaixo de 50 m. Confirmar configuração, conectores, usuários, pré-tensão, esforços e ZLQ com a Bonier. A ação limitada a 15 kN e a exigência de 30 kN em regime elástico na estrutura terminal têm funções distintas. Não são a ruptura do olhal.</p>
 <p class="hint" id="brandEvidence"></p>
 </section></div></div></div>
-<p class="foot" id="source">Referências &nbsp; <a href="https://www.irsst.qc.ca/media/documents/PubIRSST/R-971.pdf">IRSST R-971, §§2.2 e 2.5, tabela 24</a> &nbsp; · &nbsp; <a href="https://cbic.org.br/wp-content/uploads/2017/12/guia_pratico_para_calculo_de_linha_de_vida_e_restricao_para_industria_da_construcao.pdf">SESI, 2017, pp. 52–63</a> &nbsp; · &nbsp; <a href="https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-35-atualizada-2025-1.pdf">NR-35, glossário e Anexo II</a>. Cálculos locais de estudo conforme as hipóteses indicadas. Ver também ABNT NBR 16325-2:2024, versão corrigida, itens 3.16, 4.3, 4.4 e seção 7, e ABNT NBR 16489:2017, itens 3.9, 9.5 a 9.7, 12, 16.4.4 e F.4. O modelo de múltiplos vãos é uma extensão própria de estática equivalente. Consulte o comparativo do IRSST R-971, tabela 26, e a memória no repositório.</p>
+<p class="foot" id="source">Referências &nbsp; <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/manuais-e-publicacoes/2020/manual_consolidado_da_nr_35.pdf#page=77">Manual Consolidado da NR-35, pp. 75–76</a> &nbsp; · &nbsp; <a href="https://www.irsst.qc.ca/media/documents/PubIRSST/R-971.pdf">IRSST R-971, §§2.2 e 2.5, tabela 24</a> &nbsp; · &nbsp; <a href="https://cbic.org.br/wp-content/uploads/2017/12/guia_pratico_para_calculo_de_linha_de_vida_e_restricao_para_industria_da_construcao.pdf">SESI, 2017, pp. 52–63</a> &nbsp; · &nbsp; <a href="https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-35-atualizada-2025-1.pdf">NR-35, glossário e Anexo II</a>. Cálculos locais de estudo conforme as hipóteses indicadas. Ver também ABNT NBR 16325-2:2024, versão corrigida, itens 3.16, 4.3, 4.4 e seção 7, e ABNT NBR 16489:2017, itens 3.9, 9.5 a 9.7, 12, 16.4.4 e F.4. O modelo de múltiplos vãos é uma extensão própria de estática equivalente. Consulte o comparativo do IRSST R-971, tabela 26, e a memória no repositório.</p>
 </main>
 <script>
 {{JS}}</script>

@@ -244,14 +244,18 @@ el('fallCsv').onclick=()=>{
  storeDownload('\ufeff'+fallExport.map(row=>row.map(cell).join(';')).join('\r\n'),'text/csv;charset=utf-8','retencao-zlq-estudo.csv')
 }
 el('fromMulti').onclick=()=>{
- if(!data?.pick?.rec.pts.length||!data.study||el('ppe').value!=='l')return
+ if(!data?.pick?.rec.pts.length||!data.study||!data.equipment||data.h!==data.height)return
  const {c}=data.study,{pts}=data.pick.rec
+ const {key,ppe,mass,dorsal,spaces}=data.equipment
  const digits=x=>String(x).replace('.',',')
- const demo=el('props').value==='demo'
- const values={fallSpans:c.L.map(digits).join('; '),fallMode:'auto',fallHeight:digits(c.h),fallUsers:String(pts.length),
-  fallSpace:data.q===null?'':digits(data.q),fallGuide:c.guide,fallPoints:pts.map(p=>(p.i+1)+'@'+digits(p.pct)).join('; '),
-  fallWeight:decimal(c.w*1000),fallEA:decimal(c.EA),fallPre:demo?'':decimal(c.T0),fallAbs:'none',
-  fallPpe:demo?'e4':'custom',fallPpeSource:'',fallCurve:'',fallLength:''}
+ const distances=pts.map(pt=>spaces[pt.i])
+ const space=distances.includes(null)?'':digits(Math.min(...distances))
+ el('fallInput').reset()
+ const values={fallSpans:c.L.map(digits).join('; '),fallMode:'auto',fallHeight:digits(data.height),fallUsers:String(pts.length),
+  fallMass:digits(mass),fallDorsal:digits(dorsal),fallSpace:space,fallGuide:c.guide,
+  fallPoints:pts.map(p=>(p.i+1)+'@'+digits(p.pct)).join('; '),
+  fallWeight:decimal(c.w*1000),fallEA:decimal(c.EA),fallPre:el('props').value==='demo'?'':decimal(c.T0),fallAbs:'none',
+  fallPpe:key,fallPpeSource:'',fallCurve:'',fallLength:digits(ppe.length)}
  for(const [key,x] of Object.entries(values))el(key).value=x
  clearFallDocument()
  el('fallCable').open=true

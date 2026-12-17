@@ -152,5 +152,5 @@ window.addEventListener('afterprint',()=>{printFlags.forEach(([d,opened])=>d.ope
 el('print').onclick=()=>window.print()
 // O exemplo IRSST também alimenta a seleção de catálogo antes da primeira visita à aba.
 updateStudy()
-view('fall')
+view('project')
 

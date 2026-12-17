@@ -14,6 +14,10 @@ function casoSESI(){
  if(Math.abs(Math.hypot(H,V)-T)>1e-7||Math.round(T/kgf)!==2279)throw Error('Falha na reprodução do exemplo.')
  return {L:[L],h:1.2,n:1,H,V}
 }
+function signedHeight(){
+ const s=el('height').value.trim()
+ return /^[-+]?\d+(?:[.,]\d{1,3})?$/.test(s)?Number(s.replace(',','.')):NaN
+}
 function read(){
  if(fixed)return casoSESI()
  let L
@@ -21,13 +25,14 @@ function read(){
   const c=field('count');check(Number.isInteger(c)&&c>0&&c<=24,'Informe de 1 a 24 vãos para visualizar o desenho.');L=Array(c).fill(field('length'))
  }else L=el('spans').value.split(';').map(s=>/^\d+(?:[.,]\d{1,3})?$/.test(s.trim())?Number(s.trim().replace(',','.')):NaN)
  check(L.length<=24&&L.every(i=>i>0&&i<1000),'Informe até 24 vãos positivos menores que 1.000 m, separados por ponto e vírgula. Use até três casas decimais.')
- const h=field('height'),n=field('users'),q=el('clear').value.trim()===''?null:field('clear')
+ const height=signedHeight(),n=field('users')
+ const h=el('arm').value.trim()?field('arm'):height
  check(Number.isSafeInteger(n)&&n>0&&n<1000,'Informe um número inteiro positivo de usuários com até três algarismos.')
- check(h>=0&&h<1000,'Verifique a cota dos olhais. Use de 0 a 999,999 m.')
- check(q===null||q>=0&&q<1000,'Use uma distância positiva ou zero para o obstáculo, com até três casas decimais.')
- return {L,h,n,q}
+ check(Math.abs(height)<1000,'Confira a altura do piso ao olhal. Use até três casas decimais em metros.')
+ check(h>=0&&h<1000,'Confira o braço vertical em Engate, base e cabo. Para olhal abaixo do piso, informe a distância da base ao olhal, positiva ou zero.')
+ return {L,h,n,height}
 }
-function makeDrawing({L,h,stations:X,total}){
+function makeDrawing({L,h,height,stations:X,total,lineSide}){
  const pick=fixed?null:data?.pick
  const px=[65];for(let v of L)px.push(px.at(-1)+Math.max(130,690*v/total))
  const end=px.at(-1),W=end+65,ink='#18384a',teal='#00756e',warm='#9c4814'
@@ -37,9 +42,9 @@ function makeDrawing({L,h,stations:X,total}){
  text(21,24,'PLANTA  /  X, Y',teal,'start','bold',13);text(W-21,24,'+X →     +Y ↑    ·    metros',ink,'end','normal',13)
  line(65,68,end,68,'#8399a2');line(65,109,end,109,teal,3)
  text(21,181,'ELEVAÇÃO  /  X, Z',teal,'start','bold',13)
- text(W-21,181,'+X →     +Z ↑    ·    h = '+fmt(h,3)+' m',ink,'end','normal',13)
- const y=pick?213:h?218:274
- if(h||!pick)line(65,274,end,274,'#97a9ad',1.5)
+ text(W-21,181,'+X →   +Z ↑   ·   '+(fixed?'':'Piso ao olhal '+fmt(height,3)+' m   ·   ')+'Base ao olhal '+fmt(h,3)+' m',ink,'end','normal',13)
+ const y=(h||pick)?213:274
+ if(h)line(65,274,end,274,'#97a9ad',1.5)
  line(65,y,end,y,teal,2,'6 4')
  px.forEach((x,i)=>{
   line(x,60,x,98,'#93a6ad');line(x-4,72,x+4,64);text(x,49,tag(i),ink,'middle','bold')
@@ -66,6 +71,8 @@ function makeDrawing({L,h,stations:X,total}){
   a+='<rect x="'+(x-8)+'" y="101" width="16" height="16" rx="'+(mid?8:1)+'" stroke="'+ink+'" stroke-width="2" fill="'+(mid?'#fff':ink)+'"/>'
   text(x,137,'X '+fmt(X[i],3),ink,'middle','normal',13)
   if(h){line(x,274,x,y,ink,4);line(x-13,274,x+13,274,ink,6)}
+  const abs=lineSide&&(!i&&lineSide!=='right'||i===L.length&&lineSide!=='left')
+  if(abs)text(x,90,'ABS',warm,'middle','bold',12)
   text(x,299,tag(i))
   a+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+teal+'"/>'
  })
@@ -76,20 +83,21 @@ function makeDrawing({L,h,stations:X,total}){
 }
 function render(){
  resetMultiView()
+ if(!fixed)projectFields()
  const same=el('distribution').value==='same';el('sameFields').hidden=!same;el('differentFields').hidden=same
  el('historical').hidden=!fixed;el('form').hidden=fixed
  el('project').setAttribute('aria-pressed',!fixed);el('example').setAttribute('aria-pressed',fixed)
- el('warning').textContent='';el('result').hidden=false;el('print').disabled=false;el('reference').hidden=true
+ el('warning').textContent='';el('result').hidden=false;el('print').disabled=false
  try{data=read()}catch(error){data=null;el('warning').textContent=error.message+' Limites de tela sem relação com capacidade de uso.';el('result').hidden=true;el('print').disabled=true;return}
- let {L,h,n,q}=data,X=[0];L.forEach(v=>X.push(X.at(-1)+v));data.stations=X;data.total=X.at(-1)
+ let {L,h,n}=data,X=[0];L.forEach(v=>X.push(X.at(-1)+v));data.stations=X;data.total=X.at(-1)
  if(!fixed){
-  let t=el('ppe').value==='l'
-  el('reference').hidden=false
-  el('reference').textContent=(t?'Talabarte com absorvedor integrado. ZLQ medida a partir do ponto de ancoragem. ':'ZLQ medida a partir dos pés. ')+(q===null?'Informe a distância ao obstáculo para ver a geometria disponível.':t?'Do nível dos olhais ao obstáculo há '+fmt(q+h,3)+' m, antes de descontar a flecha inicial local.':'Dos pés ao obstáculo há '+fmt(q,3)+' m.')+' ZLQ necessária pendente.'
+  el('guideFields').hidden=L.length===1||restraint()
+  el('capsField').hidden=L.length===1||n===1||restraint()||lineAbs()
+  if(lineAbs()&&!restraint())data.lineSide=el('absSide').value
  }
  el('modeLabel').textContent=fixed?'Conferência · SESI 2017':'Estudo geométrico · Sem escala'
  el('summary').innerHTML=[[fmt(data.total,3)+' m','Extensão em planta'],[L.length,'Vãos'],[X.length,'Bases'],[n,'Pessoas conectadas']].map(([a,b])=>'<div><strong>'+a+'</strong>'+b+'</div>').join('')
- el('legend').textContent='■ Terminal      ○ Intermediária     ·     Todas as bases em Y = Z = 0. Tracejado na cota dos olhais. '+(fixed?'O traço laranja representa o cabo sob carga.':'As cotas prevalecem sobre o desenho. A forma deformada depende do cálculo.')
+ el('legend').textContent='■ Terminal      ○ Intermediária     ·     Bases em Y = Z = 0 no sistema estrutural. Tracejado na cota dos olhais. '+(fixed?'O traço laranja representa o cabo sob carga.':'As cotas prevalecem sobre o desenho. A forma deformada depende do cálculo.')
  el('state').textContent=fixed?'EXEMPLO DIDÁTICO':'CÁLCULO PENDENTE'
  data.rows=X.map((x,i)=>[tag(i),!i||i===L.length?'Terminal':'Intermediária',fmt(x,3),...(fixed?[fmt(i?-data.H:data.H,3),'0,000',fmt(data.V,3),'0,000',fmt((i?-1:1)*data.H*h,3),'0,000']:Array(6).fill('—'))])
  data.cols=['Base','Função','X (m)','Fx','Fy','Fz','Mx','My','Mz']
@@ -113,4 +121,3 @@ el('svg').onclick=()=>{
 }
 el('ambiente').onchange=conferirBonier
 el('qAbs').onchange=conferirBonier
-el('form').oninput=render

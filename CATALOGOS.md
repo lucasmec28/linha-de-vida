@@ -1,4 +1,4 @@
-# Catálogos de terminações e linhas de vida · V6
+# Catálogos de terminações e linhas de vida · V7
 
 **Resultado da pesquisa.** Nas fichas públicas consultadas para o mercado brasileiro, não localizamos um olhal avulso com resistência documentada para a montagem exata de uma linha horizontal tipo C do projeto e dados suficientes para seleção automática. A resistência de um laço completo, a capacidade de uma linga de içamento e a ação sobre uma ancoragem têm aplicações diferentes. O aplicativo conserva a finalidade declarada em cada referência.
 
@@ -13,13 +13,17 @@ A biblioteca reúne 31 fichas. As 14 abaixo ampliam o cadastro de cabos, sapatil
 
 Consulte os manuais MGO56/110 rev. 3 e Expand rev. 5, pp. 1–2. A [ficha de divulgação do Expand](https://framerusercontent.com/assets/9carSHmqDA9xZiCdxZRruBzHsL8.pdf) cita 140 kg. Mantivemos a faixa do manual até a confirmação da unidade e da revisão pelo fabricante. Os manuais recomendam fator inferior a 1, sinalizam atenção para fator 1 e vedam fator 2. A ferramenta suspende a soma acima de 1 até confirmação da aplicabilidade.
 
-Em **Retenção e ZLQ**, a ZLQ publicada já inclui a ligação aberta, a distância considerada até os pés e a margem do manual. Para uma linha flexível, a rotina soma somente a descida vertical adicional documentada da conexão em relação ao repouso. Essa informação precisa abranger a instalação, os apoios, os usuários e os dispositivos terminais do caso. Se o fabricante já informou a ZLQ completa do sistema, use-a diretamente em sua verificação. Digitar esse total no campo de descida duplicaria parcelas.
+O manual MGO56/110, rev. 3, p. 2, declara impacto máximo de 6 kN e orienta escolher ancoragem acima do usuário com resistência mínima de 12 kN. Confirme essa posição em campo. A altura do engate do cinturão pode ser menor que a altura da pessoa. A resistência exigida do ponto também depende das ações efetivas do cabo e das demais exigências do sistema.
 
-O limite de impacto e os comprimentos aberto e fechado são insuficientes para obter a força em função da massa e da queda. Para o [Delta Plus ABS55C](https://media.deltaplus.eu/m/1995ebd852f67143/original/FC_BATILIGNE.pdf), faltam também a ativação, a curva e o curso do absorvedor de linha. O aplicativo mantém a força pendente nessas fichas. As hipóteses E4 e Yu, descritas na [nota de cálculo](METODOLOGIA.md#9-retenção-e-zlq), servem exclusivamente para estudo.
+Em **Projeto**, a força vertical de referência de 6 kN permite estudar os esforços. A previsão do pico real em função da massa e da altura de queda requer mais dados. O limite do MGO56 vale nas condições do seu manual. No Expand, os 6 kN são uma hipótese de estudo. Confira a combinação do talabarte com o cinturão, o CA, a etiqueta e a versão efetivamente fornecida.
+
+A ZLQ pessoal publicada já inclui a ligação aberta, a distância considerada até os pés e a margem do manual. Em uma linha flexível, some apenas a descida adicional da conexão desde o repouso. A aba **Projeto** oferece uma [estimativa pela flecha e duas opções com documentação](METODOLOGIA.md#zona-livre-de-queda-por-vão). Se o fabricante já informou a ZLQ completa do sistema desde a conexão inicial, selecione **ZLQ total documentada**. Digitar esse total no campo de descida duplicaria parcelas.
+
+Para o [Delta Plus ABS55C](https://media.deltaplus.eu/m/1995ebd852f67143/original/FC_BATILIGNE.pdf), faltam a ativação, a curva e o curso do absorvedor de linha. Em **Projeto**, a seleção de um absorvedor no cabo requer descida vertical ou ZLQ total documentada para a configuração e mantém os esforços pendentes. Em **Energia avançada**, os modelos Ultra Safe aceitam a descida documentada e permanecem sem curva de força. As hipóteses E4 e Yu, descritas na [nota de cálculo](METODOLOGIA.md#9-retenção-e-zlq), servem exclusivamente para estudo.
 
 ## Como o aplicativo trata o fator de segurança
 
-A comparação usa a **tração axial local sem majoração**, já com os efeitos dinâmicos do cenário. Primeiro se confere a aplicação do produto. Depois se escolhe a regra conforme a documentação da montagem. Se a ação vier majorada ou a sua base for incerta, a comparação fica suspensa.
+A comparação usa a **tração axial local sem majoração**. A origem **Projeto · linha atual** fornece os máximos estáticos equivalentes de cada extremidade e identifica seus casos. Use a maior das duas trações para avaliar um modelo comum. Para uma memória externa, inclua os efeitos da retenção no cenário previsto. Primeiro se confere a aplicação do produto. Depois se escolhe a regra conforme a documentação da montagem. Se a ação vier majorada ou a sua base for incerta, a comparação fica suspensa.
 
 | Evidência para a montagem exata | Tratamento na triagem |
 |---|---|

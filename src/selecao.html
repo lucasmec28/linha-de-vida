@@ -3,7 +3,8 @@
 <section class="card">
 <small>01 &nbsp; Ação na terminação</small>
 <h2>Base da comparação</h2>
-<label>Tração axial por extremidade<select id="selSource"><option value="estudo">IRSST · referência rígida</option><option value="projeto">Esforço de projeto externo</option></select></label>
+<label>Tração axial por extremidade<select id="selSource"><option value="linha">Projeto · linha atual</option><option value="estudo">IRSST · referência rígida</option><option value="projeto">Esforço de projeto externo</option></select></label>
+<label id="terminalChoice">Terminação do projeto<select id="selEnd"><option value="max">Maior das duas trações</option><option value="left">Início · B01</option><option value="right">Fim · última base</option></select></label>
 <div id="externalAction" hidden>
 <label>Montagem documentada<select id="selKit"><option value="">Olhal ou terminal do projeto</option><option value="57252">Travsmart 57252 · cunha</option><option value="57262">Travsmart 57262 · cunha</option></select></label>
 <label>Tração local (kN)<input id="selForce" inputmode="decimal" placeholder="Sem majoração"></label>
@@ -67,7 +68,7 @@
 </section>
 <section class="card" id="commercial">
 <div class="flex"><div><small>Referências brasileiras &nbsp; / &nbsp; SIVA</small><h2>Cabos, sapatilhos e grampos</h2></div><button id="selSiva" type="button">Ver fichas SIVA</button></div>
-<p class="hint">Agrupamento por bitola para consulta. A coluna de diferença usa a ruptura tabelada do cabo sem terminal menos a meta do olhal. É uma comparação bruta à mesma força de referência.</p>
+<p class="hint">Agrupamento por bitola para consulta. A coluna de diferença usa a ruptura tabelada do cabo sem terminal menos a meta do olhal. É uma comparação bruta à mesma força de referência. A tração máxima do cabo em vãos intermediários pode superar a da terminação. Confira cada trecho em Projeto.</p>
 <div class="scroll" id="bareTable"></div>
 <p class="note">As fichas mostram a prova do sapatilho e os dados de montagem do grampo. Falta a resistência do olhal montado para retenção de pessoas. Nenhum conjunto SIVA foi selecionado automaticamente.</p>
 <p class="hint">A substituição do cabo altera sua massa e rigidez e exige recalcular a linha. Diferença positiva na tabela não comprova a capacidade da terminação. Clique na bitola ou no código para consultar o fabricante.</p>
