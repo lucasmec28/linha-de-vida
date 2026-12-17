@@ -88,3 +88,55 @@ label{font-size:14px;font-weight:600;display:block;margin-top:15px}select,input{
 #lineList td:nth-child(3){width:22%}
 #lineList td:last-child{width:36%}
 @media print{#lineList td,#lineList th{font-size:11px}#autoTable{height:auto;overflow:visible}#autoPanel{break-inside:auto}}
+/* Estática equivalente e navegação pelas envoltórias */
+#geometry input,#geometry .split>*,#caseBrowser label{min-width:0}
+#peakTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#peakTiles button{border:none;border-radius:0;background:#effaf8;text-align:left;line-height:1.65;font-weight:500;padding:13px 16px;font-size:14px}
+#peakTiles button:hover{background:#dcf5ef}
+#peakTiles button:focus-visible{outline-offset:-4px}
+#peakTiles strong{font-size:clamp(17px,2vw,23px);font-weight:650;line-height:1.5}
+#modelText,#currentInfo,#loadCase,#multiLimits,#multiNotice{overflow-wrap:anywhere}
+#caseCount,#state{letter-spacing:0;font-size:14px}
+#caseBrowser{justify-content:flex-start;align-items:end}
+#caseBrowser label:first-child{flex:1}
+#caseId{width:112px}
+#scenario{width:100%;text-overflow:ellipsis}
+#multiSummary th,#envelope th,#spansTable th{padding:9px 8px}
+.caseLink{font-size:14px;font-variant-numeric:tabular-nums;display:inline-block;text-align:right;border:0;padding:4px 6px;background:#f0f8f7}
+.caseLink span{display:block;color:#496071;font-size:12px;font-weight:500}
+.caseLink:hover{background:#d6efeb}
+#spanDetail h3{margin-top:22px}
+#geometry details{margin-top:20px}
+#geometry table tr:hover td{background:#f5fbfa}
+#multiLimits{color:#873c0c}
+@media(max-width:595px){
+ #peakTiles{grid-template-columns:1fr}
+ #peakTiles button{display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap;padding:8px 10px}
+ #geometry .card{padding:14px}
+ #geometry .tools button{padding:9px 10px}
+}
+@media print{
+ #peakTiles button,.caseLink{display:block!important;font-size:11px!important;padding:0!important;color:var(--ink);background:white}
+ .caseLink{margin-left:auto}
+ .caseLink span{display:inline;font-size:10px}
+ #multiSummary,#pickCase,#envelope,#spanDetail,#currentInfo{break-inside:avoid}
+ #caseBrowser,#caseSelector{display:none}
+ #geometry .tiles{margin:6px 0}
+ #geometry .card{break-inside:auto}
+ #geometry table{margin-top:6px}
+ #geometry tr{break-inside:avoid}
+ #geometry .hint,#geometry .note,#geometry td,#geometry th{font-size:11px;padding:3px}
+ #geometry h2{font-size:16px}
+ #geometry .scroll{overflow:visible}
+ #geometry #peakTiles strong{font-size:15px}
+}
+
+#edgeLabel span{display:block;font-weight:400}
+#caseListCsv{margin-top:10px}
+@media print{
+ #geometry .card:has(#drawing),#geometry .card:has(#loads){break-inside:avoid}
+ #geometry .card:has(#loads) h2,#geometry #spanDetail h3,#geometry .card:has(#drawing) h2{break-after:avoid}
+ #geometry #modelText{font-size:11px}
+ #geometry .card:has(#loads){break-inside:auto}
+ #geometry #familyTable+.hint{display:none}
+}

@@ -1,8 +1,8 @@
-# Linha de vida horizontal · Nota de cálculo 04
+# Linha de vida horizontal · Nota de cálculo 05
 
 **Estudo de método para uma linha flexível de aço.** O exemplo ajuda a definir a interface com o projetista dos apoios. A instalação real exige verificação por profissional legalmente habilitado, especificação do sistema, evidências de desempenho e compatibilidade da montagem. O protótipo não libera uma instalação.
 
-Nesta revisão, a [seleção comercial](#6-seleção-comercial-sem-repetir-o-fator-de-segurança) e as [recomendações da NBR 16489](#7-aplicação-da-abnt-nbr-164892017) complementam o estudo do IRSST.
+Veja a [análise de vãos consecutivos e usuários simultâneos](#8-vários-vãos-e-vários-usuários). A [seleção comercial](#6-seleção-comercial-sem-repetir-o-fator-de-segurança) e as [recomendações da NBR 16489](#7-aplicação-da-abnt-nbr-164892017) complementam o estudo do IRSST.
 
 ## 1. Decisão sobre os postes
 
@@ -130,7 +130,7 @@ Em **Seleção por catálogo**, o caso IRSST usa a tração rígida no ramo do c
 
 O item 16.4.4 da NBR 16489:2017 (p. 114) recomenda resistência mínima de ruptura de cada ponto da linha horizontal de pelo menos duas vezes a ação local na direção de serviço. Na referência rígida, isso dá aproximadamente **37,872 kN por ponto**. Esse valor serve à verificação de resistência. A força física do quadro de cargas permanece 18,936 kN. Os componentes do vetor e o momento na base seguem a mesma convenção. A estrutura, as fixações e o substrato exigem verificação própria, inclusive quando o projetista usa estados-limite. Ver itens 16.2.1 a 16.2.5.
 
-Para o **olhal do cabo**, o critério de triagem da V4 segue o Anexo D informativo da NBR 16325-2, em especial D.2.4. A referência inicial de FS é 2, com possibilidade de aumentar conforme o projeto e o fornecedor. No extremo reto do exemplo, a tração no olhal e a resultante no ponto coincidem em módulo. Cada verificação tem o próprio objeto. Os dois fatores de 2 nunca são aplicados em sequência. No intermediário compartilhado, a ação no apoio resulta da soma vetorial das forças simultâneas. Ela pode diferir da tração em cada trecho.
+Para o **olhal do cabo**, o critério de triagem da V5 segue o Anexo D informativo da NBR 16325-2, em especial D.2.4. A referência inicial de FS é 2, com possibilidade de aumentar conforme o projeto e o fornecedor. No extremo reto do exemplo, a tração no olhal e a resultante no ponto coincidem em módulo. Cada verificação tem o próprio objeto. Os dois fatores de 2 nunca são aplicados em sequência. No intermediário compartilhado, a ação no apoio resulta da soma vetorial das forças simultâneas. Ela pode diferir da tração em cada trecho.
 
 ### Como ler a resistência
 
@@ -147,7 +147,7 @@ Definições para a tabela abaixo. S é a tração local sem majoração. R é a
 | Ruptura mínima do cabo sem terminal e eficiência documentada da montagem | Ruptura do cabo × eficiência / FS exigido | Aplicar a eficiência uma vez. Não multiplicar as eficiências de extremidades em série. |
 | Prova, carga de ensaio isolada, valor sem definição ou massa nominal em kg | Pendente | Solicitar a grandeza comparável. A unidade kgf é de força. Um kgf corresponde a 0,00980665 kN. |
 
-O fator de 2,5 citado em 12.2.2 é um valor usual em certas especificações de componentes de EPI. Não acrescentá-lo aos fatores acima. Os 6 kN referem-se ao impacto sobre a pessoa. Os 12 kN ou 18 kN de referências estáticas de dispositivos de ancoragem não substituem a avaliação da força no ponto. O ensaio do item 4.4.2.3 da NBR 16325-2 compara o pico medido na extremidade com metade da ruptura mínima declarada da linha. A V4 não reproduz esse ensaio.
+O fator de 2,5 citado em 12.2.2 é um valor usual em certas especificações de componentes de EPI. Não acrescentá-lo aos fatores acima. Os 6 kN referem-se ao impacto sobre a pessoa. Os 12 kN ou 18 kN de referências estáticas de dispositivos de ancoragem não substituem a avaliação da força no ponto. O ensaio do item 4.4.2.3 da NBR 16325-2 compara o pico medido na extremidade com metade da ruptura mínima declarada da linha. A V5 não reproduz esse ensaio.
 
 ### Exemplo numérico para conferir o app
 
@@ -194,9 +194,74 @@ O item 9.7.5 usa a posição inicial da linha como referência. Para a queda cen
 
 ## 8. Vários vãos e vários usuários
 
-**Traçado livre** calcula as coordenadas das bases e organiza cenários. A triagem da Bonier LVHF Loop, 3M MultiSpan e Miller Xenon compara alguns limites publicados para as respectivas configurações. O enquadramento geométrico exige confirmação pelo fabricante. Os esforços multivão seguem pendentes. O item 4.3.14 da NBR 16325-2 trata o intermediário que impede o deslizamento do cabo como extremidade para ensaio dos vãos independentes. A base compartilhada ainda recebe a soma vetorial das ações simultâneas, inclusive de trechos pré-tensionados. A passagem do carro do usuário não comprova que o cabo desliza longitudinalmente.
+**Vãos e esforços** calcula a estática de um cabo elástico reto em planta entre apoios rígidos e nivelados. Considera peso próprio na projeção horizontal e forças verticais equivalentes simultâneas. O modelo é uma extensão própria. Ele mantém os comprimentos reais de cada vão, a direção de cada ramo e a força concomitante nas bases. A aba **Estudo IRSST** continua a reproduzir o exemplo de um vão com as simplificações próprias do relatório.
 
-Para um cabo passante, verificar transferência de tração, atrito, escorregamento, apoio intermediário e compatibilidade de comprimentos entre vãos. As posições críticas de queda para a reação, a tração e a flecha podem diferir. Considerar impactos simultâneos e sequenciais, conforme a NR-35, Anexo II, item 5.1.1. Evitar multiplicar a força individual pelo número de usuários ou usar o comprimento total como um vão universal. Apoios diferentes, comportamento plástico, acoplamento estrutural e deslocamentos verticais ou rotações significativos exigem outra representação.
+### Onde a concentração de usuários governa
+
+A tabela 26 do [IRSST R-971, p. 58](https://www.irsst.qc.ca/media/documents/PubIRSST/R-971.pdf) indica, na coluna SAP2000 do caso E-2-10-B com dois vãos de 10 m, 23,6 kN com duas pessoas juntas e 18,5 kN com uma em cada vão. As flechas correspondentes são 0,85 e 0,55 m. Essa comparação favorece a concentração para a tração e a flecha daqueles casos. Os apoios desse exemplo têm rigidez finita. A tabela não demonstra uma regra para todos os apoios, posições e lotações.
+
+No exemplo inicial do app, use 8 + 12 + 6 m, apoios de 1,20 m, guia livre, referência E4 e dois usuários. Com 4 kN por pessoa, a busca de cinco posições avalia uma montagem, 15 casos individuais, 45 pares no mesmo vão e 75 em vãos diferentes. São 136 equilíbrios. Os resultados abaixo correspondem a casos específicos.
+
+| Posições a partir da esquerda | T máx. no cabo (kN) | Flecha total máx. (m) | Resultante em B02 (kN) |
+|---|---:|---:|---:|
+| Ambas no centro de V02 | 24,328 | 1,005 | 4,079 |
+| V01 a 90% e V02 a 10% | 12,946 | 0,351 | 7,265 |
+| Ambas em V01 a 90% | 15,814 | 0,411 | 7,472 |
+
+Nessa malha com coincidência permitida, a concentração governa os maiores valores de tração, flecha e resultante em B02, em posições diferentes. No segundo caso, a contribuição vertical na guia B02 vale 3,6 + 3,6 + 0,065 = 7,265 kN para baixo. O quadro mantém também a componente horizontal, de cerca de −0,0038 kN.
+
+**Contraexemplo reproduzível com postos distintos.** Use as três posições 10%, 50% e 90% por vão e limite a ocupação a uma pessoa por posição. A comparação dos nove pares no mesmo vão dá no máximo 5,751 kN em B02. Um dos 27 pares em vãos diferentes atinge 7,265 kN nesse apoio, cerca de 26,3% acima. A condição de postos distintos é uma hipótese operacional opcional. Só a use quando a operação excluir posições coincidentes. Sem essa restrição, o mesmo par distribuído deixa de governar a resultante em B02.
+
+### Modelo e compatibilidade
+
+O peso por metro horizontal é w, a rigidez axial é EA e a tração inicial no apoio é T₀. Para a referência E4 adota-se EA = 4.158,864 kN, w = 6,5 N/m, P = 4 kN por carga e flecha inicial de 2% somente no maior vão. Isso fixa H₀ do maior vão em w·Lmáx/0,16 e T₀ = √(H₀² + (w·Lmáx/2)²). Na opção de dados documentados, T₀ é a entrada. Adota-se o mesmo módulo T₀ em todas as saídas de apoio na montagem, inclusive na comparação com cabo travado.
+
+Para cada vão de comprimento L, as posições xⱼ medem a projeção horizontal local **na geometria carregada**. Os módulos verticais transmitidos nas extremidades esquerda e direita são
+
+- a = wL/2 + Σ Pⱼ(1 − xⱼ/L)
+- b = wL/2 + Σ Pⱼ xⱼ/L
+
+Dentro de cada trecho entre cargas, a componente horizontal H permanece constante e positiva. Com flecha positiva para baixo, valem
+
+- V(x) = a − wx − Σ Pⱼ para as cargas já ultrapassadas
+- T(x) = √(H² + V(x)²)
+- f(x) = [ax − wx²/2 − Σ Pⱼ max(0, x − xⱼ)] / H
+
+A flecha máxima é procurada nos pontos de carga, nos extremos e nas raízes internas de V. Uma carga pode ficar afastada do ponto de flecha máxima. A tração máxima em cada vão ocorre em uma das extremidades para as cargas verticais descendentes consideradas.
+
+O comprimento de cabo sem alongamento em cada trecho é S₀ = ∫₀ᴸ (T/H) / (1 + T/EA) dx. O integrador divide o vão em cada ponto de carga e aplica Gauss de três pontos, subdividindo até que a variação de V/H em cada intervalo seja de no máximo 0,06. A montagem usa H₀ᵢ = √(T₀² − (wLᵢ/2)²). O cabo precisa estar tracionado na montagem. O modelo adota temperatura constante, pequenas deformações axiais elásticas e geometria deformada no equilíbrio.
+
+**Passante livre.** A tração em módulo se conserva imediatamente através da guia sem atrito. Isso dá Hᵢ₊₁² = Hᵢ² + bᵢ² − aᵢ₊₁². A soma dos comprimentos naturais dos vãos permanece igual à da montagem. Os trechos podem trocar cabo e a tração varia ao longo de vãos carregados assimetricamente. A soma vetorial das duas forças na guia pode ser diferente de zero.
+
+**Travado.** Cada vão conserva seu comprimento natural. A pré-tração permanece nos vãos descarregados. A base compartilhada recebe os dois ramos simultâneos. A ABNT NBR 16325-2:2024, item 4.3.14, trata a intermediária que bloqueia o deslizamento do cabo como uma extremidade para ensaio dos vãos independentes.
+
+O programa resolve por bisseção a menor componente H do grupo de vãos comunicantes. O integrando do comprimento natural decresce com H. A verificação exige erro relativo de comprimento de até 10⁻⁹ por grupo, resíduos de força inferiores a 10⁻⁷ kN e continuidade dos módulos na guia livre dentro de 10⁻⁸ kN. Também verifica o momento global. Qualquer falha interrompe os resultados da busca. Nenhuma das duas idealizações garante um limite conservador para atrito, engate, deformações de guias ou movimento de apoios.
+
+### Casos, resultados e limites
+
+Em cada apoio, o ramo vindo da esquerda contribui com (−H, −b) e o ramo que sai para a direita com (+H, −a) nos eixos X e Z. Os termos ausentes nas pontas são zero. O transporte até a base dá My = h·Fx, com Fy, Mx e Mz nulos. Os pesos dos postes e da estrutura ficam com o projetista. A força de seleção de uma terminação é a tração de seu próprio ramo. A resultante de uma guia mede a ação na base. Os coeficientes de resistência da seleção comercial não entram nessas ações.
+
+- **M0** representa a montagem com peso e pré-tração.
+- **Q** percorre cada posição para uma pessoa.
+- **S1** reúne várias pessoas em um único vão, em posições coincidentes ou separadas conforme a ocupação selecionada.
+- **S2** distribui as cargas por dois ou mais vãos, incluindo vãos não adjacentes e distribuições desiguais. O número em queda varia até o número de conectados na busca automática. As demais pessoas conectadas não exercem força adicional no modelo.
+- **Caso dirigido** compara a montagem com uma única configuração prescrita. Por exemplo, `1@90; 2@10` aplica uma carga a 90% do primeiro vão e outra a 10% do segundo. As posições de uma mesma pessoa não são rastreadas durante a queda.
+
+Para m posições totais e n pessoas idênticas, a busca com repetição inclui C(m+n,n) casos, contando a montagem. Com ocupação exclusiva usa Σ C(m,k), para k de 0 a n. A opção automática escolhe a malha mais detalhada entre 5, 3 e 1 posições que caiba em 25.000 casos. A tela indica os pontos efetivamente usados. As malhas de 5 e 3 admitem ajuste do par próximo às extremidades e incluem o centro. A de 5 inclui também os quartos de vão. Não há truncamento silencioso da quantidade de pessoas. Acima do limite use o caso dirigido ou um modelo especializado.
+
+Os máximos apresentados pertencem à malha. Posições entre os pontos, trechos próximos aos apoios, quedas diretamente sobre dispositivos e restrições físicas dos carros exigem análise adicional. Por exemplo, duas cargas em V01 a 95% no caso inicial dão 8,034 kN em B02, acima dos 7,472 kN a 90%. A busca deve refletir os locais efetivamente acessíveis. Um caso com forças verticais em abscissas prescritas pode exigir restrição de movimento dos conectores. O modelo não determina onde um carro livre pararia.
+
+Os limites da interface são 1 a 24 vãos de 0,1 a 100 m, 1 a 12 usuários, P de 0,01 a 50 kN por carga, T₀ de 0,01 a 100 kN, EA de 100 a 100.000 kN e w de 0 a 500 N/m. São limites numéricos. Lotação, cargas admissíveis, bitolas e demais condições de uso dependem da documentação do conjunto. O filtro Bonier, Miller e 3M é uma consulta separada.
+
+A seleção dos máximos recupera as forças e os momentos concomitantes de todas as bases do caso. O CSV de casos críticos conserva os conjuntos completos, inclusive os de máximos e mínimos de Fx, mínimo de Fz e máximo de R por apoio. Não se deve combinar máximos independentes como se fossem um único vetor. Os códigos dos casos são locais à configuração. Preserve os parâmetros e o CSV ao mudar a análise.
+
+### Controle numérico e pendências de projeto
+
+Para quatro vãos de 10 m, uma carga central de 4 kN em um vão, apoios rígidos e guia ideal, o exemplo E4 retorna 11,718 kN e 0,874 m. A coluna SAP2000 do IRSST R-971, tabela 26, E-R-10-B, publica 11,7 kN e 0,87 m. A regressão testa também dois casos analíticos sem peso, integrações independentes e quatro configurações de vãos desiguais com seus espelhos, nos dois regimes. A concordância numérica não valida uma linha física.
+
+A NR-35, Anexo II, 5.1.1, requer considerar os efeitos de impactos simultâneos ou sequenciais. A hipótese de picos verticais coincidentes em posições fixas **não resolve a sequência temporal**. Verificar separadamente massas suspensas, tempo entre quedas, deformação residual, curso consumido, queda induzida, pêndulo, colisões e ZLQ. Consultar a ABNT NBR 16489:2017, itens 9.5.7, 9.7.6, 16.2.3 e F.4, e os requisitos de ensaio da ABNT NBR 16325-2:2024, seção 5.3. As massas de ensaio e os acréscimos da prova estática não definem uma força a aplicar por pessoa.
+
+A força por pessoa deve representar a combinação de massa, altura de queda, EPI e sistema. A escolha do E4 apenas reproduz uma hipótese bibliográfica. A opção de absorvedor no cabo suspende a análise até haver dados e modelo para ativação, curva força × abertura e fim de curso. O absorvedor integrado ao talabarte é outro dispositivo. A compatibilidade dos materiais, resistência das terminações, deslocamentos dos apoios e margem ao obstáculo exigem verificação independente.
 
 ## Fontes principais
 
@@ -207,3 +272,4 @@ Para um cabo passante, verificar transferência de tração, atrito, escorregame
 5. ABNT NBR ISO 2408:2019, versão corrigida em 2022. ABNT NBR 11900-1:2013, 11900-3:2022 e 11900-4:2020. A [Errata 1 de 2026 da Parte 1](https://www.abntcatalogo.com.br/pnm.aspx?Q=OG1md09nVVlTclRvK25WUEwwTEpFVEdZYTluaWI3TVFxVlo3UWtibExEdz0=) foi conferida.
 6. ABNT NBR 16489:2017. Sistemas e equipamentos de proteção individual para trabalhos em altura — Recomendações e orientações para seleção, uso e manutenção. Primeira edição de 10/07/2017. Itens 3.9, 9.5 a 9.7, 12.1 a 12.2, 12.9, 16.2, 16.4.4 e Anexo F.4.
 7. SIVA, [cabos](https://www.siva.com.br/produtos/cabos-de-aco/uso-geral/construcoes-6x19-6x25), [grampos](https://www.siva.com.br/produtos/acessorios/grampos/grampo-pesado-forjado-clips) e [sapatilhos](https://www.siva.com.br/produtos/acessorios/sapatilhos/sapatilho-pesado-abnt-nbr-11900-1). Ultra Safe, [MGO56](https://framerusercontent.com/assets/iBQVTIPz2KrYwiPwNSpbHItV8QA.pdf) e [Expand](https://framerusercontent.com/assets/qaMVz35opQhKtGPx1lPFCEhqM.pdf). Delta Plus, [BATILIGNE](https://media.deltaplus.eu/m/1995ebd852f67143/original/FC_BATILIGNE.pdf).
+8. Xu, He e Guo (2025). [Cabo contínuo com passagem e atrito](https://doi.org/10.1038/s41598-025-02809-y), p. 3, equações 4 e 5 com atrito nulo. Ver também Kan, Peng e Chen (2019), [mecânica de elementos de cabo deslizante](https://doi.org/10.1016/j.ymssp.2019.05.012), [preprint](https://arxiv.org/pdf/1809.05652), §§3.1–3.2. Referências para as condições na guia.

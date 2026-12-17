@@ -55,7 +55,7 @@ function mostrarPrecadastro(caso){
  const status=el('autoStatus')
  const nValidas=fichas.filter(f=>compararFicha(f,caso).status==='Candidata').length
  status.textContent=auto?'Cunha 193837 · '+auto.r.status+' por força. Limite de triagem '+fmt(auto.r.capacidade,3)+' kN. Utilização '+fmt(auto.r.uso*100,2)+'%. Conferir o terminal oposto e os demais requisitos da linha.':
- nValidas?'Candidatas entre as fichas adicionais · '+nValidas+'. Ver detalhes na área avançada.':(!caso?'Comparação suspensa. As fichas permanecem disponíveis para consulta.':'Nenhum olhal do catálogo tem resistência comprovada para este caso. Para a família Bonier, confira os limites do sistema em Traçado livre.')
+ nValidas?'Candidatas entre as fichas adicionais · '+nValidas+'. Ver detalhes na área avançada.':(!caso?'Comparação suspensa. As fichas permanecem disponíveis para consulta.':'Nenhum olhal do catálogo tem resistência comprovada para este caso. Para a família Bonier, confira os limites do sistema em Vãos e esforços.')
  el('autoTable').innerHTML='<table><thead><tr><th>Fabricante e referência</th><th>Valor publicado</th><th>Tratamento do FS</th><th>Triagem</th></tr></thead><tbody>'+lista.map(({p,r})=>'<tr><td><button type="button" class="refButton" data-ref="'+esc(p.id)+'">'+esc(p.marca)+'</button><br><span>'+esc(p.modelo)+'</span></td><td>'+esc(p.triagem.declaracao)+'</td><td>'+esc(p.triagem.fator)+'</td><td>'+esc(r.status)+'</td></tr>').join('')+'</tbody></table>'
  const foco=lista.find(({r})=>r.capacidade!==null)||lista.find(({p})=>p.id===el('autoDetails').dataset.id)||lista[0]
  if(foco)detalharRef(foco)

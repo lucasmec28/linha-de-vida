@@ -17,4 +17,4 @@ except (OSError, ValueError, TypeError, KeyError) as erro:
     st.stop()
 st.iframe(tela, height="content", width="stretch", alt="Cálculo e seleção de linha de vida")
 st.download_button("Baixar versão offline em HTML", data=tela.encode("utf-8"),
-                   file_name="linha-de-vida-v4.html", mime="text/html", on_click="ignore")
+                   file_name="linha-de-vida-v5.html", mime="text/html", on_click="ignore")

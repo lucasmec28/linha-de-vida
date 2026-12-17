@@ -1,4 +1,4 @@
-# Catálogos de terminações e linhas de vida · V4
+# Catálogos de terminações e linhas de vida · V5
 
 **Resultado da pesquisa.** Nas fichas públicas consultadas para o mercado brasileiro, não localizamos um olhal avulso com resistência documentada para a montagem exata de uma linha horizontal tipo C do projeto e dados suficientes para seleção automática. A resistência de um laço completo, a capacidade de uma linga de içamento e a ação sobre uma ancoragem têm aplicações diferentes. O aplicativo conserva a finalidade declarada em cada referência.
 

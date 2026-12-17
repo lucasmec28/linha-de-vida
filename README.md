@@ -1,8 +1,19 @@
 # Linha de vida horizontal
 
-Aplicativo em português para estudar esforços numa linha horizontal flexível de cabo de aço, consultar 31 fichas com fontes e comparar terminações comerciais. A V4 roda no Streamlit e permite baixar uma cópia HTML para uso offline.
+Aplicativo em português para estudar esforços numa linha horizontal flexível de cabo de aço, consultar 31 fichas com fontes e comparar terminações comerciais. A V5 roda no Streamlit e permite baixar uma cópia HTML para uso offline.
 
 **Uso preliminar.** A indicação “Candidata” significa que a peça atende à comparação de força para as hipóteses confirmadas. A validação do sistema e a liberação para uso exigem documentação do fabricante, verificação do projeto e responsabilidade de profissional legalmente habilitado. Consulte a [nota de cálculo](METODOLOGIA.md) e o [levantamento de catálogos](CATALOGOS.md).
+
+## Calcular vãos consecutivos
+
+Abra [Linha de Vida Horizontal](https://linha-de-vida.streamlit.app/) e selecione **Vãos e esforços**. Digite os vãos separados por ponto e vírgula ou escolha vãos iguais. Informe o total de usuários e a altura dos olhais. A aba recalcula os esforços e compara quedas no mesmo vão e em vãos diferentes.
+
+1. Confira se o cabo desliza livremente ou fica travado nas guias. O deslizamento do carro do usuário é uma característica separada. Se o vínculo for desconhecido, suspenda a avaliação.
+2. O exemplo com talabarte E4 usa 4 kN por pessoa. Para outros dados, informe força vertical equivalente, pré-tração, peso, rigidez EA e origem dos parâmetros. A análise usa forças impostas e apoios rígidos.
+3. Em **Posições de queda**, revise os pontos próximos às guias. Para um caso dirigido, escreva por exemplo `1@90; 2@10`. Os máximos são dos casos avaliados. A busca de todas as posições contínuas e a simulação dinâmica de quedas em sequência ficam fora do escopo.
+4. Clique em um máximo para ver o traçado e o quadro de cargas daquele caso. Baixe o resumo de toda a busca, o CSV do caso ou os conjuntos completos dos casos críticos. O arquivo SVG identifica as bases e a configuração selecionada.
+
+O exemplo de 8 + 12 + 6 m e dois usuários tem 136 casos na configuração inicial. Veja o [modelo, os testes e o contraexemplo com postos distintos](METODOLOGIA.md#8-vários-vãos-e-vários-usuários). Os dados de catálogo e a seleção de terminais permanecem independentes do exemplo de múltiplos vãos. A ZLQ e a retenção com absorvedor no próprio cabo ainda exigem análise específica.
 
 ## Publicar no Streamlit Community Cloud
 
@@ -30,7 +41,7 @@ Para gerar apenas a versão offline, execute `python catalogo.py` e abra `index.
 |---|---|
 | Estudo IRSST | Comparar apoios rígidos e elásticos no caso de referência, com um vão nivelado e uma força equivalente no centro. Conferir o quadro de ações, obter o CSV e o desenho em SVG e imprimir a memória. |
 | Seleção por catálogo | Usar tração local do estudo ou de uma memória externa. Conferir as restrições das fichas, gerar o pedido técnico ao fornecedor e exportar a triagem em CSV. |
-| Traçado livre | Definir vãos iguais ou diferentes, usuários e posições das bases. Conferir limites publicados de três famílias. As ações de cabo contínuo multivão e de quedas de vários usuários ficam pendentes. |
+| Vãos e esforços | Comparar configurações de um cabo contínuo, forças simultâneas em posições distintas ou coincidentes, quadros de carga e flechas. Consultar limites de três famílias de produtos. |
 | Exemplo SESI | Consultar um exemplo histórico com hipóteses fixas. |
 | Catálogos BR | Pesquisar referências, abrir fontes e baixar o catálogo em JSON. Há uma cunha internacional identificada separadamente. |
 
@@ -48,14 +59,15 @@ O servidor Python valida os arquivos do repositório e monta a página. Os cálc
 
 ## Manutenção e testes
 
-O arquivo `src/montagens.json` contém 14 referências de montagens e sistemas. As demais 17 estão em `src/catalogo-br.json`. Os critérios de força e as restrições comerciais estão em `src/criterios.js` e `src/triagem.js`. Os módulos `src/mecanica.js` e `src/tracado.js` implementam o estudo numérico e o traçado.
+O arquivo `src/montagens.json` contém 14 referências de montagens e sistemas. As demais 17 estão em `src/catalogo-br.json`. Os critérios de força e as restrições comerciais estão em `src/criterios.js` e `src/triagem.js`. Os módulos `src/mecanica.js` e `src/tracado.js` implementam o estudo IRSST e o traçado. O modelo multivão está em `src/multivao.js` e o painel interativo em `src/painel.js`.
 
 ```sh
 python -m unittest
 python catalogo.py
 node test.mjs
+node test_multivao.mjs
 ```
 
-O último comando requer Node.js 18 ou posterior para os testes adicionais. A suíte compara quatro linhas da tabela 24 do IRSST e verifica relações numéricas em 3.780 combinações, aplicação do FS e bloqueios de seleção. Esses testes de software não validam o desempenho de uma instalação física.
+Os dois últimos comandos requerem Node.js 18 ou posterior para os testes adicionais. A suíte compara quatro linhas da tabela 24 do IRSST e verifica relações numéricas em 3.780 combinações, aplicação do FS e bloqueios de seleção. A verificação multivão inclui o caso E-R-10-B da tabela 26, cálculo independente, simetria, conservação de comprimento e equilíbrio de forças e momentos. Esses testes de software não validam o desempenho de uma instalação física.
 
 Os documentos originais de terceiros ficam com seus respectivos titulares. Consulte a revisão vigente do manual e a documentação específica do fornecimento.
